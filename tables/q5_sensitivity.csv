@@ -1,0 +1,15 @@
+change,winner,runner_up,margin,winner_changes
+performance x0.5,logreg,random_forest,0.0009592616057746417,True
+performance x2.0,random_forest,gradient_boosting,0.1336044308473343,False
+robustness x0.5,logreg,random_forest,0.021132013262282978,True
+robustness x2.0,random_forest,gradient_boosting,0.1683680935518348,False
+interpretability x0.5,random_forest,gradient_boosting,0.1506933876231834,False
+interpretability x2.0,logreg,random_forest,0.060016358205265075,True
+cost x0.5,random_forest,logreg,0.12314146815913973,False
+cost x2.0,random_forest,logreg,0.01315812878037148,False
+simplicity x0.5,random_forest,logreg,0.12033107515502994,False
+simplicity x2.0,random_forest,logreg,0.013013201270253294,False
+equal weights,logreg,bernoulli_nb,0.09088955867713777,True
+performance only,random_forest,gradient_boosting,0.1191370490870588,False
+"deployment (perf 0.3, robust 0.3, cost 0.3, simple 0.1)",random_forest,gradient_boosting,0.18788907820398104,False
+"explainability (perf 0.3, interp 0.5, simple 0.2)",logreg,bernoulli_nb,0.2440437706438192,True

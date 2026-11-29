@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Q3: single test evaluation of the finalized regression models (refitted on train + validation; MAE, RMSE in USD; R2, RMSLE unitless).}
+\label{tab:q3_test_results}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+model & MAE & RMSE & R2 & RMSLE \\
+\midrule
+dummy (mean) & 58581.344 & 75908.034 & -0.009 & 0.419 \\
+ols & 14283.454 & 21852.507 & 0.916 & 0.122 \\
+ridge & 13954.454 & 21339.404 & 0.920 & 0.117 \\
+lasso & 13839.631 & 21468.339 & 0.919 & 0.117 \\
+tree & 22620.006 & 33924.631 & 0.799 & 0.178 \\
+random\_forest & 13632.198 & 21762.096 & 0.917 & 0.122 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

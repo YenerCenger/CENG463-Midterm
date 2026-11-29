@@ -1,0 +1,281 @@
+\section{Error analysis, robustness, uncertainty and limitations}
+\label{sec:errors}
+
+\subsection{Classification errors (Q2e)}
+
+\inputtable{q2_error_examples}
+\inputtable{q2_error_segments}
+
+\paragraph{Error patterns.} At the 0.23 threshold, logistic regression makes 565 false positives and 422 false
+negatives; the 10 most confident errors of each kind form two groups that mirror each other
+(Table~\ref{tab:q2_error_examples}).
+\begin{itemize}
+\item Missed clients (FN, $p \approx 0.02$): called during a high-interest-rate period; 9 of the 10 in May or
+July, 9 of the 10 by landline, and none of them had ever been contacted before.
+\item Wasted calls (FP, $p$ = 0.79--0.86): called in March, July, September and October, during a
+low-interest-rate period. 9 of the 10 were called on a mobile phone, and all of them had said ``yes'' in the
+previous campaign (\texttt{poutcome}~=~success).
+\end{itemize}
+
+\paragraph{Links to input characteristics.} The errors are not random; they depend on the input characteristics
+(Table~\ref{tab:q2_error_segments}):
+\begin{itemize}
+\item Interest-rate period: in the highest rate band (\texttt{euribor3m} 4.96--5.05), 99\,\% of the ``yes''
+clients are missed; in the lowest band (0.63--1.34), 22\,\%.
+\item Position in the file: all of the roughly 140 ``yes'' clients in the first 40\,\% of the file are missed
+(about 49 and 88 people in the two bands). In the last 20\,\% the missed share falls to 19\,\%, but wasted calls
+rise to 39\,\%.
+\item \texttt{poutcome} and \texttt{contact}: among clients with \texttt{poutcome}~=~success, the wasted-call
+rate is 92\,\%; among clients with \texttt{contact}~=~telephone, the missed share is 73\,\%,
+and in May it is 82\,\%.
+\end{itemize}
+
+The distribution of the errors suggests that the model relies largely on the interest-rate period. The missed
+share changes systematically with the rate band and with the position in the file, which is consistent with the
+temporal drift found in Q1 and with \texttt{euribor3m} being strong on its own. Still, the relationship is not
+absolute: in the lowest rate band the wasted-call rate is 29\,\%. The discriminative power within a period was
+not measured either, so it cannot be said that the model ``learned nothing about the client''.
+
+\paragraph{Proposed improvements.}
+\begin{itemize}
+\item Temporal validation: random CV gives an optimistic result because it validates on periods it has already
+seen in training. An ordered split, that is, training on the past and validating on the following period,
+imitates real use and penalises period-dependent models.
+\item Within-period relative features: client features are expressed relative to the average of their own month
+or interest-rate band. This forces the model to learn the differences between clients instead of the period;
+fewer misses in the high-rate period are expected, but this was not tested.
+\item Period-specific thresholds: in the high-rate period the probabilities are always low, so a single threshold
+almost never says ``yes'' there. A separate threshold can be chosen for each period; the thresholds must be chosen
+on out-of-fold training predictions, not on validation, so that there is no validation leakage.
+\end{itemize}
+
+\subsection{Regression residuals (Q3e)}
+
+\fig{q3_residuals}{Validation predictions versus actual prices and residuals versus predictions (red: documented anomaly).}
+\inputtable{q3_large_residuals}
+\inputtable{q3_residuals_by_sale}
+\inputtable{q3_residuals_by_price}
+\inputtable{q3_outlier_sensitivity}
+
+The large-residual houses do not all share a non-standard sale. Of the 11 distinct houses in the Ridge and
+random forest lists, five are Normal sales (rows 716, 423, 2450, 1537 and 1177). What ten of them do share is
+a high price: every house except row 2180 is in the top price band (above \$225k), and both models
+under-predict them. Both models also show their largest positive mean residual in this band (Ridge
++\$12.7k, random forest +\$18.1k). Row 2180 is the exception. It is the documented anomaly: a 5{,}095 sq ft
+house sold for \$183{,}850, which is mid-range, and Ridge over-predicts it at about \$1.22M
+(Tables~\ref{tab:q3_large_residuals} and~\ref{tab:q3_residuals_by_price}).
+
+Ridge misses the expensive Edwards houses, likely because of its single neighborhood coefficient. Three of
+Ridge's largest residuals are in Edwards (rows 2180, 2735 and 241), while the random forest's list contains
+only row 2180. Ridge under-predicts 2735 by \$115{,}900 and 241 by \$87{,}435. Both are expensive for Edwards
+(\$275k and \$308k). A linear model applies the same Edwards adjustment to every house in the neighborhood, so
+it likely pulls these houses toward the neighborhood's typical price level. We did not measure this directly,
+so it remains an interpretation. Row 2180 is a different case. Ridge over-predicts it by \$1.03M, an error
+that comes from back-transforming a huge house from log scale to dollars. The random forest misses the same
+house by only \$87k.
+
+The extreme error in fold 3 is not caused by collinearity. In that fold Ridge does worse than OLS: its
+largest absolute error is \$2.72M, against \$2.61M for OLS. Ridge shrinks correlated coefficients, so if
+collinearity were behind the error, Ridge would have reduced it. The more likely cause is extrapolation.
+Fold 3 contains a house above 4{,}000 sq ft, and the log-linear model projects the trend past the range it
+was fitted on. Because predictions are made in log space, $\exp(\cdot)$ turns a moderate log-scale error into
+a huge dollar error. The random forest supports this. Trees cannot predict outside the range of training
+targets, and the forest's largest error in the same fold is \$377k, in line with the other folds. The error
+also comes from a single house: fold 3's MAE (about \$23k) is close to the other folds, while its RMSE
+reaches about \$151k. A large house does not always cause a blow-up, though. Fold 4 also contains a house
+above 4{,}000 sq ft, and there the largest OLS error stays at \$366k (\texttt{tables/q3\_cv\_folds.csv}).
+
+The Edwards house (5{,}095 sq ft, Partial sale, sold for \$183{,}850) should not be dropped. It should be shown
+separately. ``Partial'' means a new house sold before it was completed, so its price does not reflect a
+finished house of that size. We keep it in the validation results and report a second row for each model
+without it, which shows how much a single house moves each metric. Removing large non-normal sales from
+training makes the result with the anomaly worse: Ridge's RMSE rises from \$47{,}066 to \$83{,}607 and OLS's
+from \$41{,}919 to \$75{,}546 (Table~\ref{tab:q3_outlier_sensitivity}). Three training houses are removed:
+two Edwards Partial sales (5{,}642 sq ft sold for \$160{,}000 and 4{,}676 sq ft sold for \$184{,}750) and one
+NoRidge Abnorml sale. The two Edwards houses were the only training examples showing that a very large house
+can sell cheaply. Without them, the log-linear model extends the size trend to the 5{,}095 sq ft house and
+over-predicts it even more. Without the anomaly, removal helps slightly (Ridge \$19{,}749 $\rightarrow$
+\$18{,}764).
+
+Expensive houses are under-predicted by both models. In the top price band (above \$225k) the mean residual
+is +\$12.7k for Ridge and +\$18.1k for the random forest. Partial sales behave differently. Ridge's mean
+residual for Partial sales is $-$\$15.2k, i.e.\ over-prediction, but this is driven by the anomalous row
+2180; without it the mean is about +\$6k. The random forest under-predicts Partial sales by \$8.7k
+(Table~\ref{tab:q3_residuals_by_sale}). Because both a linear model and a tree ensemble miss the top band in
+the same direction, the cause is not only the functional form. Both models pull extreme prices toward the
+average (shrinkage in Ridge, leaf averaging in the forest), and the data probably lacks the features that set
+high-end prices apart. Two structural effects of the log transform also appear in Figure~\ref{fig:q3_residuals}:
+first, the dollar residual spread widens with predicted price (heteroscedasticity), because a roughly constant
+multiplicative error on $\log(\text{price})$ scales proportionally in dollars; second, by Jensen's inequality
+($\mathbb{E}[Y \mid X] > \exp(\mathbb{E}[\log Y \mid X])$), back-transforming log predictions with
+$\exp(\cdot)$ targets the conditional median rather than the conditional mean, adding a slight downward shift
+on the dollar scale. I would add interior finish and renovation details, location detail below the
+neighborhood level (lot position, view), an interaction such as Overall Qual $\times$ Gr Liv Area, and for
+Partial sales the completion status at the time of sale.
+
+\paragraph{Recommended regression model.} I would recommend the random forest. Its CV RMSLE is the lowest
+(0.144 vs 0.148 for Lasso and 0.149 for Ridge), and it is far more robust to extreme houses: with the anomaly
+included its RMSE is \$22{,}563, against \$42{,}865 for Lasso, because trees cannot extrapolate beyond the
+training targets. Lasso is better on typical houses (validation MAE without the anomaly \$13{,}007 vs
+\$14{,}255) and easier to interpret with 105 coefficients. It is the better choice when an explanation of the
+price matters more than safety on unusual houses. On the anomaly-free Ames test split
+(Section~\ref{sec:results}, Table~\ref{tab:q3_test_results}), Ridge, Lasso and the random forest remain closely
+grouped within 0.005 RMSLE, with the random forest attaining the lowest test MAE (\$13{,}632).
+
+\subsection{Cross-validation variability (Q5a)}
+
+\inputtable{q5_cv_summary}
+\fig{q5_cv_folds}{Per-fold scores of the frozen candidates.}
+\inputtable{q5_cv_fold_ranks}
+
+Mean CV Macro-F1 ranges from 0.700 to 0.721, a spread of about 0.021, while the fold standard deviations are
+0.007--0.012. The top five models (random forest 0.721, gradient boosting 0.718, AdaBoost 0.714, tree 0.713,
+logistic regression 0.712) all lie within about one standard deviation of each other
+(Table~\ref{tab:q5_cv_summary}). The folds are shared across models, so the ranks within each fold are
+informative. The random forest ranks first in 3 of 5 folds, second in fold 1 and third in fold 4
+(Table~\ref{tab:q5_cv_fold_ranks}). This places it consistently near the top, but it is not enough to call it
+the best model. The one clear result is that Naive Bayes ranks last in all five folds.
+
+\subsection{Robustness to hidden features (Q5b)}
+
+\fig{q5_robustness}{Validation Macro-F1 and ROC-AUC as the share of hidden feature values increases (mean and standard deviation over five masks).}
+\inputtable{q5_robustness_drop}
+
+Missing information at prediction time is an everyday situation for a bank. The bank's own data already
+uses an ``unknown'' code: default is unknown for 20.9\,\% of clients, education for 4.2\,\%, housing and loan
+for 2.4\,\% (Table~\ref{tab:q1_audit}). For example, a new client with no credit history has no recorded default status, and a client
+from an externally purchased list may have no education or job recorded. The scenario simplifies two things.
+Real missingness is correlated: whole blocks of fields go missing together. And the macroeconomic features
+are public, so in practice they are almost never missing. The scenario therefore also tests the macro
+features in a way that is harsher than reality.
+
+\paragraph{How a value is hidden.} A hidden numeric value is set to missing and filled with the training
+median inside the pipeline. A hidden categorical value is set to ``unknown''. For job, marital, education,
+default, housing and loan this is a category seen in training; for contact, month, day\_of\_week and poutcome
+it is not, so the one-hot encoder maps it to an all-zero vector. Masking is applied to the raw columns, before
+the \texttt{pdays} recoding. When \texttt{pdays} is hidden, \texttt{never\_contacted} therefore becomes 0 and
+\texttt{pdays} receives the training median of the previously contacted clients (6 days), so a client who was
+never contacted then looks like one contacted recently.
+
+The random forest loses the least Macro-F1 under masking (mean drop 0.030) and logistic regression loses the
+most (0.103). Each forest split considers only 30\,\% of the features (\texttt{max\_features} = 0.3), so
+different trees rely on different features. The macro features are strongly correlated with each other
+($|r| > 0.9$ among \texttt{emp.var.rate}, \texttt{euribor3m} and \texttt{nr.employed}), so when one is
+hidden, other trees reach the same information through a substitute. Averaging over 100 trees also dilutes
+the effect of a single missing value. Logistic regression has a single set of linear coefficients. When a
+feature is replaced by its training median, the logit shifts by $\beta\,(\text{median} - x)$, which differs
+in size and sign from client to client. The ranking of clients therefore breaks down, not just the
+threshold. Logistic regression's ROC-AUC falls from 0.798 to 0.549 at severity 0.6, while the random
+forest's falls from 0.804 to 0.726. Weak regularisation ($C = 100$) may have left large coefficients on the
+correlated macro features, which would amplify these shifts. We did not inspect the coefficients, so this
+remains a likely explanation.
+
+The single tree is much more fragile to hidden information than the random forest. The mean Macro-F1 drop
+is 0.081 for the single tree and 0.030 for the random forest. The difference is clearest at the mildest
+corruption: at severity 0.1 the tree loses 0.041 and the random forest 0.008, a five-fold difference. At
+severity 0.6 the losses are 0.115 and 0.064. On clean data the two models are almost identical (0.720 and
+0.724), so the difference between them is not in accuracy but in robustness.
+
+The likely reason can be seen in the importance tables. Most of the single tree's impurity importance is on
+\texttt{nr.employed} (0.559), and its permutation importance is concentrated on a few macro columns
+(\texttt{emp.var.rate} 0.142, \texttt{nr.employed} 0.095, \texttt{euribor3m} 0.088). When one of these
+columns is hidden and filled with the median, a sample goes down a single path to the wrong leaf, and there
+is no other path to correct it. The random forest's importance is more spread out (the largest permutation
+value is 0.030). Because each tree splits on different columns, when one column is missing the other trees
+can compensate through correlated columns. This drop also leaves a trace in the table: the precision of the
+tree's ``yes'' predictions falls from 0.511 to 0.281 (Tables~\ref{tab:q5_robustness_drop}
+and~\ref{tab:q4_importance}, \texttt{tables/q5\_robustness\_detail.csv}).
+
+KNN's recall stays almost constant under masking (from 0.565 to 0.540). But this is not a sign of
+robustness. KNN says ``yes'' more often as information decreases: its share of ``yes'' predictions rises
+from 0.144 to 0.275. Most of these extra ``yes'' predictions are false alarms, because precision falls from
+0.443 to 0.221. This is why recall holds; the price is false positives. Macro-F1 still falls (a loss of
+0.137 at severity 0.6).
+
+Logistic regression and the single tree also say ``yes'' more often under masking:
+\begin{itemize}[leftmargin=1.2em]
+\item Logistic regression's mean predicted probability rises from 0.110 to 0.149, with its highest value,
+0.156, at severity 0.4. Its ``yes'' share rises from 0.130 to 0.185 (at 0.4) and falls to 0.158 at 0.6.
+\item The tree's ``yes'' share rises from 0.109 to 0.148 (at 0.4).
+\end{itemize}
+The random forest's mean probability rises (from 0.109 to 0.143), but its ``yes'' share falls (from 0.126
+to 0.092). Naive Bayes, AdaBoost and gradient boosting also say ``yes'' less often. The general upward drift in mean predicted probability is consistent with the \texttt{pdays} masking artefact
+noted above (making never-contacted clients appear recently contacted), while the tables do not isolate why
+threshold-crossing rates diverge across model families; here we report only the measured behaviour.
+
+\subsection{Uncertainty of model differences (Q5c)}
+
+\inputtable{q5_bootstrap}
+\inputtable{q5_bootstrap_all}
+\fig{q5_bootstrap}{Paired bootstrap distributions of Macro-F1 differences (2000 resamples; dashed: 95\,\% interval).}
+
+The sampling unit is a single row, that is, a single call. The bootstrap treats each row (call) as an
+independent unit, and Macro-F1 is computed over these rows. Because the file has no client identifier, we
+cannot check whether the same client appears in several rows (Section~\ref{sec:validation}). If there are such
+repeats, the rows are not fully independent and the intervals come out somewhat narrower than they should be.
+Resampling rows therefore imitates drawing another validation set of the same size (8{,}235
+rows) from the same population. The bootstrap is paired: both models are scored on the same resampled rows in
+each of the 2{,}000 resamples. This way, the difficulty that a particular sample of rows poses to both
+models cancels out in the difference. The difference is far less variable than two independently computed
+scores would be, so the interval becomes narrower and more informative. The interval covers only the
+variability that comes from sampling validation rows. It does not include training variability (the
+models are fixed) or a shift over time.
+
+The 95\,\% interval for random forest $-$ gradient boosting is $[-0.003, +0.010]$ (observed difference
+0.004; Table~\ref{tab:q5_bootstrap}). The interval shows that the difference is small: the random forest is
+at most about 0.010 better, and gradient boosting is at most about 0.003 better. Because zero lies inside the
+interval, the data do not allow us to say at the 95\,\% level that the random forest is better than gradient
+boosting. The same holds for the random forest against logistic regression, AdaBoost and the tree. The only
+intervals that exclude zero are those against Naive Bayes and KNN, where the random forest is better by
+0.005--0.022 (Table~\ref{tab:q5_bootstrap_all}). The honest statement is that the random forest is in the top
+group and statistically indistinguishable from gradient boosting, AdaBoost, the tree and logistic
+regression. ``The random forest is the best'' is not supported. The six comparisons in the extended table
+also mean that a few intervals could exclude zero by chance.
+
+The random forest is ahead of gradient boosting in 85.5\,\% of the resamples and ahead of logistic regression
+in 92.1\,\%. This share shows how consistently the sign of the difference holds when the validation rows
+are resampled. It is not the probability that the random forest is truly better. It corresponds roughly to a
+one-sided p-value of 0.15 and 0.08, which is weak evidence in favour of the random forest but not conclusive.
+It is also conditional on the fixed trained models and the validation set, so it says nothing about how the
+same models would compare after being retrained on different data.
+
+\subsection{Limitations and threats to validity}
+
+The main threats to validity are these.
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Temporal ordering.} The file is ordered by time, and the random split mixes campaign periods.
+With a split by time, ROC-AUC falls from 0.76--0.81 to 0.33--0.71, and at the 0.5 and 0.6 cuts it drops below
+0.5, meaning the ranking is reversed. The positive rate also shifts: 4.4--7.3\,\% in the training periods, up
+to 46.7\,\% in the latest evaluation period (Table~\ref{tab:q1_temporal_split}). The test score, which also
+comes from a random split, therefore overstates performance on a future campaign.
+\item \textbf{Thresholds.} Thresholds were tuned on out-of-fold predictions from the same folds, so CV
+Macro-F1 is slightly optimistic, equally for all models. ROC-AUC and PR-AUC are not affected.
+\item \textbf{Assigned scores and weights.} Interpretability and simplicity scores are assigned, and the
+weights are chosen. Under random weights, logistic regression wins more often than the random forest.
+\item \textbf{Timing.} Training and inference times depend on the machine. The performance $\times 0.5$
+scenario (Section~\ref{sec:selection}, Table~\ref{tab:q5_sensitivity}) switches to logistic regression by a
+margin of only 0.001, so this result is not stable.
+\item \textbf{Single dataset.} Each task uses one dataset.
+\item \textbf{Masking scenario.} Features are hidden independently, which ignores correlated missingness.
+\item \textbf{Bootstrap scope.} The bootstrap covers only validation sampling variability.
+\end{itemize}
+The three Q1e failure modes, where the code runs but the result is invalid, also apply (next paragraph).
+
+\paragraph{Results that are invalid even though the code runs (Q1e).}
+\begin{enumerate}[leftmargin=1.4em]
+\item \textbf{Post-outcome feature.} The call duration is only known after the conversation ends. When it is
+used as an input, the CV ROC-AUC rises from 0.793 to 0.935, and the validation ROC-AUC from 0.798 to 0.937 (Table~\ref{tab:q1_leakage}).
+The validation score cannot catch this because the validation rows also contain the duration column. We therefore removed duration from the models.
+\item \textbf{Temporal ordering.} The file is ordered by time; the interest rate stays around 4.9 in the first
+half of the file and then falls to about 0.8, while the share of ``yes'' answers increases. With a random split
+the ROC-AUC is 0.76--0.81, but when the model is trained on earlier rows and evaluated on later ones it drops to
+0.33--0.71, and at the 0.5 and 0.6 cuts it is even below 0.5, i.e.\ the ranking is reversed
+(Table~\ref{tab:q1_temporal_split}). This is temporal drift: the model
+has learned relationships specific to its own time period. Therefore the test score, which also comes from a
+random split, makes performance on a future campaign look better than it is. We therefore report the temporal evaluation separately.
+\item \textbf{Accuracy under class imbalance.} The dummy model always says ``no'' and is correct 88.7\,\% of
+the time. This value is simply the share of ``no'' in the data: 88.7\,\% of the data is ``no''. Its Macro-F1
+is 0.47 (Table~\ref{tab:q2_validation}); it never finds a ``yes'' and only catches the ``no'' answers. Macro-F1 computes F1 separately for each
+class and averages them with equal weight: the dummy's F1 is 0.94 for ``no'' but 0 for ``yes'', so its Macro-F1 is
+0.47, whereas accuracy is dominated by the majority class. This is why Macro-F1 should be used instead of accuracy. We therefore used Macro-F1 (with the threshold-free PR-AUC for hyperparameter selection).
+\end{enumerate}

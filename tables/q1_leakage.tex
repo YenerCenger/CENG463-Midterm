@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Leakage demonstration: valid pipeline versus deliberately invalid procedures (INVALID rows are for demonstration only). INVALID\_B fits preprocessing and SelectKBest on all training rows before CV, and on training + validation rows before the validation evaluation.}
+\label{tab:q1_leakage}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+procedure & cv\_roc\_auc & cv\_pr\_auc & cv\_macro\_f1 & cv\_roc\_auc\_sd & cv\_pr\_auc\_sd & cv\_macro\_f1\_sd & val\_roc\_auc & val\_pr\_auc & val\_macro\_f1 \\
+\midrule
+VALID & 0.7935 & 0.4570 & 0.6523 & 0.0107 & 0.0250 & 0.0098 & 0.7985 & 0.4648 & 0.6400 \\
+INVALID\_A: duration as input & 0.9350 & 0.6011 & 0.7380 & 0.0034 & 0.0176 & 0.0054 & 0.9370 & 0.5993 & 0.7297 \\
+INVALID\_B: preprocessing + selection before splitting & 0.7941 & 0.4467 & 0.6320 & 0.0131 & 0.0243 & 0.0088 & 0.7936 & 0.4481 & 0.6326 \\
+VALID + SelectKBest inside pipeline & 0.7942 & 0.4447 & 0.6327 & 0.0129 & 0.0282 & 0.0090 & 0.7936 & 0.4481 & 0.6326 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

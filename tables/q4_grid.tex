@@ -1,0 +1,432 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Q4 hyperparameter search: 5-fold CV PR-AUC (average precision) on the training partition.}
+\label{tab:q4_grid}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrr}
+\toprule
+model & configuration & train\_pr\_auc & cv\_pr\_auc & cv\_sd & fit\_time\_s & rank \\
+\midrule
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=3, min\_samples\_leaf=1 & 0.3854 & 0.3786 & 0.0185 & 0.1785 & 215 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=3, min\_samples\_leaf=10 & 0.3854 & 0.3786 & 0.0185 & 0.1559 & 215 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=3, min\_samples\_leaf=50 & 0.3818 & 0.3753 & 0.0204 & 0.1171 & 237 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=3, min\_samples\_leaf=200 & 0.3866 & 0.3803 & 0.0189 & 0.1120 & 203 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=5, min\_samples\_leaf=1 & 0.4531 & 0.4094 & 0.0139 & 0.1448 & 142 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=5, min\_samples\_leaf=10 & 0.4497 & 0.4133 & 0.0149 & 0.1390 & 119 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=5, min\_samples\_leaf=50 & 0.4460 & 0.4230 & 0.0190 & 0.1485 & 67 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=5, min\_samples\_leaf=200 & 0.4274 & 0.4165 & 0.0212 & 0.1551 & 104 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=8, min\_samples\_leaf=1 & 0.5490 & 0.3825 & 0.0201 & 0.1812 & 192 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=8, min\_samples\_leaf=10 & 0.5209 & 0.4159 & 0.0235 & 0.1820 & 108 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=8, min\_samples\_leaf=50 & 0.4887 & 0.4387 & 0.0238 & 0.1639 & 21 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=8, min\_samples\_leaf=200 & 0.4454 & 0.4254 & 0.0232 & 0.1469 & 62 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=12, min\_samples\_leaf=1 & 0.6894 & 0.3018 & 0.0189 & 0.2044 & 275 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=12, min\_samples\_leaf=10 & 0.5869 & 0.3953 & 0.0182 & 0.2118 & 170 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=12, min\_samples\_leaf=50 & 0.5091 & 0.4394 & 0.0235 & 0.1964 & 15 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=12, min\_samples\_leaf=200 & 0.4498 & 0.4260 & 0.0228 & 0.1717 & 58 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=20, min\_samples\_leaf=1 & 0.9262 & 0.2214 & 0.0106 & 0.2447 & 282 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=20, min\_samples\_leaf=10 & 0.6488 & 0.3753 & 0.0154 & 0.2254 & 239 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=20, min\_samples\_leaf=50 & 0.5210 & 0.4389 & 0.0228 & 0.2199 & 19 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=20, min\_samples\_leaf=200 & 0.4500 & 0.4260 & 0.0228 & 0.1900 & 56 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=None, min\_samples\_leaf=1 & 0.9991 & 0.1828 & 0.0092 & 0.3389 & 287 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=None, min\_samples\_leaf=10 & 0.6567 & 0.3682 & 0.0133 & 0.2959 & 259 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=None, min\_samples\_leaf=50 & 0.5213 & 0.4386 & 0.0228 & 0.2412 & 24 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=None, min\_samples\_leaf=200 & 0.4500 & 0.4260 & 0.0228 & 0.1931 & 56 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=3, min\_samples\_leaf=1 & 0.3874 & 0.3790 & 0.0187 & 0.1516 & 210 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=3, min\_samples\_leaf=10 & 0.3874 & 0.3790 & 0.0187 & 0.1442 & 210 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=3, min\_samples\_leaf=50 & 0.3924 & 0.3854 & 0.0204 & 0.1258 & 186 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=3, min\_samples\_leaf=200 & 0.3853 & 0.3785 & 0.0181 & 0.1202 & 219 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=5, min\_samples\_leaf=1 & 0.4579 & 0.4173 & 0.0167 & 0.1685 & 102 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=5, min\_samples\_leaf=10 & 0.4556 & 0.4195 & 0.0166 & 0.1576 & 87 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=5, min\_samples\_leaf=50 & 0.4479 & 0.4264 & 0.0180 & 0.3077 & 54 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=5, min\_samples\_leaf=200 & 0.4257 & 0.4158 & 0.0213 & 0.2018 & 110 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=8, min\_samples\_leaf=1 & 0.5451 & 0.3951 & 0.0220 & 0.1971 & 171 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=8, min\_samples\_leaf=10 & 0.5228 & 0.4185 & 0.0231 & 0.2079 & 90 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=8, min\_samples\_leaf=50 & 0.4880 & 0.4398 & 0.0216 & 0.2235 & 13 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=8, min\_samples\_leaf=200 & 0.4435 & 0.4251 & 0.0234 & 0.1696 & 63 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=12, min\_samples\_leaf=1 & 0.6795 & 0.3178 & 0.0251 & 0.2232 & 273 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=12, min\_samples\_leaf=10 & 0.5887 & 0.4074 & 0.0172 & 0.2388 & 145 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=12, min\_samples\_leaf=50 & 0.5093 & 0.4417 & 0.0241 & 0.2013 & 4 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=12, min\_samples\_leaf=200 & 0.4492 & 0.4274 & 0.0241 & 0.2011 & 48 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=20, min\_samples\_leaf=1 & 0.9088 & 0.2297 & 0.0137 & 0.2557 & 280 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=20, min\_samples\_leaf=10 & 0.6534 & 0.3744 & 0.0156 & 0.2373 & 240 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=20, min\_samples\_leaf=50 & 0.5220 & 0.4401 & 0.0235 & 0.2010 & 8 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=20, min\_samples\_leaf=200 & 0.4500 & 0.4271 & 0.0238 & 0.1828 & 49 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=None, min\_samples\_leaf=1 & 0.9991 & 0.1801 & 0.0138 & 0.3029 & 288 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=None, min\_samples\_leaf=10 & 0.6652 & 0.3662 & 0.0153 & 0.2863 & 261 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=None, min\_samples\_leaf=50 & 0.5229 & 0.4401 & 0.0234 & 0.3543 & 10 \\
+tree & ccp\_alpha=0.0, class\_weight=None, criterion=entropy, max\_depth=None, min\_samples\_leaf=200 & 0.4500 & 0.4271 & 0.0238 & 0.3073 & 49 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=3, min\_samples\_leaf=1 & 0.3820 & 0.3784 & 0.0197 & 0.1802 & 232 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=3, min\_samples\_leaf=10 & 0.3875 & 0.3816 & 0.0189 & 0.1865 & 199 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=3, min\_samples\_leaf=50 & 0.3876 & 0.3826 & 0.0189 & 0.1438 & 191 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=3, min\_samples\_leaf=200 & 0.3846 & 0.3796 & 0.0191 & 0.1260 & 207 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=5, min\_samples\_leaf=1 & 0.4392 & 0.4192 & 0.0167 & 0.1438 & 89 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=5, min\_samples\_leaf=10 & 0.4470 & 0.4174 & 0.0152 & 0.1422 & 100 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=5, min\_samples\_leaf=50 & 0.4436 & 0.4206 & 0.0157 & 0.1480 & 80 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=5, min\_samples\_leaf=200 & 0.4268 & 0.4172 & 0.0225 & 0.1584 & 103 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=8, min\_samples\_leaf=1 & 0.5054 & 0.4180 & 0.0199 & 0.3501 & 92 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=8, min\_samples\_leaf=10 & 0.5198 & 0.4197 & 0.0182 & 0.2170 & 85 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=8, min\_samples\_leaf=50 & 0.4894 & 0.4387 & 0.0192 & 0.2173 & 20 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=8, min\_samples\_leaf=200 & 0.4470 & 0.4295 & 0.0237 & 0.2035 & 38 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=12, min\_samples\_leaf=1 & 0.6334 & 0.3503 & 0.0106 & 0.2595 & 269 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=12, min\_samples\_leaf=10 & 0.5933 & 0.4010 & 0.0199 & 0.2859 & 154 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=12, min\_samples\_leaf=50 & 0.5111 & 0.4400 & 0.0206 & 0.2486 & 11 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=12, min\_samples\_leaf=200 & 0.4527 & 0.4316 & 0.0235 & 0.2333 & 33 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=20, min\_samples\_leaf=1 & 0.9220 & 0.2228 & 0.0089 & 0.3169 & 281 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=20, min\_samples\_leaf=10 & 0.6574 & 0.3722 & 0.0215 & 0.2709 & 245 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=20, min\_samples\_leaf=50 & 0.5226 & 0.4386 & 0.0211 & 0.2337 & 22 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=20, min\_samples\_leaf=200 & 0.4534 & 0.4313 & 0.0231 & 0.1692 & 34 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=None, min\_samples\_leaf=1 & 0.9991 & 0.1837 & 0.0024 & 0.2795 & 286 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=None, min\_samples\_leaf=10 & 0.6644 & 0.3674 & 0.0207 & 0.2528 & 260 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=None, min\_samples\_leaf=50 & 0.5229 & 0.4386 & 0.0212 & 0.2626 & 23 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=gini, max\_depth=None, min\_samples\_leaf=200 & 0.4534 & 0.4313 & 0.0231 & 0.1989 & 34 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=3, min\_samples\_leaf=1 & 0.3897 & 0.3823 & 0.0186 & 0.1353 & 193 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=3, min\_samples\_leaf=10 & 0.3897 & 0.3823 & 0.0186 & 0.1416 & 193 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=3, min\_samples\_leaf=50 & 0.3897 & 0.3823 & 0.0186 & 0.1468 & 193 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=3, min\_samples\_leaf=200 & 0.3834 & 0.3773 & 0.0182 & 0.1379 & 234 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=5, min\_samples\_leaf=1 & 0.4476 & 0.4149 & 0.0117 & 0.1606 & 114 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=5, min\_samples\_leaf=10 & 0.4502 & 0.4161 & 0.0122 & 0.1586 & 107 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=5, min\_samples\_leaf=50 & 0.4447 & 0.4225 & 0.0159 & 0.1645 & 70 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=5, min\_samples\_leaf=200 & 0.4262 & 0.4151 & 0.0199 & 0.1683 & 112 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=8, min\_samples\_leaf=1 & 0.5246 & 0.4035 & 0.0135 & 0.1901 & 152 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=8, min\_samples\_leaf=10 & 0.5210 & 0.4175 & 0.0207 & 0.1975 & 99 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=8, min\_samples\_leaf=50 & 0.4879 & 0.4392 & 0.0216 & 0.2361 & 17 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=8, min\_samples\_leaf=200 & 0.4453 & 0.4266 & 0.0219 & 0.2282 & 52 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=12, min\_samples\_leaf=1 & 0.6484 & 0.3375 & 0.0176 & 0.2474 & 270 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=12, min\_samples\_leaf=10 & 0.5816 & 0.4060 & 0.0140 & 0.2337 & 150 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=12, min\_samples\_leaf=50 & 0.5086 & 0.4405 & 0.0228 & 0.2224 & 7 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=12, min\_samples\_leaf=200 & 0.4517 & 0.4290 & 0.0218 & 0.2096 & 39 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=20, min\_samples\_leaf=1 & 0.8812 & 0.2441 & 0.0163 & 0.2890 & 278 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=20, min\_samples\_leaf=10 & 0.6513 & 0.3801 & 0.0108 & 0.2638 & 205 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=20, min\_samples\_leaf=50 & 0.5231 & 0.4394 & 0.0226 & 0.2094 & 14 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=20, min\_samples\_leaf=200 & 0.4524 & 0.4286 & 0.0215 & 0.1774 & 43 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=None, min\_samples\_leaf=1 & 0.9991 & 0.1862 & 0.0061 & 0.2652 & 285 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=None, min\_samples\_leaf=10 & 0.6692 & 0.3684 & 0.0090 & 0.2573 & 258 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=None, min\_samples\_leaf=50 & 0.5240 & 0.4392 & 0.0222 & 0.2723 & 18 \\
+tree & ccp\_alpha=0.0, class\_weight=balanced, criterion=entropy, max\_depth=None, min\_samples\_leaf=200 & 0.4524 & 0.4286 & 0.0215 & 0.2133 & 43 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=3, min\_samples\_leaf=1 & 0.3854 & 0.3786 & 0.0185 & 0.1510 & 215 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=3, min\_samples\_leaf=10 & 0.3854 & 0.3786 & 0.0185 & 0.1204 & 215 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=3, min\_samples\_leaf=50 & 0.3818 & 0.3753 & 0.0204 & 0.1359 & 237 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=3, min\_samples\_leaf=200 & 0.3866 & 0.3803 & 0.0189 & 0.1366 & 203 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=5, min\_samples\_leaf=1 & 0.4506 & 0.4103 & 0.0141 & 0.1696 & 131 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=5, min\_samples\_leaf=10 & 0.4474 & 0.4138 & 0.0155 & 0.1668 & 118 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=5, min\_samples\_leaf=50 & 0.4440 & 0.4221 & 0.0197 & 0.1538 & 73 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=5, min\_samples\_leaf=200 & 0.4236 & 0.4143 & 0.0214 & 0.1596 & 116 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=8, min\_samples\_leaf=1 & 0.5113 & 0.4029 & 0.0175 & 0.1959 & 153 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=8, min\_samples\_leaf=10 & 0.4934 & 0.4182 & 0.0278 & 0.2005 & 91 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=8, min\_samples\_leaf=50 & 0.4659 & 0.4297 & 0.0256 & 0.2830 & 37 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=8, min\_samples\_leaf=200 & 0.4307 & 0.4175 & 0.0220 & 0.2105 & 95 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=12, min\_samples\_leaf=1 & 0.5543 & 0.3826 & 0.0180 & 0.3475 & 190 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=12, min\_samples\_leaf=10 & 0.5107 & 0.4126 & 0.0246 & 0.3461 & 123 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=12, min\_samples\_leaf=50 & 0.4696 & 0.4317 & 0.0262 & 0.2350 & 30 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=12, min\_samples\_leaf=200 & 0.4307 & 0.4175 & 0.0220 & 0.2178 & 95 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=20, min\_samples\_leaf=1 & 0.5712 & 0.3730 & 0.0145 & 0.3740 & 244 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=20, min\_samples\_leaf=10 & 0.5133 & 0.4126 & 0.0249 & 0.2832 & 124 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=20, min\_samples\_leaf=50 & 0.4696 & 0.4317 & 0.0262 & 0.2315 & 30 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=20, min\_samples\_leaf=200 & 0.4307 & 0.4175 & 0.0220 & 0.2086 & 95 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=None, min\_samples\_leaf=1 & 0.5742 & 0.3717 & 0.0131 & 0.3047 & 247 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=None, min\_samples\_leaf=10 & 0.5128 & 0.4115 & 0.0233 & 0.2703 & 126 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=None, min\_samples\_leaf=50 & 0.4696 & 0.4317 & 0.0262 & 0.2527 & 30 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=gini, max\_depth=None, min\_samples\_leaf=200 & 0.4307 & 0.4175 & 0.0220 & 0.1745 & 95 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=3, min\_samples\_leaf=1 & 0.3874 & 0.3790 & 0.0187 & 0.1434 & 210 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=3, min\_samples\_leaf=10 & 0.3874 & 0.3790 & 0.0187 & 0.1563 & 210 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=3, min\_samples\_leaf=50 & 0.3924 & 0.3854 & 0.0204 & 0.1323 & 186 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=3, min\_samples\_leaf=200 & 0.3853 & 0.3785 & 0.0181 & 0.1333 & 219 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=5, min\_samples\_leaf=1 & 0.4578 & 0.4173 & 0.0167 & 0.1474 & 101 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=5, min\_samples\_leaf=10 & 0.4551 & 0.4196 & 0.0167 & 0.1559 & 86 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=5, min\_samples\_leaf=50 & 0.4477 & 0.4266 & 0.0182 & 0.1455 & 53 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=5, min\_samples\_leaf=200 & 0.4252 & 0.4153 & 0.0215 & 0.1642 & 111 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=8, min\_samples\_leaf=1 & 0.5444 & 0.3957 & 0.0219 & 0.1936 & 168 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=8, min\_samples\_leaf=10 & 0.5191 & 0.4231 & 0.0234 & 0.1884 & 65 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=8, min\_samples\_leaf=50 & 0.4862 & 0.4411 & 0.0222 & 0.1782 & 6 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=8, min\_samples\_leaf=200 & 0.4419 & 0.4242 & 0.0229 & 0.1571 & 64 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=12, min\_samples\_leaf=1 & 0.6750 & 0.3201 & 0.0218 & 0.2112 & 272 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=12, min\_samples\_leaf=10 & 0.5799 & 0.4096 & 0.0189 & 0.2434 & 141 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=12, min\_samples\_leaf=50 & 0.5044 & 0.4443 & 0.0229 & 0.2192 & 1 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=12, min\_samples\_leaf=200 & 0.4467 & 0.4259 & 0.0228 & 0.1806 & 59 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=20, min\_samples\_leaf=1 & 0.8850 & 0.2413 & 0.0116 & 0.2847 & 279 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=20, min\_samples\_leaf=10 & 0.6340 & 0.3882 & 0.0193 & 0.2383 & 176 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=20, min\_samples\_leaf=50 & 0.5152 & 0.4432 & 0.0222 & 0.2511 & 3 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=20, min\_samples\_leaf=200 & 0.4473 & 0.4257 & 0.0227 & 0.2276 & 60 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=None, min\_samples\_leaf=1 & 0.9784 & 0.2010 & 0.0156 & 0.2904 & 283 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=None, min\_samples\_leaf=10 & 0.6432 & 0.3837 & 0.0197 & 0.3270 & 188 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=None, min\_samples\_leaf=50 & 0.5160 & 0.4433 & 0.0225 & 0.2220 & 2 \\
+tree & ccp\_alpha=0.0001, class\_weight=None, criterion=entropy, max\_depth=None, min\_samples\_leaf=200 & 0.4473 & 0.4257 & 0.0227 & 0.1943 & 60 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=3, min\_samples\_leaf=1 & 0.3820 & 0.3784 & 0.0197 & 0.1314 & 232 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=3, min\_samples\_leaf=10 & 0.3813 & 0.3785 & 0.0197 & 0.1485 & 231 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=3, min\_samples\_leaf=50 & 0.3815 & 0.3795 & 0.0196 & 0.1468 & 209 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=3, min\_samples\_leaf=200 & 0.3790 & 0.3790 & 0.0203 & 0.1586 & 214 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=5, min\_samples\_leaf=1 & 0.4349 & 0.4193 & 0.0178 & 0.1799 & 88 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=5, min\_samples\_leaf=10 & 0.4307 & 0.4179 & 0.0173 & 0.2262 & 94 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=5, min\_samples\_leaf=50 & 0.4268 & 0.4179 & 0.0180 & 0.3094 & 93 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=5, min\_samples\_leaf=200 & 0.4206 & 0.4164 & 0.0234 & 0.1704 & 105 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=8, min\_samples\_leaf=1 & 0.4863 & 0.4225 & 0.0183 & 0.1881 & 72 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=8, min\_samples\_leaf=10 & 0.4727 & 0.4322 & 0.0206 & 0.1923 & 29 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=8, min\_samples\_leaf=50 & 0.4573 & 0.4350 & 0.0193 & 0.1944 & 28 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=8, min\_samples\_leaf=200 & 0.4378 & 0.4260 & 0.0238 & 0.1947 & 55 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=12, min\_samples\_leaf=1 & 0.5686 & 0.3956 & 0.0133 & 0.2399 & 169 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=12, min\_samples\_leaf=10 & 0.5088 & 0.4312 & 0.0211 & 0.2093 & 36 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=12, min\_samples\_leaf=50 & 0.4765 & 0.4382 & 0.0194 & 0.1960 & 25 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=12, min\_samples\_leaf=200 & 0.4433 & 0.4279 & 0.0233 & 0.1795 & 45 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=20, min\_samples\_leaf=1 & 0.7052 & 0.3166 & 0.0067 & 0.2612 & 274 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=20, min\_samples\_leaf=10 & 0.5550 & 0.4162 & 0.0212 & 0.2271 & 106 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=20, min\_samples\_leaf=50 & 0.4872 & 0.4368 & 0.0197 & 0.2151 & 27 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=20, min\_samples\_leaf=200 & 0.4439 & 0.4276 & 0.0231 & 0.1854 & 46 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=None, min\_samples\_leaf=1 & 0.7506 & 0.2868 & 0.0150 & 0.2837 & 276 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=None, min\_samples\_leaf=10 & 0.5605 & 0.4140 & 0.0209 & 0.2585 & 117 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=None, min\_samples\_leaf=50 & 0.4874 & 0.4368 & 0.0197 & 0.1999 & 26 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=gini, max\_depth=None, min\_samples\_leaf=200 & 0.4439 & 0.4276 & 0.0231 & 0.2032 & 46 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=3, min\_samples\_leaf=1 & 0.3897 & 0.3823 & 0.0186 & 0.1348 & 193 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=3, min\_samples\_leaf=10 & 0.3897 & 0.3823 & 0.0186 & 0.1448 & 193 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=3, min\_samples\_leaf=50 & 0.3897 & 0.3823 & 0.0186 & 0.1914 & 193 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=3, min\_samples\_leaf=200 & 0.3834 & 0.3773 & 0.0182 & 0.1556 & 234 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=5, min\_samples\_leaf=1 & 0.4473 & 0.4149 & 0.0117 & 0.1599 & 114 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=5, min\_samples\_leaf=10 & 0.4500 & 0.4159 & 0.0121 & 0.1858 & 109 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=5, min\_samples\_leaf=50 & 0.4446 & 0.4225 & 0.0158 & 0.1596 & 71 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=5, min\_samples\_leaf=200 & 0.4262 & 0.4151 & 0.0199 & 0.1617 & 113 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=8, min\_samples\_leaf=1 & 0.5241 & 0.4041 & 0.0129 & 0.1888 & 151 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=8, min\_samples\_leaf=10 & 0.5166 & 0.4200 & 0.0208 & 0.2070 & 83 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=8, min\_samples\_leaf=50 & 0.4842 & 0.4392 & 0.0205 & 0.2073 & 16 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=8, min\_samples\_leaf=200 & 0.4453 & 0.4266 & 0.0219 & 0.2020 & 51 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=12, min\_samples\_leaf=1 & 0.6451 & 0.3372 & 0.0173 & 0.2352 & 271 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=12, min\_samples\_leaf=10 & 0.5723 & 0.4117 & 0.0211 & 0.2144 & 125 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=12, min\_samples\_leaf=50 & 0.5046 & 0.4412 & 0.0223 & 0.2345 & 5 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=12, min\_samples\_leaf=200 & 0.4515 & 0.4290 & 0.0217 & 0.2078 & 40 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=20, min\_samples\_leaf=1 & 0.8723 & 0.2464 & 0.0171 & 0.2579 & 277 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=20, min\_samples\_leaf=10 & 0.6373 & 0.3899 & 0.0183 & 0.2480 & 175 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=20, min\_samples\_leaf=50 & 0.5189 & 0.4401 & 0.0224 & 0.2395 & 9 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=20, min\_samples\_leaf=200 & 0.4523 & 0.4287 & 0.0214 & 0.2010 & 41 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=None, min\_samples\_leaf=1 & 0.9925 & 0.1932 & 0.0072 & 0.2969 & 284 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=None, min\_samples\_leaf=10 & 0.6539 & 0.3795 & 0.0174 & 0.2884 & 208 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=None, min\_samples\_leaf=50 & 0.5198 & 0.4398 & 0.0220 & 0.2403 & 12 \\
+tree & ccp\_alpha=0.0001, class\_weight=balanced, criterion=entropy, max\_depth=None, min\_samples\_leaf=200 & 0.4523 & 0.4287 & 0.0214 & 0.1968 & 41 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=3, min\_samples\_leaf=1 & 0.3710 & 0.3691 & 0.0191 & 0.1300 & 256 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=3, min\_samples\_leaf=10 & 0.3710 & 0.3691 & 0.0191 & 0.1367 & 256 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=3, min\_samples\_leaf=50 & 0.3638 & 0.3619 & 0.0204 & 0.1734 & 262 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=3, min\_samples\_leaf=200 & 0.3536 & 0.3534 & 0.0192 & 0.1870 & 263 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=5, min\_samples\_leaf=1 & 0.3794 & 0.3785 & 0.0192 & 0.2287 & 221 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=5, min\_samples\_leaf=10 & 0.3794 & 0.3785 & 0.0192 & 0.2928 & 221 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=5, min\_samples\_leaf=50 & 0.3722 & 0.3715 & 0.0208 & 0.2201 & 248 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=5, min\_samples\_leaf=200 & 0.3536 & 0.3534 & 0.0192 & 0.1687 & 263 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=8, min\_samples\_leaf=1 & 0.3794 & 0.3785 & 0.0192 & 0.2356 & 221 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=8, min\_samples\_leaf=10 & 0.3794 & 0.3785 & 0.0192 & 0.2536 & 221 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=8, min\_samples\_leaf=50 & 0.3722 & 0.3715 & 0.0208 & 0.2838 & 248 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=8, min\_samples\_leaf=200 & 0.3536 & 0.3534 & 0.0192 & 0.2311 & 263 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=12, min\_samples\_leaf=1 & 0.3794 & 0.3785 & 0.0192 & 0.2435 & 221 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=12, min\_samples\_leaf=10 & 0.3794 & 0.3785 & 0.0192 & 0.2403 & 221 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=12, min\_samples\_leaf=50 & 0.3722 & 0.3715 & 0.0208 & 0.1978 & 248 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=12, min\_samples\_leaf=200 & 0.3536 & 0.3534 & 0.0192 & 0.1893 & 263 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=20, min\_samples\_leaf=1 & 0.3794 & 0.3785 & 0.0192 & 0.3754 & 221 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=20, min\_samples\_leaf=10 & 0.3794 & 0.3785 & 0.0192 & 0.3349 & 221 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=20, min\_samples\_leaf=50 & 0.3722 & 0.3715 & 0.0208 & 0.2379 & 248 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=20, min\_samples\_leaf=200 & 0.3536 & 0.3534 & 0.0192 & 0.1956 & 263 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=None, min\_samples\_leaf=1 & 0.3794 & 0.3785 & 0.0192 & 0.2907 & 221 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=None, min\_samples\_leaf=10 & 0.3794 & 0.3785 & 0.0192 & 0.2625 & 221 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=None, min\_samples\_leaf=50 & 0.3722 & 0.3715 & 0.0208 & 0.2358 & 248 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=gini, max\_depth=None, min\_samples\_leaf=200 & 0.3536 & 0.3534 & 0.0192 & 0.2110 & 263 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=3, min\_samples\_leaf=1 & 0.3777 & 0.3737 & 0.0217 & 0.1613 & 242 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=3, min\_samples\_leaf=10 & 0.3777 & 0.3737 & 0.0217 & 0.1605 & 242 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=3, min\_samples\_leaf=50 & 0.3830 & 0.3800 & 0.0237 & 0.1407 & 206 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=3, min\_samples\_leaf=200 & 0.3766 & 0.3738 & 0.0227 & 0.1507 & 241 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=5, min\_samples\_leaf=1 & 0.4165 & 0.4090 & 0.0259 & 0.1692 & 143 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=5, min\_samples\_leaf=10 & 0.4157 & 0.4089 & 0.0258 & 0.1610 & 144 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=5, min\_samples\_leaf=50 & 0.4135 & 0.4099 & 0.0245 & 0.1778 & 140 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=5, min\_samples\_leaf=200 & 0.3933 & 0.3881 & 0.0252 & 0.1679 & 177 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=8, min\_samples\_leaf=1 & 0.4185 & 0.4102 & 0.0256 & 0.1961 & 132 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=8, min\_samples\_leaf=10 & 0.4177 & 0.4101 & 0.0255 & 0.2196 & 136 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=8, min\_samples\_leaf=50 & 0.4152 & 0.4109 & 0.0243 & 0.2135 & 127 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=8, min\_samples\_leaf=200 & 0.3933 & 0.3881 & 0.0252 & 0.1957 & 177 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=12, min\_samples\_leaf=1 & 0.4185 & 0.4102 & 0.0256 & 0.2766 & 132 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=12, min\_samples\_leaf=10 & 0.4177 & 0.4101 & 0.0255 & 0.2661 & 136 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=12, min\_samples\_leaf=50 & 0.4152 & 0.4109 & 0.0243 & 0.2633 & 127 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=12, min\_samples\_leaf=200 & 0.3933 & 0.3881 & 0.0252 & 0.2287 & 177 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=20, min\_samples\_leaf=1 & 0.4185 & 0.4102 & 0.0256 & 0.2952 & 132 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=20, min\_samples\_leaf=10 & 0.4177 & 0.4101 & 0.0255 & 0.2720 & 136 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=20, min\_samples\_leaf=50 & 0.4152 & 0.4109 & 0.0243 & 0.2742 & 127 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=20, min\_samples\_leaf=200 & 0.3933 & 0.3881 & 0.0252 & 0.2068 & 177 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=None, min\_samples\_leaf=1 & 0.4185 & 0.4102 & 0.0256 & 0.3394 & 132 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=None, min\_samples\_leaf=10 & 0.4177 & 0.4101 & 0.0255 & 0.2844 & 136 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=None, min\_samples\_leaf=50 & 0.4152 & 0.4109 & 0.0243 & 0.2287 & 127 \\
+tree & ccp\_alpha=0.001, class\_weight=None, criterion=entropy, max\_depth=None, min\_samples\_leaf=200 & 0.3933 & 0.3881 & 0.0252 & 0.1791 & 177 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=3, min\_samples\_leaf=1 & 0.3734 & 0.3711 & 0.0201 & 0.1280 & 253 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=3, min\_samples\_leaf=10 & 0.3734 & 0.3711 & 0.0201 & 0.1849 & 253 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=3, min\_samples\_leaf=50 & 0.3736 & 0.3721 & 0.0201 & 0.1833 & 246 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=3, min\_samples\_leaf=200 & 0.3708 & 0.3709 & 0.0213 & 0.1627 & 255 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=5, min\_samples\_leaf=1 & 0.3943 & 0.3932 & 0.0168 & 0.1983 & 172 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=5, min\_samples\_leaf=10 & 0.3943 & 0.3932 & 0.0168 & 0.1958 & 172 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=5, min\_samples\_leaf=50 & 0.3922 & 0.3915 & 0.0171 & 0.2023 & 174 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=5, min\_samples\_leaf=200 & 0.3841 & 0.3831 & 0.0207 & 0.1888 & 189 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=8, min\_samples\_leaf=1 & 0.4022 & 0.3978 & 0.0188 & 0.2194 & 162 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=8, min\_samples\_leaf=10 & 0.4022 & 0.3978 & 0.0188 & 0.1946 & 162 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=8, min\_samples\_leaf=50 & 0.4002 & 0.3962 & 0.0180 & 0.2071 & 167 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=8, min\_samples\_leaf=200 & 0.3876 & 0.3855 & 0.0209 & 0.2367 & 182 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=12, min\_samples\_leaf=1 & 0.4027 & 0.3983 & 0.0193 & 0.3076 & 156 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=12, min\_samples\_leaf=10 & 0.4027 & 0.3983 & 0.0193 & 0.2243 & 156 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=12, min\_samples\_leaf=50 & 0.4006 & 0.3966 & 0.0186 & 0.2250 & 164 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=12, min\_samples\_leaf=200 & 0.3876 & 0.3855 & 0.0209 & 0.1890 & 182 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=20, min\_samples\_leaf=1 & 0.4027 & 0.3983 & 0.0193 & 0.2832 & 156 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=20, min\_samples\_leaf=10 & 0.4027 & 0.3983 & 0.0193 & 0.2548 & 156 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=20, min\_samples\_leaf=50 & 0.4006 & 0.3966 & 0.0186 & 0.2274 & 164 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=20, min\_samples\_leaf=200 & 0.3876 & 0.3855 & 0.0209 & 0.2052 & 182 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=None, min\_samples\_leaf=1 & 0.4027 & 0.3983 & 0.0193 & 0.3115 & 156 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=None, min\_samples\_leaf=10 & 0.4027 & 0.3983 & 0.0193 & 0.2788 & 156 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=None, min\_samples\_leaf=50 & 0.4006 & 0.3966 & 0.0186 & 0.2215 & 164 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=gini, max\_depth=None, min\_samples\_leaf=200 & 0.3876 & 0.3855 & 0.0209 & 0.1773 & 182 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=3, min\_samples\_leaf=1 & 0.3832 & 0.3803 & 0.0186 & 0.1421 & 200 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=3, min\_samples\_leaf=10 & 0.3832 & 0.3803 & 0.0186 & 0.1431 & 200 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=3, min\_samples\_leaf=50 & 0.3832 & 0.3803 & 0.0186 & 0.1720 & 200 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=3, min\_samples\_leaf=200 & 0.3779 & 0.3765 & 0.0189 & 0.1739 & 236 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=5, min\_samples\_leaf=1 & 0.4189 & 0.4130 & 0.0232 & 0.1811 & 121 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=5, min\_samples\_leaf=10 & 0.4182 & 0.4129 & 0.0231 & 0.2509 & 122 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=5, min\_samples\_leaf=50 & 0.4174 & 0.4131 & 0.0228 & 0.1897 & 120 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=5, min\_samples\_leaf=200 & 0.4087 & 0.4009 & 0.0239 & 0.2021 & 155 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=8, min\_samples\_leaf=1 & 0.4314 & 0.4201 & 0.0258 & 0.2195 & 82 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=8, min\_samples\_leaf=10 & 0.4305 & 0.4203 & 0.0254 & 0.2213 & 81 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=8, min\_samples\_leaf=50 & 0.4288 & 0.4198 & 0.0256 & 0.2171 & 84 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=8, min\_samples\_leaf=200 & 0.4157 & 0.4061 & 0.0238 & 0.2097 & 149 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=12, min\_samples\_leaf=1 & 0.4340 & 0.4216 & 0.0255 & 0.2655 & 77 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=12, min\_samples\_leaf=10 & 0.4326 & 0.4219 & 0.0253 & 0.2695 & 74 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=12, min\_samples\_leaf=50 & 0.4341 & 0.4231 & 0.0253 & 0.2478 & 66 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=12, min\_samples\_leaf=200 & 0.4159 & 0.4061 & 0.0238 & 0.1971 & 146 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=20, min\_samples\_leaf=1 & 0.4340 & 0.4216 & 0.0255 & 0.3071 & 77 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=20, min\_samples\_leaf=10 & 0.4326 & 0.4219 & 0.0253 & 0.3233 & 74 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=20, min\_samples\_leaf=50 & 0.4344 & 0.4229 & 0.0253 & 0.3948 & 68 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=20, min\_samples\_leaf=200 & 0.4159 & 0.4061 & 0.0238 & 0.3611 & 146 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=None, min\_samples\_leaf=1 & 0.4340 & 0.4216 & 0.0255 & 0.4087 & 77 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=None, min\_samples\_leaf=10 & 0.4326 & 0.4219 & 0.0253 & 0.2994 & 74 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=None, min\_samples\_leaf=50 & 0.4344 & 0.4229 & 0.0253 & 0.2543 & 68 \\
+tree & ccp\_alpha=0.001, class\_weight=balanced, criterion=entropy, max\_depth=None, min\_samples\_leaf=200 & 0.4159 & 0.4061 & 0.0238 & 0.1869 & 146 \\
+random\_forest & max\_depth=3, max\_features=sqrt, n\_estimators=50 & 0.4468 & 0.4366 & 0.0283 & 0.4003 & 60 \\
+random\_forest & max\_depth=3, max\_features=sqrt, n\_estimators=100 & 0.4495 & 0.4416 & 0.0306 & 0.7338 & 55 \\
+random\_forest & max\_depth=3, max\_features=sqrt, n\_estimators=300 & 0.4519 & 0.4409 & 0.0295 & 2.2666 & 57 \\
+random\_forest & max\_depth=3, max\_features=sqrt, n\_estimators=600 & 0.4513 & 0.4414 & 0.0296 & 4.6790 & 56 \\
+random\_forest & max\_depth=3, max\_features=0.3, n\_estimators=50 & 0.4519 & 0.4445 & 0.0253 & 0.7361 & 54 \\
+random\_forest & max\_depth=3, max\_features=0.3, n\_estimators=100 & 0.4574 & 0.4477 & 0.0268 & 1.5248 & 52 \\
+random\_forest & max\_depth=3, max\_features=0.3, n\_estimators=300 & 0.4609 & 0.4506 & 0.0280 & 4.1674 & 49 \\
+random\_forest & max\_depth=3, max\_features=0.3, n\_estimators=600 & 0.4622 & 0.4517 & 0.0281 & 7.5505 & 46 \\
+random\_forest & max\_depth=3, max\_features=0.6, n\_estimators=50 & 0.4518 & 0.4386 & 0.0282 & 1.0753 & 59 \\
+random\_forest & max\_depth=3, max\_features=0.6, n\_estimators=100 & 0.4541 & 0.4405 & 0.0290 & 2.0192 & 58 \\
+random\_forest & max\_depth=3, max\_features=0.6, n\_estimators=300 & 0.4609 & 0.4475 & 0.0298 & 5.9009 & 53 \\
+random\_forest & max\_depth=3, max\_features=0.6, n\_estimators=600 & 0.4629 & 0.4498 & 0.0290 & 11.4855 & 50 \\
+random\_forest & max\_depth=4, max\_features=sqrt, n\_estimators=50 & 0.4719 & 0.4494 & 0.0252 & 0.5068 & 51 \\
+random\_forest & max\_depth=4, max\_features=sqrt, n\_estimators=100 & 0.4729 & 0.4523 & 0.0273 & 0.8117 & 43 \\
+random\_forest & max\_depth=4, max\_features=sqrt, n\_estimators=300 & 0.4732 & 0.4519 & 0.0280 & 2.2882 & 44 \\
+random\_forest & max\_depth=4, max\_features=sqrt, n\_estimators=600 & 0.4717 & 0.4514 & 0.0288 & 4.5817 & 47 \\
+random\_forest & max\_depth=4, max\_features=0.3, n\_estimators=50 & 0.4818 & 0.4590 & 0.0259 & 0.7507 & 38 \\
+random\_forest & max\_depth=4, max\_features=0.3, n\_estimators=100 & 0.4864 & 0.4632 & 0.0259 & 1.4676 & 27 \\
+random\_forest & max\_depth=4, max\_features=0.3, n\_estimators=300 & 0.4875 & 0.4623 & 0.0275 & 4.2230 & 32 \\
+random\_forest & max\_depth=4, max\_features=0.3, n\_estimators=600 & 0.4879 & 0.4628 & 0.0272 & 8.1816 & 30 \\
+random\_forest & max\_depth=4, max\_features=0.6, n\_estimators=50 & 0.4831 & 0.4583 & 0.0269 & 1.2314 & 40 \\
+random\_forest & max\_depth=4, max\_features=0.6, n\_estimators=100 & 0.4872 & 0.4612 & 0.0265 & 2.3932 & 34 \\
+random\_forest & max\_depth=4, max\_features=0.6, n\_estimators=300 & 0.4902 & 0.4629 & 0.0264 & 6.9386 & 29 \\
+random\_forest & max\_depth=4, max\_features=0.6, n\_estimators=600 & 0.4910 & 0.4639 & 0.0260 & 13.8729 & 25 \\
+random\_forest & max\_depth=6, max\_features=sqrt, n\_estimators=50 & 0.5130 & 0.4593 & 0.0270 & 0.5386 & 37 \\
+random\_forest & max\_depth=6, max\_features=sqrt, n\_estimators=100 & 0.5166 & 0.4630 & 0.0275 & 1.0179 & 28 \\
+random\_forest & max\_depth=6, max\_features=sqrt, n\_estimators=300 & 0.5182 & 0.4628 & 0.0273 & 2.9580 & 31 \\
+random\_forest & max\_depth=6, max\_features=sqrt, n\_estimators=600 & 0.5187 & 0.4635 & 0.0278 & 5.5422 & 26 \\
+random\_forest & max\_depth=6, max\_features=0.3, n\_estimators=50 & 0.5294 & 0.4701 & 0.0231 & 0.9189 & 8 \\
+random\_forest & max\_depth=6, max\_features=0.3, n\_estimators=100 & 0.5320 & 0.4704 & 0.0223 & 1.7980 & 5 \\
+random\_forest & max\_depth=6, max\_features=0.3, n\_estimators=300 & 0.5329 & 0.4688 & 0.0234 & 5.1766 & 14 \\
+random\_forest & max\_depth=6, max\_features=0.3, n\_estimators=600 & 0.5330 & 0.4695 & 0.0245 & 10.3479 & 10 \\
+random\_forest & max\_depth=6, max\_features=0.6, n\_estimators=50 & 0.5384 & 0.4713 & 0.0226 & 1.6554 & 3 \\
+random\_forest & max\_depth=6, max\_features=0.6, n\_estimators=100 & 0.5395 & 0.4708 & 0.0219 & 3.1633 & 4 \\
+random\_forest & max\_depth=6, max\_features=0.6, n\_estimators=300 & 0.5409 & 0.4695 & 0.0221 & 9.6898 & 9 \\
+random\_forest & max\_depth=6, max\_features=0.6, n\_estimators=600 & 0.5412 & 0.4693 & 0.0216 & 19.2190 & 11 \\
+random\_forest & max\_depth=8, max\_features=sqrt, n\_estimators=50 & 0.5650 & 0.4678 & 0.0250 & 0.6060 & 19 \\
+random\_forest & max\_depth=8, max\_features=sqrt, n\_estimators=100 & 0.5673 & 0.4689 & 0.0246 & 1.1251 & 12 \\
+random\_forest & max\_depth=8, max\_features=sqrt, n\_estimators=300 & 0.5695 & 0.4686 & 0.0242 & 3.4097 & 15 \\
+random\_forest & max\_depth=8, max\_features=sqrt, n\_estimators=600 & 0.5699 & 0.4689 & 0.0240 & 7.2297 & 13 \\
+random\_forest & max\_depth=8, max\_features=0.3, n\_estimators=50 & 0.5937 & 0.4704 & 0.0215 & 1.2974 & 6 \\
+random\_forest & max\_depth=8, max\_features=0.3, n\_estimators=100 & 0.5963 & 0.4728 & 0.0218 & 3.0662 & 1 \\
+random\_forest & max\_depth=8, max\_features=0.3, n\_estimators=300 & 0.5973 & 0.4714 & 0.0222 & 6.7847 & 2 \\
+random\_forest & max\_depth=8, max\_features=0.3, n\_estimators=600 & 0.5977 & 0.4703 & 0.0211 & 14.2661 & 7 \\
+random\_forest & max\_depth=8, max\_features=0.6, n\_estimators=50 & 0.6077 & 0.4655 & 0.0202 & 2.1773 & 23 \\
+random\_forest & max\_depth=8, max\_features=0.6, n\_estimators=100 & 0.6099 & 0.4679 & 0.0177 & 4.6717 & 18 \\
+random\_forest & max\_depth=8, max\_features=0.6, n\_estimators=300 & 0.6117 & 0.4678 & 0.0197 & 14.7874 & 20 \\
+random\_forest & max\_depth=8, max\_features=0.6, n\_estimators=600 & 0.6114 & 0.4680 & 0.0201 & 26.0734 & 17 \\
+random\_forest & max\_depth=12, max\_features=sqrt, n\_estimators=50 & 0.7098 & 0.4646 & 0.0201 & 0.7851 & 24 \\
+random\_forest & max\_depth=12, max\_features=sqrt, n\_estimators=100 & 0.7153 & 0.4674 & 0.0212 & 1.5220 & 22 \\
+random\_forest & max\_depth=12, max\_features=sqrt, n\_estimators=300 & 0.7198 & 0.4686 & 0.0218 & 4.4490 & 16 \\
+random\_forest & max\_depth=12, max\_features=sqrt, n\_estimators=600 & 0.7197 & 0.4676 & 0.0215 & 8.7598 & 21 \\
+random\_forest & max\_depth=12, max\_features=0.3, n\_estimators=50 & 0.7625 & 0.4586 & 0.0169 & 1.4365 & 39 \\
+random\_forest & max\_depth=12, max\_features=0.3, n\_estimators=100 & 0.7663 & 0.4614 & 0.0174 & 2.7898 & 33 \\
+random\_forest & max\_depth=12, max\_features=0.3, n\_estimators=300 & 0.7689 & 0.4607 & 0.0182 & 8.5125 & 36 \\
+random\_forest & max\_depth=12, max\_features=0.3, n\_estimators=600 & 0.7694 & 0.4610 & 0.0188 & 19.7055 & 35 \\
+random\_forest & max\_depth=12, max\_features=0.6, n\_estimators=50 & 0.7766 & 0.4509 & 0.0188 & 4.1410 & 48 \\
+random\_forest & max\_depth=12, max\_features=0.6, n\_estimators=100 & 0.7823 & 0.4517 & 0.0175 & 6.4990 & 45 \\
+random\_forest & max\_depth=12, max\_features=0.6, n\_estimators=300 & 0.7853 & 0.4549 & 0.0174 & 17.6285 & 42 \\
+random\_forest & max\_depth=12, max\_features=0.6, n\_estimators=600 & 0.7853 & 0.4556 & 0.0167 & 33.0290 & 41 \\
+random\_forest & max\_depth=None, max\_features=sqrt, n\_estimators=50 & 0.9990 & 0.4041 & 0.0097 & 1.3104 & 71 \\
+random\_forest & max\_depth=None, max\_features=sqrt, n\_estimators=100 & 0.9993 & 0.4164 & 0.0110 & 2.5978 & 65 \\
+random\_forest & max\_depth=None, max\_features=sqrt, n\_estimators=300 & 0.9993 & 0.4207 & 0.0143 & 6.0051 & 62 \\
+random\_forest & max\_depth=None, max\_features=sqrt, n\_estimators=600 & 0.9993 & 0.4217 & 0.0140 & 11.3457 & 61 \\
+random\_forest & max\_depth=None, max\_features=0.3, n\_estimators=50 & 0.9989 & 0.4101 & 0.0136 & 1.8528 & 69 \\
+random\_forest & max\_depth=None, max\_features=0.3, n\_estimators=100 & 0.9992 & 0.4135 & 0.0134 & 3.4895 & 66 \\
+random\_forest & max\_depth=None, max\_features=0.3, n\_estimators=300 & 0.9993 & 0.4189 & 0.0140 & 10.7376 & 64 \\
+random\_forest & max\_depth=None, max\_features=0.3, n\_estimators=600 & 0.9993 & 0.4198 & 0.0138 & 21.0582 & 63 \\
+random\_forest & max\_depth=None, max\_features=0.6, n\_estimators=50 & 0.9989 & 0.3969 & 0.0161 & 3.2195 & 72 \\
+random\_forest & max\_depth=None, max\_features=0.6, n\_estimators=100 & 0.9992 & 0.4051 & 0.0127 & 6.5595 & 70 \\
+random\_forest & max\_depth=None, max\_features=0.6, n\_estimators=300 & 0.9993 & 0.4105 & 0.0134 & 19.0585 & 68 \\
+random\_forest & max\_depth=None, max\_features=0.6, n\_estimators=600 & 0.9993 & 0.4127 & 0.0128 & 35.7638 & 67 \\
+adaboost & max\_depth=1, learning\_rate=0.1, n\_estimators=200 & 0.4184 & 0.4181 & 0.0242 & 7.6473 & 32 \\
+adaboost & max\_depth=1, learning\_rate=0.1, n\_estimators=500 & 0.4432 & 0.4404 & 0.0231 & 16.7176 & 29 \\
+adaboost & max\_depth=1, learning\_rate=0.1, n\_estimators=1000 & 0.4448 & 0.4417 & 0.0240 & 31.4903 & 26 \\
+adaboost & max\_depth=1, learning\_rate=0.1, n\_estimators=2000 & 0.4467 & 0.4435 & 0.0238 & 63.0446 & 25 \\
+adaboost & max\_depth=1, learning\_rate=0.2, n\_estimators=200 & 0.4424 & 0.4398 & 0.0231 & 6.4230 & 30 \\
+adaboost & max\_depth=1, learning\_rate=0.2, n\_estimators=500 & 0.4447 & 0.4417 & 0.0240 & 15.6514 & 27 \\
+adaboost & max\_depth=1, learning\_rate=0.2, n\_estimators=1000 & 0.4470 & 0.4443 & 0.0238 & 30.7829 & 23 \\
+adaboost & max\_depth=1, learning\_rate=0.2, n\_estimators=2000 & 0.4499 & 0.4464 & 0.0240 & 60.1361 & 21 \\
+adaboost & max\_depth=1, learning\_rate=0.5, n\_estimators=200 & 0.4388 & 0.4364 & 0.0228 & 6.0473 & 31 \\
+adaboost & max\_depth=1, learning\_rate=0.5, n\_estimators=500 & 0.4461 & 0.4414 & 0.0220 & 14.8898 & 28 \\
+adaboost & max\_depth=1, learning\_rate=0.5, n\_estimators=1000 & 0.4509 & 0.4464 & 0.0235 & 30.0454 & 22 \\
+adaboost & max\_depth=1, learning\_rate=0.5, n\_estimators=2000 & 0.4566 & 0.4510 & 0.0248 & 57.8051 & 18 \\
+adaboost & max\_depth=1, learning\_rate=1.0, n\_estimators=200 & 0.4483 & 0.4437 & 0.0266 & 5.8690 & 24 \\
+adaboost & max\_depth=1, learning\_rate=1.0, n\_estimators=500 & 0.4564 & 0.4502 & 0.0256 & 14.5641 & 19 \\
+adaboost & max\_depth=1, learning\_rate=1.0, n\_estimators=1000 & 0.4606 & 0.4531 & 0.0268 & 28.8146 & 16 \\
+adaboost & max\_depth=1, learning\_rate=1.0, n\_estimators=2000 & 0.4649 & 0.4557 & 0.0279 & 65.9962 & 13 \\
+adaboost & max\_depth=2, learning\_rate=0.1, n\_estimators=200 & 0.4636 & 0.4577 & 0.0241 & 10.1178 & 10 \\
+adaboost & max\_depth=2, learning\_rate=0.1, n\_estimators=500 & 0.4659 & 0.4595 & 0.0239 & 30.2582 & 7 \\
+adaboost & max\_depth=2, learning\_rate=0.1, n\_estimators=1000 & 0.4678 & 0.4600 & 0.0243 & 54.5460 & 5 \\
+adaboost & max\_depth=2, learning\_rate=0.1, n\_estimators=2000 & 0.4692 & 0.4607 & 0.0247 & 118.5241 & 3 \\
+adaboost & max\_depth=2, learning\_rate=0.2, n\_estimators=200 & 0.4652 & 0.4584 & 0.0247 & 13.4524 & 9 \\
+adaboost & max\_depth=2, learning\_rate=0.2, n\_estimators=500 & 0.4679 & 0.4598 & 0.0241 & 29.3572 & 6 \\
+adaboost & max\_depth=2, learning\_rate=0.2, n\_estimators=1000 & 0.4696 & 0.4608 & 0.0244 & 55.0338 & 2 \\
+adaboost & max\_depth=2, learning\_rate=0.2, n\_estimators=2000 & 0.4708 & 0.4614 & 0.0253 & 102.9518 & 1 \\
+adaboost & max\_depth=2, learning\_rate=0.5, n\_estimators=200 & 0.4620 & 0.4524 & 0.0266 & 10.5547 & 17 \\
+adaboost & max\_depth=2, learning\_rate=0.5, n\_estimators=500 & 0.4655 & 0.4545 & 0.0264 & 25.7104 & 14 \\
+adaboost & max\_depth=2, learning\_rate=0.5, n\_estimators=1000 & 0.4707 & 0.4576 & 0.0266 & 50.4422 & 11 \\
+adaboost & max\_depth=2, learning\_rate=0.5, n\_estimators=2000 & 0.4761 & 0.4607 & 0.0265 & 96.3752 & 4 \\
+adaboost & max\_depth=2, learning\_rate=1.0, n\_estimators=200 & 0.4668 & 0.4496 & 0.0257 & 9.5283 & 20 \\
+adaboost & max\_depth=2, learning\_rate=1.0, n\_estimators=500 & 0.4728 & 0.4540 & 0.0225 & 24.0871 & 15 \\
+adaboost & max\_depth=2, learning\_rate=1.0, n\_estimators=1000 & 0.4812 & 0.4563 & 0.0246 & 47.7829 & 12 \\
+adaboost & max\_depth=2, learning\_rate=1.0, n\_estimators=2000 & 0.4897 & 0.4593 & 0.0244 & 77.1657 & 8 \\
+gradient\_boosting & learning\_rate=0.03, max\_depth=1, n\_estimators=100 & 0.4000 & 0.4003 & 0.0222 & 3.6812 & 27 \\
+gradient\_boosting & learning\_rate=0.03, max\_depth=1, n\_estimators=300 & 0.4451 & 0.4405 & 0.0231 & 9.6952 & 25 \\
+gradient\_boosting & learning\_rate=0.03, max\_depth=1, n\_estimators=600 & 0.4602 & 0.4523 & 0.0257 & 17.1053 & 21 \\
+gradient\_boosting & learning\_rate=0.03, max\_depth=2, n\_estimators=100 & 0.4603 & 0.4472 & 0.0238 & 4.8350 & 22 \\
+gradient\_boosting & learning\_rate=0.03, max\_depth=2, n\_estimators=300 & 0.4881 & 0.4655 & 0.0267 & 18.4168 & 9 \\
+gradient\_boosting & learning\_rate=0.03, max\_depth=2, n\_estimators=600 & 0.5055 & 0.4702 & 0.0262 & 41.4281 & 3 \\
+gradient\_boosting & learning\_rate=0.03, max\_depth=3, n\_estimators=100 & 0.4859 & 0.4601 & 0.0247 & 7.8099 & 15 \\
+gradient\_boosting & learning\_rate=0.03, max\_depth=3, n\_estimators=300 & 0.5238 & 0.4706 & 0.0256 & 38.2034 & 2 \\
+gradient\_boosting & learning\_rate=0.03, max\_depth=3, n\_estimators=600 & 0.5537 & 0.4695 & 0.0232 & 71.9322 & 7 \\
+gradient\_boosting & learning\_rate=0.1, max\_depth=1, n\_estimators=100 & 0.4488 & 0.4433 & 0.0243 & 6.3332 & 23 \\
+gradient\_boosting & learning\_rate=0.1, max\_depth=1, n\_estimators=300 & 0.4669 & 0.4566 & 0.0268 & 14.4558 & 18 \\
+gradient\_boosting & learning\_rate=0.1, max\_depth=1, n\_estimators=600 & 0.4734 & 0.4599 & 0.0266 & 23.2010 & 16 \\
+gradient\_boosting & learning\_rate=0.1, max\_depth=2, n\_estimators=100 & 0.4913 & 0.4677 & 0.0256 & 7.0871 & 8 \\
+gradient\_boosting & learning\_rate=0.1, max\_depth=2, n\_estimators=300 & 0.5232 & 0.4727 & 0.0248 & 15.1881 & 1 \\
+gradient\_boosting & learning\_rate=0.1, max\_depth=2, n\_estimators=600 & 0.5497 & 0.4698 & 0.0248 & 35.2363 & 5 \\
+gradient\_boosting & learning\_rate=0.1, max\_depth=3, n\_estimators=100 & 0.5302 & 0.4698 & 0.0243 & 6.6065 & 6 \\
+gradient\_boosting & learning\_rate=0.1, max\_depth=3, n\_estimators=300 & 0.5855 & 0.4646 & 0.0223 & 32.1399 & 11 \\
+gradient\_boosting & learning\_rate=0.1, max\_depth=3, n\_estimators=600 & 0.6343 & 0.4606 & 0.0202 & 46.1962 & 14 \\
+gradient\_boosting & learning\_rate=0.3, max\_depth=1, n\_estimators=100 & 0.4676 & 0.4559 & 0.0273 & 2.4971 & 20 \\
+gradient\_boosting & learning\_rate=0.3, max\_depth=1, n\_estimators=300 & 0.4787 & 0.4606 & 0.0262 & 7.9038 & 13 \\
+gradient\_boosting & learning\_rate=0.3, max\_depth=1, n\_estimators=600 & 0.4876 & 0.4627 & 0.0250 & 15.7070 & 12 \\
+gradient\_boosting & learning\_rate=0.3, max\_depth=2, n\_estimators=100 & 0.5248 & 0.4699 & 0.0262 & 5.3513 & 4 \\
+gradient\_boosting & learning\_rate=0.3, max\_depth=2, n\_estimators=300 & 0.5716 & 0.4649 & 0.0232 & 17.0411 & 10 \\
+gradient\_boosting & learning\_rate=0.3, max\_depth=2, n\_estimators=600 & 0.6063 & 0.4563 & 0.0211 & 31.6714 & 19 \\
+gradient\_boosting & learning\_rate=0.3, max\_depth=3, n\_estimators=100 & 0.5859 & 0.4594 & 0.0218 & 8.4934 & 17 \\
+gradient\_boosting & learning\_rate=0.3, max\_depth=3, n\_estimators=300 & 0.6709 & 0.4408 & 0.0207 & 22.1177 & 24 \\
+gradient\_boosting & learning\_rate=0.3, max\_depth=3, n\_estimators=600 & 0.7347 & 0.4243 & 0.0159 & 38.8707 & 26 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

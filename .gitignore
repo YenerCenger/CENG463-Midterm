@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data is downloaded, not committed
+data/raw/*
+!data/raw/.gitkeep
+
+# LaTeX build files (the compiled PDF is kept)
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/*.bbl
+report/*.blg
+
+.DS_Store

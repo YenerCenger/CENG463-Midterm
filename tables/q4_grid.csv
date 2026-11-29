@@ -1,0 +1,420 @@
+model,configuration,train_pr_auc,cv_pr_auc,cv_sd,fit_time_s,rank
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=3, min_samples_leaf=1",0.3854266744033639,0.3785746852616702,0.018452402430547236,0.17854762077331543,215
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=3, min_samples_leaf=10",0.3854266744033639,0.3785746852616702,0.018452402430547236,0.15591578483581542,215
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=3, min_samples_leaf=50",0.3818155289637576,0.37531140195853924,0.02043865312039728,0.11713600158691406,237
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=3, min_samples_leaf=200",0.386577158605206,0.38029938402037006,0.01894288362044538,0.11203203201293946,203
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=5, min_samples_leaf=1",0.453128987910658,0.4093803350379539,0.01385802089999691,0.14475388526916505,142
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=5, min_samples_leaf=10",0.44968490998497546,0.4132871682269926,0.014880960920345118,0.13899455070495606,119
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=5, min_samples_leaf=50",0.4460286985247387,0.42296657318657427,0.01903751941717379,0.14846220016479492,67
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=5, min_samples_leaf=200",0.4274206109907485,0.4165391851928109,0.021161103955317683,0.15506105422973632,104
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=8, min_samples_leaf=1",0.5490422418739282,0.3824574281532231,0.02011891697041012,0.18121633529663086,192
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=8, min_samples_leaf=10",0.5209153181660419,0.4159386178681421,0.02349474016900993,0.18195028305053712,108
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=8, min_samples_leaf=50",0.48873278586370195,0.4386805061894975,0.023817103458337187,0.16394648551940919,21
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=8, min_samples_leaf=200",0.44544626235889967,0.42537354758909063,0.023169266356607807,0.14691557884216308,62
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=12, min_samples_leaf=1",0.6894350555918253,0.30177460612770135,0.01889281758930255,0.20443401336669922,275
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=12, min_samples_leaf=10",0.5869377040072369,0.3952582275436306,0.018150074484473033,0.21183252334594727,170
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=12, min_samples_leaf=50",0.5091208053589645,0.43937212167511486,0.02352523923465765,0.1963719367980957,15
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=12, min_samples_leaf=200",0.44979810638845635,0.4259599331604621,0.022751218189832837,0.17174677848815917,58
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=20, min_samples_leaf=1",0.9262031430988611,0.22138110407174802,0.010576021583445505,0.24469904899597167,282
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=20, min_samples_leaf=10",0.6488032055163977,0.37529233418371405,0.01538897359674741,0.22538542747497559,239
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=20, min_samples_leaf=50",0.5209988420856968,0.43889849974793477,0.022832093574993394,0.2198728561401367,19
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=20, min_samples_leaf=200",0.44997746764150987,0.4259897552722606,0.02284653261253177,0.1900178909301758,56
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=None, min_samples_leaf=1",0.999127006564127,0.18279954296740944,0.00915974999985975,0.33893280029296874,287
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=None, min_samples_leaf=10",0.6567383461698356,0.36819358980688593,0.013320870416181135,0.29585976600646974,259
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=None, min_samples_leaf=50",0.5213146824762551,0.4385944715637434,0.022763004331677293,0.24123091697692872,24
+tree,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=None, min_samples_leaf=200",0.44997746764150987,0.4259897552722606,0.02284653261253177,0.1931145668029785,56
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=3, min_samples_leaf=1",0.38735581814907327,0.37903562764112286,0.018673697459688134,0.15159521102905274,210
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=3, min_samples_leaf=10",0.38735581814907327,0.37903562764112286,0.018673697459688134,0.14415664672851564,210
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=3, min_samples_leaf=50",0.3924058981121087,0.3854149945125948,0.02036327392585809,0.125754451751709,186
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=3, min_samples_leaf=200",0.3852884593814064,0.3785476831428033,0.018060307927023213,0.12021045684814453,219
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=5, min_samples_leaf=1",0.45787464974504255,0.4173127244727112,0.016654095048463432,0.16848607063293458,102
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=5, min_samples_leaf=10",0.45562626653131033,0.4194697060584266,0.016622349632713206,0.15764107704162597,87
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=5, min_samples_leaf=50",0.4478838920559056,0.42643189573209445,0.017973678677783538,0.3077125072479248,54
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=5, min_samples_leaf=200",0.42567897068740457,0.415763467866846,0.021285454150853124,0.20183463096618653,110
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=8, min_samples_leaf=1",0.545085552806684,0.39507970021644334,0.022041675693796357,0.19712409973144532,171
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=8, min_samples_leaf=10",0.5227704222095435,0.41851133607717783,0.023098839766555752,0.20786008834838868,90
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=8, min_samples_leaf=50",0.488043836932758,0.43977219600574474,0.021561338495995314,0.22350735664367677,13
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=8, min_samples_leaf=200",0.4435225133674748,0.4251098985317975,0.023434575114297605,0.16962976455688478,63
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=12, min_samples_leaf=1",0.6795178017068151,0.31784424732429584,0.02510469502829249,0.22323904037475586,273
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=12, min_samples_leaf=10",0.5887170578711972,0.4073860313210127,0.01715373248297586,0.23875350952148439,145
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=12, min_samples_leaf=50",0.5092857104528469,0.4416649713175218,0.024052546175114504,0.20133261680603026,4
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=12, min_samples_leaf=200",0.4491933958529245,0.4274442829529145,0.024069019120940505,0.20112204551696777,48
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=20, min_samples_leaf=1",0.9088186071137552,0.2297219172915505,0.013672434726617675,0.25574607849121095,280
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=20, min_samples_leaf=10",0.6534346320151023,0.374449765291466,0.015607507729373023,0.23732447624206543,240
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=20, min_samples_leaf=50",0.5220337033975287,0.4401322301985129,0.02345223291276377,0.2009594440460205,8
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=20, min_samples_leaf=200",0.4499957550172292,0.42707218622713583,0.023779005009244868,0.18277196884155272,49
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=None, min_samples_leaf=1",0.999127006564127,0.18012879373450774,0.013794735453001953,0.3028815269470215,288
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=None, min_samples_leaf=10",0.6651646820032291,0.36622097094192074,0.015268964210209766,0.28631105422973635,261
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=None, min_samples_leaf=50",0.5228957564677017,0.44005191789510933,0.023423310269953958,0.3542844295501709,10
+tree,"ccp_alpha=0.0, class_weight=None, criterion=entropy, max_depth=None, min_samples_leaf=200",0.4499957550172292,0.42707218622713583,0.023779005009244868,0.30729122161865235,49
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=3, min_samples_leaf=1",0.3820243639466061,0.37835827885786916,0.019725318604876616,0.18021707534790038,232
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=3, min_samples_leaf=10",0.3875440641689348,0.3816292502733018,0.01885802469091278,0.1864767074584961,199
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=3, min_samples_leaf=50",0.3876310897508153,0.3825986427438488,0.018866362971891946,0.143818998336792,191
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=3, min_samples_leaf=200",0.38464203193451885,0.3795885758852039,0.019066808695185577,0.12595033645629883,207
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=5, min_samples_leaf=1",0.439217378772807,0.4192068877707823,0.01670856694942958,0.14375481605529786,89
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=5, min_samples_leaf=10",0.44699972122386245,0.4173628211578363,0.015207161099987352,0.14220271110534669,100
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=5, min_samples_leaf=50",0.4435834363228966,0.4206426392160122,0.015701704671412096,0.1479727268218994,80
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=5, min_samples_leaf=200",0.42676066849157007,0.4171980944413762,0.022491790403383206,0.15839204788208008,103
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=8, min_samples_leaf=1",0.5053836800399412,0.41800650204151735,0.019944894295344164,0.35014843940734863,92
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=8, min_samples_leaf=10",0.5197904183210869,0.41965744728437365,0.018232052876460906,0.21699604988098145,85
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=8, min_samples_leaf=50",0.48937962497117854,0.43868903593212866,0.0192383964503736,0.2172978401184082,20
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=8, min_samples_leaf=200",0.44701803320615036,0.42949659743413066,0.02368046524163371,0.20345993041992189,38
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=12, min_samples_leaf=1",0.6333994794556721,0.3502503445233699,0.010646236515194214,0.259475564956665,269
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=12, min_samples_leaf=10",0.593331726190001,0.40095269772607905,0.019929737713761764,0.28591094017028806,154
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=12, min_samples_leaf=50",0.5111007860213895,0.4400033302546399,0.020605217769585654,0.24861459732055663,11
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=12, min_samples_leaf=200",0.45270642168235187,0.43160403733399466,0.02345092352310877,0.23333821296691895,33
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=20, min_samples_leaf=1",0.9219614635995488,0.22281001453881025,0.008935785982389026,0.31687288284301757,281
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=20, min_samples_leaf=10",0.6573502618863415,0.37222793093858575,0.02146339613998516,0.27086167335510253,245
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=20, min_samples_leaf=50",0.5226147343169396,0.4386131986788689,0.021104098090398905,0.23366985321044922,22
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=20, min_samples_leaf=200",0.45340445567276955,0.4312778862466152,0.02314298390398785,0.16921038627624513,34
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=None, min_samples_leaf=1",0.9991274545675756,0.18366790566880983,0.002380522185863911,0.27954740524291993,286
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=None, min_samples_leaf=10",0.6643861340731994,0.36741043013245767,0.020718255338740735,0.2527873992919922,260
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=None, min_samples_leaf=50",0.5228954201160496,0.43860985727537116,0.021164174842831143,0.26262435913085935,23
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=gini, max_depth=None, min_samples_leaf=200",0.45340445567276955,0.4312778862466152,0.02314298390398785,0.19885916709899903,34
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=3, min_samples_leaf=1",0.3897175385077284,0.38232347275617623,0.01864395196497162,0.13525800704956054,193
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=3, min_samples_leaf=10",0.3897175385077284,0.38232347275617623,0.01864395196497162,0.14157547950744628,193
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=3, min_samples_leaf=50",0.3897175385077284,0.38232347275617623,0.01864395196497162,0.14679031372070311,193
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=3, min_samples_leaf=200",0.38343311281888626,0.377338495551445,0.01821317429717654,0.13786463737487792,234
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=5, min_samples_leaf=1",0.44757606801887845,0.41494707113643503,0.011702028474659796,0.16061835289001464,114
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=5, min_samples_leaf=10",0.45024646594496,0.4160822701550574,0.012179002481845622,0.1586226463317871,107
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=5, min_samples_leaf=50",0.44471822879193945,0.4225261550471746,0.01586624492073491,0.16448745727539063,70
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=5, min_samples_leaf=200",0.42620842606527465,0.41508217822401494,0.019913397097364734,0.16833319664001464,112
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=8, min_samples_leaf=1",0.524564745961903,0.4034777722419579,0.013500187399065451,0.19007377624511718,152
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=8, min_samples_leaf=10",0.5210304253808461,0.4175004634950974,0.020720283909520378,0.19745955467224122,99
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=8, min_samples_leaf=50",0.4878505954261089,0.43923789031370364,0.02162921464162967,0.2361304759979248,17
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=8, min_samples_leaf=200",0.4452946991332521,0.4265614097830719,0.021886751917620885,0.22822880744934082,52
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=12, min_samples_leaf=1",0.648391916017079,0.33752514085224017,0.017590113721179933,0.24736423492431642,270
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=12, min_samples_leaf=10",0.5815984982677114,0.4059686768526555,0.014011574068682904,0.23365254402160646,150
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=12, min_samples_leaf=50",0.5085902067888158,0.4405290737079784,0.022829729886417422,0.22236037254333496,7
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=12, min_samples_leaf=200",0.45166124579942857,0.42903831921648206,0.021838863478618718,0.20959968566894532,39
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=20, min_samples_leaf=1",0.8811936304416145,0.24407325400777707,0.01630386434863744,0.28899531364440917,278
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=20, min_samples_leaf=10",0.6513200703331898,0.380069250546605,0.010801802831130629,0.2637972354888916,205
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=20, min_samples_leaf=50",0.5231437147551652,0.4394458270119479,0.022647050829358,0.2094470500946045,14
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=20, min_samples_leaf=200",0.45243969458013195,0.4286317595284353,0.021461964467300584,0.17736368179321288,43
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=None, min_samples_leaf=1",0.9991275292345619,0.18618398718944992,0.006091084808011987,0.26522488594055177,285
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=None, min_samples_leaf=10",0.6692292996535764,0.3683603321797558,0.009020562305109213,0.2572501182556152,258
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=None, min_samples_leaf=50",0.5240256875629921,0.4391999694263668,0.02224891160666162,0.27230162620544435,18
+tree,"ccp_alpha=0.0, class_weight=balanced, criterion=entropy, max_depth=None, min_samples_leaf=200",0.45243969458013195,0.4286317595284353,0.021461964467300584,0.21327924728393555,43
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=3, min_samples_leaf=1",0.3854266744033639,0.3785746852616702,0.018452402430547236,0.15104451179504394,215
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=3, min_samples_leaf=10",0.3854266744033639,0.3785746852616702,0.018452402430547236,0.12044215202331543,215
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=3, min_samples_leaf=50",0.3818155289637576,0.37531140195853924,0.02043865312039728,0.13589444160461425,237
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=3, min_samples_leaf=200",0.386577158605206,0.38029938402037006,0.01894288362044538,0.13657841682434083,203
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=5, min_samples_leaf=1",0.45057706196946257,0.4103328258967386,0.0141433736769945,0.16959228515625,131
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=5, min_samples_leaf=10",0.4473526657287552,0.4138421562028055,0.015472599889819808,0.1667841911315918,118
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=5, min_samples_leaf=50",0.4440154903250204,0.4220787785817934,0.019728906512889152,0.15384817123413086,73
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=5, min_samples_leaf=200",0.42360564848841953,0.41428228448308146,0.02137901688771784,0.159628963470459,116
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=8, min_samples_leaf=1",0.5113347684165589,0.40292367428145326,0.017522535897896065,0.1958552360534668,153
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=8, min_samples_leaf=10",0.49337381066563274,0.4182377252212389,0.027835900624654623,0.20052595138549806,91
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=8, min_samples_leaf=50",0.465884868217913,0.4296679600921177,0.02558355042977768,0.2829871654510498,37
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=8, min_samples_leaf=200",0.4306867993789599,0.41751270237714533,0.022040616541312785,0.21050443649291992,95
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=12, min_samples_leaf=1",0.554282707157854,0.3826125530397683,0.017979205176437568,0.347504186630249,190
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=12, min_samples_leaf=10",0.5107019250625642,0.41264654829059,0.024604766898597474,0.34610610008239745,123
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=12, min_samples_leaf=50",0.46964800513782967,0.43165921683602215,0.026238399007504017,0.23504538536071778,30
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=12, min_samples_leaf=200",0.4306867993789599,0.41751270237714533,0.022040616541312785,0.21783223152160644,95
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=20, min_samples_leaf=1",0.5712212196218944,0.37302016699622004,0.01450656609329417,0.37398514747619627,244
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=20, min_samples_leaf=10",0.513257011954685,0.412573203084445,0.02492530030720086,0.2832320213317871,124
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=20, min_samples_leaf=50",0.46964800513782967,0.43165921683602215,0.026238399007504017,0.23148870468139648,30
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=20, min_samples_leaf=200",0.4306867993789599,0.41751270237714533,0.022040616541312785,0.20863676071166992,95
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=None, min_samples_leaf=1",0.5742266632523074,0.37166107814098226,0.013138804434392583,0.3047195911407471,247
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=None, min_samples_leaf=10",0.5128312006121327,0.41152710063372133,0.02329849016247945,0.27026796340942383,126
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=None, min_samples_leaf=50",0.46964800513782967,0.43165921683602215,0.026238399007504017,0.2527458190917969,30
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=gini, max_depth=None, min_samples_leaf=200",0.4306867993789599,0.41751270237714533,0.022040616541312785,0.17451691627502441,95
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=3, min_samples_leaf=1",0.38735581814907327,0.37903562764112286,0.018673697459688134,0.1434258460998535,210
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=3, min_samples_leaf=10",0.38735581814907327,0.37903562764112286,0.018673697459688134,0.15633602142333985,210
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=3, min_samples_leaf=50",0.3924058981121087,0.3854149945125948,0.02036327392585809,0.1322659969329834,186
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=3, min_samples_leaf=200",0.3852884593814064,0.3785476831428033,0.018060307927023213,0.13325843811035157,219
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=5, min_samples_leaf=1",0.45782494735684914,0.41731428460333664,0.016655397440116407,0.14738812446594238,101
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=5, min_samples_leaf=10",0.45514358627658896,0.4195887447033783,0.016699235868408005,0.15592355728149415,86
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=5, min_samples_leaf=50",0.44767285796360834,0.4265580577992646,0.01819768435203638,0.1455145835876465,53
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=5, min_samples_leaf=200",0.4251754478304819,0.41533632039353413,0.02148761516532471,0.1641819953918457,111
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=8, min_samples_leaf=1",0.5443797607248114,0.3957134216947006,0.02190477058648081,0.1936493396759033,168
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=8, min_samples_leaf=10",0.5191130519390271,0.4231377013165267,0.02343324312446504,0.18841314315795898,65
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=8, min_samples_leaf=50",0.4862121593849122,0.4411266748360342,0.022248655204626135,0.17822976112365724,6
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=8, min_samples_leaf=200",0.44190590846739203,0.42424309111481157,0.02291769404524105,0.1570788860321045,64
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=12, min_samples_leaf=1",0.6749737798934936,0.3200680654501469,0.021830579708332565,0.21116580963134765,272
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=12, min_samples_leaf=10",0.5799464323344614,0.4096295325202385,0.018854147293286095,0.24339613914489747,141
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=12, min_samples_leaf=50",0.5044479675151329,0.444317641872855,0.022891746797310316,0.21917343139648438,1
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=12, min_samples_leaf=200",0.44672394604026183,0.425943967279702,0.02276322296452179,0.18064393997192382,59
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=20, min_samples_leaf=1",0.8850150363949266,0.24129069013120463,0.011562216835931616,0.2846821308135986,279
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=20, min_samples_leaf=10",0.6340294462231837,0.38824465010258835,0.019321856512574627,0.23826975822448732,176
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=20, min_samples_leaf=50",0.5152418302249326,0.4431741973632173,0.02221304785921681,0.2510845184326172,3
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=20, min_samples_leaf=200",0.4472905758149879,0.42566683067937383,0.022716177550819717,0.22755203247070313,60
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=None, min_samples_leaf=1",0.9783900033567076,0.2009725002203137,0.015601928066757654,0.2903573036193848,283
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=None, min_samples_leaf=10",0.6431952158917429,0.38366427729392666,0.019689669363165477,0.32702083587646485,188
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=None, min_samples_leaf=50",0.5159936718597962,0.44329536031594763,0.02246515871312091,0.22200703620910645,2
+tree,"ccp_alpha=0.0001, class_weight=None, criterion=entropy, max_depth=None, min_samples_leaf=200",0.4472905758149879,0.42566683067937383,0.022716177550819717,0.19434494972229005,60
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=3, min_samples_leaf=1",0.3820243639466061,0.37835827885786916,0.019725318604876616,0.1313939094543457,232
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=3, min_samples_leaf=10",0.38132961192433595,0.3785005353535626,0.01972387457414493,0.14848790168762208,231
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=3, min_samples_leaf=50",0.38149276462924986,0.3794541371391941,0.019609852887325283,0.14682493209838868,209
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=3, min_samples_leaf=200",0.37902313397055404,0.37895509212271195,0.02028934661795702,0.1585996627807617,214
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=5, min_samples_leaf=1",0.43490125544063307,0.41927161037733346,0.017803977950961343,0.1799041748046875,88
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=5, min_samples_leaf=10",0.43069043270206747,0.4178926982927109,0.017312033616000165,0.22622098922729492,94
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=5, min_samples_leaf=50",0.42677078270525576,0.41791736355458725,0.01804469156379765,0.3093529224395752,93
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=5, min_samples_leaf=200",0.42062385596571855,0.4163810233448252,0.0234279201395537,0.17041678428649903,105
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=8, min_samples_leaf=1",0.48628400768528157,0.4224562927516929,0.018341185748244702,0.18805360794067383,72
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=8, min_samples_leaf=10",0.4727380553191892,0.4321806620777224,0.02059601736265002,0.19226317405700682,29
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=8, min_samples_leaf=50",0.45733292156961713,0.43504140349185905,0.0192940992066981,0.19435734748840333,28
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=8, min_samples_leaf=200",0.4377800142001032,0.42604448125530003,0.023843581711233502,0.1946652889251709,55
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=12, min_samples_leaf=1",0.5685878497011307,0.39557332473008955,0.013341056841875028,0.23993463516235353,169
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=12, min_samples_leaf=10",0.5088256467119043,0.4312066476258886,0.021121957348030723,0.20931382179260255,36
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=12, min_samples_leaf=50",0.47654160681079905,0.4382319059689811,0.01940989973660973,0.1959993362426758,25
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=12, min_samples_leaf=200",0.44330276992094475,0.4278678156873207,0.02329502919972651,0.1794600486755371,45
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=20, min_samples_leaf=1",0.7052261293855653,0.31660993804251125,0.00670905607423093,0.2611534595489502,274
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=20, min_samples_leaf=10",0.5549939066345487,0.4161612784784623,0.021173407877000002,0.22705941200256347,106
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=20, min_samples_leaf=50",0.4872116154968804,0.43682840781286175,0.01965407478993708,0.21507687568664552,27
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=20, min_samples_leaf=200",0.44389137749264707,0.4276099203058138,0.023119755842608156,0.1854403018951416,46
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=None, min_samples_leaf=1",0.7505722548100777,0.2868072090851147,0.015008279125669537,0.2836772441864014,276
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=None, min_samples_leaf=10",0.5604632247906702,0.41403861911537654,0.020898995273574725,0.2585305213928223,117
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=None, min_samples_leaf=50",0.4874384955545527,0.4368446804125964,0.019669918353528486,0.19990940093994142,26
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=gini, max_depth=None, min_samples_leaf=200",0.44389137749264707,0.4276099203058138,0.023119755842608156,0.20317792892456055,46
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=3, min_samples_leaf=1",0.3897175385077284,0.38232347275617623,0.01864395196497162,0.1348015308380127,193
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=3, min_samples_leaf=10",0.3897175385077284,0.38232347275617623,0.01864395196497162,0.1448091983795166,193
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=3, min_samples_leaf=50",0.3897175385077284,0.38232347275617623,0.01864395196497162,0.19136457443237304,193
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=3, min_samples_leaf=200",0.38343311281888626,0.377338495551445,0.01821317429717654,0.15558605194091796,234
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=5, min_samples_leaf=1",0.44733771395560656,0.41494707113643503,0.011702028474659796,0.15994887351989745,114
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=5, min_samples_leaf=10",0.450013369482878,0.4159294772662352,0.012058280305519779,0.18583083152770996,109
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=5, min_samples_leaf=50",0.44457147278821896,0.4225115209565174,0.015833886282375673,0.15956673622131348,71
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=5, min_samples_leaf=200",0.4262076449767478,0.4150820323790413,0.019913618532507952,0.16173720359802246,113
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=8, min_samples_leaf=1",0.5240998255827558,0.4040915597222866,0.012936776662684783,0.18875837326049805,151
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=8, min_samples_leaf=10",0.5165857267667572,0.42000636003142555,0.02078309967597452,0.2070375442504883,83
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=8, min_samples_leaf=50",0.48417414923736174,0.4392441021404253,0.020549563119702654,0.20734682083129882,16
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=8, min_samples_leaf=200",0.4452799764707874,0.42656814919298913,0.021902813758766113,0.2020240306854248,51
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=12, min_samples_leaf=1",0.6451116481156843,0.33721519139548495,0.017324327584322553,0.23523573875427245,271
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=12, min_samples_leaf=10",0.5723329149899182,0.4117111483253516,0.02105218021900905,0.21444206237792968,125
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=12, min_samples_leaf=50",0.5045653265693856,0.44117291726129687,0.02234658230223755,0.23451581001281738,5
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=12, min_samples_leaf=200",0.4515400821464562,0.4290369225102742,0.02173461875278955,0.20784120559692382,40
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=20, min_samples_leaf=1",0.8723306180335012,0.24644473786447502,0.017068558818502628,0.2578925609588623,277
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=20, min_samples_leaf=10",0.6373212504470238,0.3898938563629578,0.01831270624901166,0.24795284271240234,175
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=20, min_samples_leaf=50",0.5189366880513561,0.4400672770703392,0.022384054002540094,0.23949880599975587,9
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=20, min_samples_leaf=200",0.4522765422631612,0.42867171876581234,0.021432487575550278,0.20104575157165527,41
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=None, min_samples_leaf=1",0.9925103185910409,0.19320047962146364,0.007222451985426386,0.29689464569091795,284
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=None, min_samples_leaf=10",0.6539335703035585,0.3794648009715755,0.017365364953813606,0.2883901596069336,208
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=None, min_samples_leaf=50",0.5198016336982281,0.43980816616280743,0.02200259951137123,0.2403310775756836,12
+tree,"ccp_alpha=0.0001, class_weight=balanced, criterion=entropy, max_depth=None, min_samples_leaf=200",0.4522765422631612,0.42867171876581234,0.021432487575550278,0.19676756858825684,41
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=3, min_samples_leaf=1",0.3710345626542946,0.3690848403172494,0.019119846294140708,0.1299809455871582,256
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=3, min_samples_leaf=10",0.3710345626542946,0.3690848403172494,0.019119846294140708,0.1367191791534424,256
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=3, min_samples_leaf=50",0.3637542329536044,0.3619085504112802,0.020421741041534856,0.17335901260375977,262
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=3, min_samples_leaf=200",0.3536297458928802,0.3533887826917178,0.019179472416138998,0.1870478630065918,263
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=5, min_samples_leaf=1",0.3793823483518689,0.3785452956587732,0.019174958627581902,0.22869634628295898,221
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=5, min_samples_leaf=10",0.3793823483518689,0.3785452956587732,0.019174958627581902,0.2927697658538818,221
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=5, min_samples_leaf=50",0.3722028435551502,0.3714846336176526,0.020760368404459564,0.22013978958129882,248
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=5, min_samples_leaf=200",0.3536297458928802,0.3533887826917178,0.019179472416138998,0.16871728897094726,263
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=8, min_samples_leaf=1",0.3793823483518689,0.3785452956587732,0.019174958627581902,0.23555245399475097,221
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=8, min_samples_leaf=10",0.3793823483518689,0.3785452956587732,0.019174958627581902,0.2535995006561279,221
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=8, min_samples_leaf=50",0.3722028435551502,0.3714846336176526,0.020760368404459564,0.28380546569824217,248
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=8, min_samples_leaf=200",0.3536297458928802,0.3533887826917178,0.019179472416138998,0.23105545043945314,263
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=12, min_samples_leaf=1",0.3793823483518689,0.3785452956587732,0.019174958627581902,0.2434920310974121,221
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=12, min_samples_leaf=10",0.3793823483518689,0.3785452956587732,0.019174958627581902,0.24028024673461915,221
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=12, min_samples_leaf=50",0.3722028435551502,0.3714846336176526,0.020760368404459564,0.1977621078491211,248
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=12, min_samples_leaf=200",0.3536297458928802,0.3533887826917178,0.019179472416138998,0.18933672904968263,263
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=20, min_samples_leaf=1",0.3793823483518689,0.3785452956587732,0.019174958627581902,0.3754253387451172,221
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=20, min_samples_leaf=10",0.3793823483518689,0.3785452956587732,0.019174958627581902,0.33489303588867186,221
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=20, min_samples_leaf=50",0.3722028435551502,0.3714846336176526,0.020760368404459564,0.23786506652832032,248
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=20, min_samples_leaf=200",0.3536297458928802,0.3533887826917178,0.019179472416138998,0.19561729431152344,263
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=None, min_samples_leaf=1",0.3793823483518689,0.3785452956587732,0.019174958627581902,0.29067153930664064,221
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=None, min_samples_leaf=10",0.3793823483518689,0.3785452956587732,0.019174958627581902,0.2624812126159668,221
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=None, min_samples_leaf=50",0.3722028435551502,0.3714846336176526,0.020760368404459564,0.2358194351196289,248
+tree,"ccp_alpha=0.001, class_weight=None, criterion=gini, max_depth=None, min_samples_leaf=200",0.3536297458928802,0.3533887826917178,0.019179472416138998,0.21102218627929686,263
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=3, min_samples_leaf=1",0.3777111211764483,0.37369192723058214,0.02171937536326262,0.16134963035583497,242
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=3, min_samples_leaf=10",0.3777111211764483,0.37369192723058214,0.02171937536326262,0.16052570343017578,242
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=3, min_samples_leaf=50",0.38302319210363367,0.3799829774774209,0.023655970360619033,0.14071278572082518,206
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=3, min_samples_leaf=200",0.37655077383505703,0.3738010478521755,0.022651959083692455,0.15066862106323242,241
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=5, min_samples_leaf=1",0.4165411154252931,0.40899528106438676,0.025885225583483246,0.16920080184936523,143
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=5, min_samples_leaf=10",0.41573663427392055,0.4089055480007874,0.025810012579556948,0.16099891662597657,144
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=5, min_samples_leaf=50",0.4134863633260986,0.40990357945449396,0.024479772633793664,0.17782516479492189,140
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=5, min_samples_leaf=200",0.39328371716688304,0.3881293865617025,0.025222301693844734,0.1679292678833008,177
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=8, min_samples_leaf=1",0.4185317044588331,0.41017258738580076,0.025557825297046227,0.19613938331604003,132
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=8, min_samples_leaf=10",0.417723997582102,0.41008172490757494,0.02548066029783751,0.21956949234008788,136
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=8, min_samples_leaf=50",0.4152462995208765,0.4109256311976289,0.024262638931261234,0.21350698471069335,127
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=8, min_samples_leaf=200",0.39328371716688304,0.3881293865617025,0.025222301693844734,0.19570474624633788,177
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=12, min_samples_leaf=1",0.4185317044588331,0.41017258738580076,0.025557825297046227,0.27660303115844725,132
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=12, min_samples_leaf=10",0.417723997582102,0.41008172490757494,0.02548066029783751,0.26607723236083985,136
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=12, min_samples_leaf=50",0.4152462995208765,0.4109256311976289,0.024262638931261234,0.26329793930053713,127
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=12, min_samples_leaf=200",0.39328371716688304,0.3881293865617025,0.025222301693844734,0.22866344451904297,177
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=20, min_samples_leaf=1",0.4185317044588331,0.41017258738580076,0.025557825297046227,0.2951964378356934,132
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=20, min_samples_leaf=10",0.417723997582102,0.41008172490757494,0.02548066029783751,0.27204184532165526,136
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=20, min_samples_leaf=50",0.4152462995208765,0.4109256311976289,0.024262638931261234,0.27423782348632814,127
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=20, min_samples_leaf=200",0.39328371716688304,0.3881293865617025,0.025222301693844734,0.20680108070373535,177
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=None, min_samples_leaf=1",0.4185317044588331,0.41017258738580076,0.025557825297046227,0.33937482833862304,132
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=None, min_samples_leaf=10",0.417723997582102,0.41008172490757494,0.02548066029783751,0.28440098762512206,136
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=None, min_samples_leaf=50",0.4152462995208765,0.4109256311976289,0.024262638931261234,0.22872142791748046,127
+tree,"ccp_alpha=0.001, class_weight=None, criterion=entropy, max_depth=None, min_samples_leaf=200",0.39328371716688304,0.3881293865617025,0.025222301693844734,0.17911181449890137,177
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=3, min_samples_leaf=1",0.3734295171317501,0.37111334799465884,0.020141222901076398,0.12804803848266602,253
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=3, min_samples_leaf=10",0.3734295171317501,0.37111334799465884,0.020141222901076398,0.18491249084472655,253
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=3, min_samples_leaf=50",0.3735893926427273,0.3720583795957723,0.020112288446659608,0.18332304954528808,246
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=3, min_samples_leaf=200",0.3708139609053184,0.37094956904951265,0.02127577139322835,0.16273031234741211,255
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=5, min_samples_leaf=1",0.39434518271832764,0.39323539026333076,0.01682635710110585,0.19826288223266603,172
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=5, min_samples_leaf=10",0.39434518271832764,0.39323539026333076,0.01682635710110585,0.19579839706420898,172
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=5, min_samples_leaf=50",0.3922217568529912,0.39147397952338003,0.017108282561172004,0.20227136611938476,174
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=5, min_samples_leaf=200",0.38412617402077676,0.3831005064727412,0.02073723777337633,0.18882279396057128,189
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=8, min_samples_leaf=1",0.4022111241216807,0.39782584134079835,0.018816686867120878,0.21935567855834961,162
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=8, min_samples_leaf=10",0.4022111241216807,0.39782584134079835,0.018816686867120878,0.19461312294006347,162
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=8, min_samples_leaf=50",0.4001515257854441,0.3961535812668355,0.01804053174411236,0.20709328651428222,167
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=8, min_samples_leaf=200",0.38763543918619303,0.3855379672516278,0.02093432402453594,0.2367175579071045,182
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=12, min_samples_leaf=1",0.4026852205311656,0.3982599133862329,0.019301219527150065,0.30762333869934083,156
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=12, min_samples_leaf=10",0.4026852205311656,0.3982599133862329,0.019301219527150065,0.22428288459777831,156
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=12, min_samples_leaf=50",0.400625622194929,0.39658765331227,0.018584453688281842,0.22496137619018555,164
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=12, min_samples_leaf=200",0.38763543918619303,0.3855379672516278,0.02093432402453594,0.18904733657836914,182
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=20, min_samples_leaf=1",0.4026852205311656,0.3982599133862329,0.019301219527150065,0.2832017421722412,156
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=20, min_samples_leaf=10",0.4026852205311656,0.3982599133862329,0.019301219527150065,0.25477170944213867,156
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=20, min_samples_leaf=50",0.400625622194929,0.39658765331227,0.018584453688281842,0.22735843658447266,164
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=20, min_samples_leaf=200",0.38763543918619303,0.3855379672516278,0.02093432402453594,0.2051705837249756,182
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=None, min_samples_leaf=1",0.4026852205311656,0.3982599133862329,0.019301219527150065,0.31147089004516604,156
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=None, min_samples_leaf=10",0.4026852205311656,0.3982599133862329,0.019301219527150065,0.2788226127624512,156
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=None, min_samples_leaf=50",0.400625622194929,0.39658765331227,0.018584453688281842,0.22148470878601073,164
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=gini, max_depth=None, min_samples_leaf=200",0.38763543918619303,0.3855379672516278,0.02093432402453594,0.17731566429138185,182
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=3, min_samples_leaf=1",0.38323429798405095,0.38031885041876334,0.018630157641957922,0.14205093383789064,200
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=3, min_samples_leaf=10",0.38323429798405095,0.38031885041876334,0.018630157641957922,0.14305782318115234,200
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=3, min_samples_leaf=50",0.38323429798405095,0.38031885041876334,0.018630157641957922,0.17199487686157228,200
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=3, min_samples_leaf=200",0.3779391732752053,0.3764893342088341,0.018862587715304618,0.1738530158996582,236
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=5, min_samples_leaf=1",0.4188667316946894,0.4130037231043936,0.02321657339151443,0.1811215400695801,121
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=5, min_samples_leaf=10",0.41817158070360233,0.4129109947508013,0.023087081449537382,0.2508816719055176,122
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=5, min_samples_leaf=50",0.4173752077418012,0.41305330440627186,0.02282964379356292,0.1896671772003174,120
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=5, min_samples_leaf=200",0.40874656984842217,0.40092095647840625,0.0238913473591535,0.20214877128601075,155
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=8, min_samples_leaf=1",0.43139509965411743,0.42009935774228574,0.02578350927094543,0.2194807529449463,82
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=8, min_samples_leaf=10",0.430471547678395,0.4202504648200109,0.02543147033067302,0.22131433486938476,81
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=8, min_samples_leaf=50",0.42884092399690327,0.41975483724627205,0.025633326448718026,0.2171402931213379,84
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=8, min_samples_leaf=200",0.4157445367624294,0.4060528459253702,0.02378523403898548,0.20967655181884765,149
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=12, min_samples_leaf=1",0.43398127016211835,0.4215920437110004,0.02547550585647558,0.2654701232910156,77
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=12, min_samples_leaf=10",0.4325848428906284,0.42193316009471304,0.025270952995802447,0.2694647789001465,74
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=12, min_samples_leaf=50",0.434057394310339,0.4230846479680032,0.02528410534849013,0.24783530235290527,66
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=12, min_samples_leaf=200",0.41587006125181575,0.4060836920914669,0.023800122812525422,0.19711990356445314,146
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=20, min_samples_leaf=1",0.43398127016211835,0.4215920437110004,0.02547550585647558,0.30706634521484377,77
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=20, min_samples_leaf=10",0.4325848428906284,0.42193316009471304,0.025270952995802447,0.32334189414978026,74
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=20, min_samples_leaf=50",0.4343804822192219,0.42286194499784735,0.025292901200478973,0.39482684135437013,68
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=20, min_samples_leaf=200",0.41587006125181575,0.4060836920914669,0.023800122812525422,0.3610547542572021,146
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=None, min_samples_leaf=1",0.43398127016211835,0.4215920437110004,0.02547550585647558,0.4087095260620117,77
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=None, min_samples_leaf=10",0.4325848428906284,0.42193316009471304,0.025270952995802447,0.2993992805480957,74
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=None, min_samples_leaf=50",0.4343804822192219,0.42286194499784735,0.025292901200478973,0.2543045520782471,68
+tree,"ccp_alpha=0.001, class_weight=balanced, criterion=entropy, max_depth=None, min_samples_leaf=200",0.41587006125181575,0.4060836920914669,0.023800122812525422,0.1868718147277832,146
+random_forest,"max_depth=3, max_features=sqrt, n_estimators=50",0.4467977390457616,0.4366358271977582,0.02829936243288619,0.4002987384796143,60
+random_forest,"max_depth=3, max_features=sqrt, n_estimators=100",0.44948397871415297,0.4415576473280082,0.030639444657898814,0.7338038921356201,55
+random_forest,"max_depth=3, max_features=sqrt, n_estimators=300",0.4518819769271021,0.44090778915478274,0.029511282242705283,2.2666041374206545,57
+random_forest,"max_depth=3, max_features=sqrt, n_estimators=600",0.45134296477372216,0.4413907960495118,0.029560495216042922,4.679003953933716,56
+random_forest,"max_depth=3, max_features=0.3, n_estimators=50",0.4519461749314102,0.4444999433697111,0.0252665315004626,0.7360578536987304,54
+random_forest,"max_depth=3, max_features=0.3, n_estimators=100",0.4573507112175038,0.44768587411787025,0.02677469543727328,1.5248180389404298,52
+random_forest,"max_depth=3, max_features=0.3, n_estimators=300",0.46091552657186974,0.450573793002509,0.028002131417078482,4.1674065589904785,49
+random_forest,"max_depth=3, max_features=0.3, n_estimators=600",0.46223461791169285,0.4516609983494739,0.028099447674374455,7.550459384918213,46
+random_forest,"max_depth=3, max_features=0.6, n_estimators=50",0.45177766429942023,0.4385660841355442,0.028214522220114287,1.0752979278564454,59
+random_forest,"max_depth=3, max_features=0.6, n_estimators=100",0.45408521972750726,0.44045698239869696,0.02896907221475759,2.019155979156494,58
+random_forest,"max_depth=3, max_features=0.6, n_estimators=300",0.46094472385227947,0.4474899555160108,0.0298437743047707,5.900916719436646,53
+random_forest,"max_depth=3, max_features=0.6, n_estimators=600",0.46290244179492995,0.44982033677698186,0.028955438564168934,11.485450839996338,50
+random_forest,"max_depth=4, max_features=sqrt, n_estimators=50",0.471878342507555,0.4494447241409928,0.02524365477726352,0.5067846298217773,51
+random_forest,"max_depth=4, max_features=sqrt, n_estimators=100",0.47287607137401866,0.45231412966744244,0.027261353455259523,0.8117239952087403,43
+random_forest,"max_depth=4, max_features=sqrt, n_estimators=300",0.4732378492389179,0.45193891234629574,0.02800261946598941,2.2882315158843993,44
+random_forest,"max_depth=4, max_features=sqrt, n_estimators=600",0.47174484934438876,0.451411761759098,0.02876897528099441,4.5817302703857425,47
+random_forest,"max_depth=4, max_features=0.3, n_estimators=50",0.4817851623453218,0.4590371052258087,0.02589925906531367,0.7507416248321533,38
+random_forest,"max_depth=4, max_features=0.3, n_estimators=100",0.48637676212310216,0.4632458999919023,0.025911346937787745,1.4676458358764648,27
+random_forest,"max_depth=4, max_features=0.3, n_estimators=300",0.4874585970721266,0.46231879005073606,0.02750422668140727,4.222997570037842,32
+random_forest,"max_depth=4, max_features=0.3, n_estimators=600",0.48788737944326843,0.46282460317378293,0.02723722801175621,8.181591606140136,30
+random_forest,"max_depth=4, max_features=0.6, n_estimators=50",0.4830712619770039,0.45831401924223203,0.02686515118938034,1.2314185619354248,40
+random_forest,"max_depth=4, max_features=0.6, n_estimators=100",0.48724814305675845,0.4611604673716244,0.02654873520644906,2.3931604385375977,34
+random_forest,"max_depth=4, max_features=0.6, n_estimators=300",0.4902050842209449,0.46293843702280146,0.02641956880224157,6.938589811325073,29
+random_forest,"max_depth=4, max_features=0.6, n_estimators=600",0.49095434277187,0.46393063397686385,0.02603511882817347,13.872902107238769,25
+random_forest,"max_depth=6, max_features=sqrt, n_estimators=50",0.5129984248266398,0.4592690033202291,0.027005255368697932,0.5385591983795166,37
+random_forest,"max_depth=6, max_features=sqrt, n_estimators=100",0.5166100325281142,0.46303423160003454,0.027488538747820424,1.0178682327270507,28
+random_forest,"max_depth=6, max_features=sqrt, n_estimators=300",0.5182008528976831,0.4627535872223193,0.02734644869837823,2.9579511165618895,31
+random_forest,"max_depth=6, max_features=sqrt, n_estimators=600",0.5187048110542574,0.4635303336787078,0.027847174679172176,5.542150020599365,26
+random_forest,"max_depth=6, max_features=0.3, n_estimators=50",0.52939858842152,0.4700737815948939,0.023103966581016964,0.9189473628997803,8
+random_forest,"max_depth=6, max_features=0.3, n_estimators=100",0.5319901930956956,0.47044934993395265,0.022290656513841947,1.7979873657226562,5
+random_forest,"max_depth=6, max_features=0.3, n_estimators=300",0.5328503873614022,0.4688086877976826,0.023391196376549878,5.176564741134643,14
+random_forest,"max_depth=6, max_features=0.3, n_estimators=600",0.5329831940323372,0.4694838766935023,0.024464738090303088,10.347853899002075,10
+random_forest,"max_depth=6, max_features=0.6, n_estimators=50",0.5383895740765187,0.47130118087372647,0.02256790013846128,1.6553905963897706,3
+random_forest,"max_depth=6, max_features=0.6, n_estimators=100",0.5394521857870824,0.4708321848489166,0.021889488782860227,3.163283348083496,4
+random_forest,"max_depth=6, max_features=0.6, n_estimators=300",0.5409193158215917,0.4695119216448206,0.022149916722624483,9.689780616760254,9
+random_forest,"max_depth=6, max_features=0.6, n_estimators=600",0.5412350538423482,0.4692699867047345,0.021576421468721307,19.218977069854738,11
+random_forest,"max_depth=8, max_features=sqrt, n_estimators=50",0.5650035475293788,0.4678072153509614,0.025046953891583266,0.6060184001922607,19
+random_forest,"max_depth=8, max_features=sqrt, n_estimators=100",0.5673083449348296,0.468893608371851,0.0246335523616159,1.1250825881958009,12
+random_forest,"max_depth=8, max_features=sqrt, n_estimators=300",0.5695483255838442,0.4686274050120252,0.02416752399189712,3.409713315963745,15
+random_forest,"max_depth=8, max_features=sqrt, n_estimators=600",0.5699085906894636,0.4688740544168956,0.024048594517060803,7.229700374603271,13
+random_forest,"max_depth=8, max_features=0.3, n_estimators=50",0.5937391215018153,0.4703694883723279,0.02151021856281035,1.2973592281341553,6
+random_forest,"max_depth=8, max_features=0.3, n_estimators=100",0.5963062287615573,0.47276379949848346,0.021841092788792767,3.066212034225464,1
+random_forest,"max_depth=8, max_features=0.3, n_estimators=300",0.5972528749694181,0.47142253598136225,0.022236044314452242,6.784656190872193,2
+random_forest,"max_depth=8, max_features=0.3, n_estimators=600",0.597696390275802,0.47031104378715555,0.02111783692362003,14.266069221496583,7
+random_forest,"max_depth=8, max_features=0.6, n_estimators=50",0.6076595223771538,0.4654525261121597,0.020163704295023527,2.177262878417969,23
+random_forest,"max_depth=8, max_features=0.6, n_estimators=100",0.6099291970549683,0.4678636531017924,0.01770199400419613,4.6716736316680905,18
+random_forest,"max_depth=8, max_features=0.6, n_estimators=300",0.6116822733064018,0.46775648758984,0.019711682869655217,14.78736982345581,20
+random_forest,"max_depth=8, max_features=0.6, n_estimators=600",0.6114283842792966,0.46795145854053954,0.020114671480634946,26.073358488082885,17
+random_forest,"max_depth=12, max_features=sqrt, n_estimators=50",0.7098083662738378,0.4646372581627604,0.020100678473183718,0.7851215362548828,24
+random_forest,"max_depth=12, max_features=sqrt, n_estimators=100",0.7152636305385839,0.46741428762314097,0.021227774593455685,1.521964168548584,22
+random_forest,"max_depth=12, max_features=sqrt, n_estimators=300",0.7198115458099525,0.4685831117333226,0.02177932057383245,4.449027013778687,16
+random_forest,"max_depth=12, max_features=sqrt, n_estimators=600",0.7197151421506962,0.46764764274185333,0.02154726393878008,8.759834575653077,21
+random_forest,"max_depth=12, max_features=0.3, n_estimators=50",0.7625312097655039,0.45859130112027496,0.01689991380084676,1.4365035057067872,39
+random_forest,"max_depth=12, max_features=0.3, n_estimators=100",0.7663040802610643,0.46138757125937113,0.017446141549704617,2.7898462295532225,33
+random_forest,"max_depth=12, max_features=0.3, n_estimators=300",0.768867227686823,0.46073672988376685,0.01823818430766139,8.512525129318238,36
+random_forest,"max_depth=12, max_features=0.3, n_estimators=600",0.7694467068627415,0.4610474818230966,0.01880991080647503,19.705483293533327,35
+random_forest,"max_depth=12, max_features=0.6, n_estimators=50",0.7765792450105524,0.45086481611076235,0.018752073397505297,4.140962839126587,48
+random_forest,"max_depth=12, max_features=0.6, n_estimators=100",0.782315279999826,0.4517222121287534,0.017474172734289584,6.498968839645386,45
+random_forest,"max_depth=12, max_features=0.6, n_estimators=300",0.7852587535667881,0.45493865004867323,0.017430340818781496,17.62849864959717,42
+random_forest,"max_depth=12, max_features=0.6, n_estimators=600",0.7852626956894786,0.4556143710271103,0.016684978543571694,33.02896361351013,41
+random_forest,"max_depth=None, max_features=sqrt, n_estimators=50",0.9990029879745954,0.4041023596724715,0.009718518585795704,1.3104053020477295,71
+random_forest,"max_depth=None, max_features=sqrt, n_estimators=100",0.999265170506415,0.4164272637169059,0.010993577128774941,2.597750997543335,65
+random_forest,"max_depth=None, max_features=sqrt, n_estimators=300",0.9993351669497764,0.42068732831792854,0.014307228654850027,6.005060195922852,62
+random_forest,"max_depth=None, max_features=sqrt, n_estimators=600",0.9993390025505577,0.42166038174481235,0.014009092569134464,11.345666980743408,61
+random_forest,"max_depth=None, max_features=0.3, n_estimators=50",0.9989427879429289,0.4100960051524112,0.013563692013487528,1.8527833938598632,69
+random_forest,"max_depth=None, max_features=0.3, n_estimators=100",0.9992250890173475,0.413490876493361,0.013413422535225799,3.4894765853881835,66
+random_forest,"max_depth=None, max_features=0.3, n_estimators=300",0.9993241297248577,0.4189053427031076,0.01401213126459184,10.737571811676025,64
+random_forest,"max_depth=None, max_features=0.3, n_estimators=600",0.9993286570472494,0.41983728533504594,0.01376959646879984,21.058188676834106,63
+random_forest,"max_depth=None, max_features=0.6, n_estimators=50",0.9989458117272111,0.3969354774700882,0.016075547830654742,3.219488763809204,72
+random_forest,"max_depth=None, max_features=0.6, n_estimators=100",0.9992189068766132,0.40510558296008375,0.012716583051599865,6.559508275985718,70
+random_forest,"max_depth=None, max_features=0.6, n_estimators=300",0.999326816449553,0.41054163154302453,0.01343429392827435,19.058503723144533,68
+random_forest,"max_depth=None, max_features=0.6, n_estimators=600",0.9993300180973224,0.4127004872957653,0.012751907194730927,35.76376852989197,67
+adaboost,"max_depth=1, learning_rate=0.1, n_estimators=200",0.41842946790766244,0.4180600782548839,0.024158349368995923,7.647273445129395,32
+adaboost,"max_depth=1, learning_rate=0.1, n_estimators=500",0.4431750308901746,0.44037817905584886,0.023105212758371744,16.717621088027954,29
+adaboost,"max_depth=1, learning_rate=0.1, n_estimators=1000",0.44475694248739456,0.441734497871213,0.02402532042192131,31.490309143066405,26
+adaboost,"max_depth=1, learning_rate=0.1, n_estimators=2000",0.44666419580899197,0.4434979503287579,0.023831724249510054,63.04464244842529,25
+adaboost,"max_depth=1, learning_rate=0.2, n_estimators=200",0.4423506471525127,0.43984564353397426,0.02310003913053447,6.423042821884155,30
+adaboost,"max_depth=1, learning_rate=0.2, n_estimators=500",0.4446656601370645,0.44172315351242675,0.024013255064417018,15.651369762420654,27
+adaboost,"max_depth=1, learning_rate=0.2, n_estimators=1000",0.4470041389496136,0.44431287571235434,0.023801140531704502,30.782909440994263,23
+adaboost,"max_depth=1, learning_rate=0.2, n_estimators=2000",0.44985755478760747,0.44644105985529176,0.024042868348840143,60.13613657951355,21
+adaboost,"max_depth=1, learning_rate=0.5, n_estimators=200",0.4388060297384409,0.43644037549583825,0.022822727755416473,6.047286558151245,31
+adaboost,"max_depth=1, learning_rate=0.5, n_estimators=500",0.4461360412291605,0.4414378976189087,0.022043924731368764,14.889840364456177,28
+adaboost,"max_depth=1, learning_rate=0.5, n_estimators=1000",0.4508996258188909,0.44639286492326713,0.02346947284157538,30.045411157608033,22
+adaboost,"max_depth=1, learning_rate=0.5, n_estimators=2000",0.45660813074569295,0.4510349663581761,0.024766840604393835,57.80505347251892,18
+adaboost,"max_depth=1, learning_rate=1.0, n_estimators=200",0.44829591475912123,0.4436614400139529,0.026589074183496448,5.86895899772644,24
+adaboost,"max_depth=1, learning_rate=1.0, n_estimators=500",0.45644784715912434,0.4501942808007307,0.025648790111288674,14.564055728912354,19
+adaboost,"max_depth=1, learning_rate=1.0, n_estimators=1000",0.4606409802107585,0.45307891192002475,0.026829648362400416,28.814648389816284,16
+adaboost,"max_depth=1, learning_rate=1.0, n_estimators=2000",0.4649378963866894,0.45565566319088235,0.02790891291198499,65.99615087509156,13
+adaboost,"max_depth=2, learning_rate=0.1, n_estimators=200",0.463634686559228,0.45765153144237536,0.02408738134904665,10.117757987976074,10
+adaboost,"max_depth=2, learning_rate=0.1, n_estimators=500",0.46593665757326647,0.4594518145676739,0.023902348953153817,30.25823607444763,7
+adaboost,"max_depth=2, learning_rate=0.1, n_estimators=1000",0.4678013478650221,0.46002613946585547,0.02425622688229557,54.546043395996094,5
+adaboost,"max_depth=2, learning_rate=0.1, n_estimators=2000",0.4692122705390827,0.46072289184039195,0.02467886809596297,118.52405800819398,3
+adaboost,"max_depth=2, learning_rate=0.2, n_estimators=200",0.46524691316849065,0.4584249557423627,0.02471398203958482,13.452415370941162,9
+adaboost,"max_depth=2, learning_rate=0.2, n_estimators=500",0.46790080709519283,0.4598213074078371,0.024142860296112026,29.35720920562744,6
+adaboost,"max_depth=2, learning_rate=0.2, n_estimators=1000",0.46955017450194597,0.46084783498074133,0.024408455530388562,55.03382716178894,2
+adaboost,"max_depth=2, learning_rate=0.2, n_estimators=2000",0.4708437725354463,0.4613582816236681,0.025340678377465325,102.95178909301758,1
+adaboost,"max_depth=2, learning_rate=0.5, n_estimators=200",0.4619892464737731,0.45239247911417585,0.026636690447749668,10.554667520523072,17
+adaboost,"max_depth=2, learning_rate=0.5, n_estimators=500",0.46545506378766577,0.4544674530599436,0.026387159530036747,25.71041021347046,14
+adaboost,"max_depth=2, learning_rate=0.5, n_estimators=1000",0.4707063549681327,0.4576038170754778,0.026642176053075787,50.44215331077576,11
+adaboost,"max_depth=2, learning_rate=0.5, n_estimators=2000",0.4760946713051733,0.4606684261708379,0.026515100924290925,96.37522649765015,4
+adaboost,"max_depth=2, learning_rate=1.0, n_estimators=200",0.4668401813959481,0.449560881625258,0.025661244311659486,9.528251838684081,20
+adaboost,"max_depth=2, learning_rate=1.0, n_estimators=500",0.47276253347965475,0.4539629517328888,0.022536697681271915,24.08712935447693,15
+adaboost,"max_depth=2, learning_rate=1.0, n_estimators=1000",0.481183645845067,0.4563345642257447,0.024581557165002398,47.78292994499206,12
+adaboost,"max_depth=2, learning_rate=1.0, n_estimators=2000",0.4896982818076621,0.45931881244045325,0.024402227397932783,77.16572284698486,8
+gradient_boosting,"learning_rate=0.03, max_depth=1, n_estimators=100",0.4000276005910683,0.40025587231491516,0.022187332954699553,3.681196594238281,27
+gradient_boosting,"learning_rate=0.03, max_depth=1, n_estimators=300",0.4450782044937086,0.4404706517216149,0.023106419405382474,9.695247650146484,25
+gradient_boosting,"learning_rate=0.03, max_depth=1, n_estimators=600",0.46017355064322374,0.45226291875141833,0.02568196957339273,17.10533676147461,21
+gradient_boosting,"learning_rate=0.03, max_depth=2, n_estimators=100",0.46025440837985554,0.4471965619453959,0.023822325704401067,4.835023736953735,22
+gradient_boosting,"learning_rate=0.03, max_depth=2, n_estimators=300",0.48806767380041166,0.46552295820774925,0.026726997749038178,18.416845941543578,9
+gradient_boosting,"learning_rate=0.03, max_depth=2, n_estimators=600",0.5054913970127479,0.4702224259119684,0.026150148321516468,41.4281280040741,3
+gradient_boosting,"learning_rate=0.03, max_depth=3, n_estimators=100",0.48587018646753377,0.4601392684589265,0.024692869478684164,7.8098667621612545,15
+gradient_boosting,"learning_rate=0.03, max_depth=3, n_estimators=300",0.5238354430266802,0.4705718458169129,0.02556404783485011,38.20336437225342,2
+gradient_boosting,"learning_rate=0.03, max_depth=3, n_estimators=600",0.5536613490217167,0.4695208934539764,0.02317073646592009,71.93222723007202,7
+gradient_boosting,"learning_rate=0.1, max_depth=1, n_estimators=100",0.4488249533904384,0.4433068777048591,0.0243274852685143,6.333184814453125,23
+gradient_boosting,"learning_rate=0.1, max_depth=1, n_estimators=300",0.46686259837763033,0.45657913588637183,0.026841355654815404,14.455841159820556,18
+gradient_boosting,"learning_rate=0.1, max_depth=1, n_estimators=600",0.47338820824581207,0.459871795701339,0.026620041691366978,23.201037693023682,16
+gradient_boosting,"learning_rate=0.1, max_depth=2, n_estimators=100",0.4913368250412698,0.4677473561209126,0.0256210878106929,7.087132835388184,8
+gradient_boosting,"learning_rate=0.1, max_depth=2, n_estimators=300",0.5231526762361032,0.4726605591634284,0.024809878651861985,15.188089179992676,1
+gradient_boosting,"learning_rate=0.1, max_depth=2, n_estimators=600",0.5497469764712571,0.4698171147289405,0.02480638795227828,35.23630094528198,5
+gradient_boosting,"learning_rate=0.1, max_depth=3, n_estimators=100",0.530227038793987,0.46978439556567936,0.02426629891379059,6.606458473205566,6
+gradient_boosting,"learning_rate=0.1, max_depth=3, n_estimators=300",0.5854627102320696,0.4645527495709919,0.022338766256913854,32.13986721038818,11
+gradient_boosting,"learning_rate=0.1, max_depth=3, n_estimators=600",0.6342695632851909,0.4605692452272561,0.02018410938594492,46.196166849136354,14
+gradient_boosting,"learning_rate=0.3, max_depth=1, n_estimators=100",0.4675646425516781,0.45594384114631553,0.02727079472449702,2.4970895767211916,20
+gradient_boosting,"learning_rate=0.3, max_depth=1, n_estimators=300",0.4787059181120236,0.46058264062340415,0.02623803788747911,7.903805828094482,13
+gradient_boosting,"learning_rate=0.3, max_depth=1, n_estimators=600",0.4876460371085467,0.46271772844128484,0.024978917551890186,15.706958341598511,12
+gradient_boosting,"learning_rate=0.3, max_depth=2, n_estimators=100",0.5248224154998061,0.4699230961410617,0.026209222558378514,5.351309061050415,4
+gradient_boosting,"learning_rate=0.3, max_depth=2, n_estimators=300",0.5715994884443019,0.4649000833510323,0.023205298224235338,17.041121673583984,10
+gradient_boosting,"learning_rate=0.3, max_depth=2, n_estimators=600",0.6063077865656858,0.4563278336425469,0.021145605860113954,31.671381282806397,19
+gradient_boosting,"learning_rate=0.3, max_depth=3, n_estimators=100",0.585898321841118,0.45939825189135225,0.021815978460361,8.493379402160645,17
+gradient_boosting,"learning_rate=0.3, max_depth=3, n_estimators=300",0.6709236607920005,0.4408331123447443,0.02068784128263361,22.11771454811096,24
+gradient_boosting,"learning_rate=0.3, max_depth=3, n_estimators=600",0.7346700309658589,0.4243465295868676,0.015852612356846665,38.87068910598755,26

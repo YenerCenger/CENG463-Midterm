@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Q2 validation results for each finalized configuration, at threshold 0.5 and at the out-of-fold tuned threshold.}
+\label{tab:q2_validation}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrlrrrrrrrrrr}
+\toprule
+model & cv\_pr\_auc & threshold & threshold\_rule & accuracy & macro\_f1 & precision\_0 & recall\_0 & f1\_0 & precision\_1 & recall\_1 & f1\_1 & roc\_auc & pr\_auc \\
+\midrule
+dummy & -- & 0.500 & 0.5 & 0.887 & 0.470 & 0.887 & 1.000 & 0.940 & 0.000 & 0.000 & 0.000 & 0.500 & 0.113 \\
+logreg & 0.457 & 0.500 & 0.5 & 0.900 & 0.642 & 0.909 & 0.985 & 0.946 & 0.659 & 0.227 & 0.338 & 0.798 & 0.464 \\
+logreg & 0.457 & 0.230 & tuned & 0.880 & 0.719 & 0.941 & 0.923 & 0.932 & 0.472 & 0.545 & 0.506 & 0.798 & 0.464 \\
+knn & 0.436 & 0.500 & 0.5 & 0.897 & 0.627 & 0.907 & 0.985 & 0.944 & 0.628 & 0.206 & 0.310 & 0.795 & 0.448 \\
+knn & 0.436 & 0.180 & tuned & 0.871 & 0.711 & 0.943 & 0.910 & 0.926 & 0.443 & 0.565 & 0.496 & 0.795 & 0.448 \\
+bernoulli\_nb & 0.426 & 0.500 & 0.5 & 0.805 & 0.656 & 0.949 & 0.824 & 0.882 & 0.320 & 0.652 & 0.429 & 0.786 & 0.425 \\
+bernoulli\_nb & 0.426 & 0.950 & tuned & 0.874 & 0.710 & 0.941 & 0.916 & 0.928 & 0.450 & 0.544 & 0.493 & 0.786 & 0.425 \\
+gaussian\_nb & 0.392 & 0.500 & 0.5 & 0.861 & 0.676 & 0.931 & 0.911 & 0.921 & 0.400 & 0.467 & 0.431 & 0.778 & 0.385 \\
+gaussian\_nb & 0.392 & 0.990 & tuned & 0.882 & 0.685 & 0.926 & 0.943 & 0.934 & 0.472 & 0.404 & 0.436 & 0.778 & 0.385 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

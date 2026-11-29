@@ -1,0 +1,66 @@
+\section{Introduction, research questions and datasets}
+\label{sec:intro}
+
+\paragraph{Why an end-to-end, leakage-safe study.} A single headline score is only as reliable as the process
+that produced it. A column learned after the outcome, or preprocessing learned on all rows, can inflate the
+score even when the code runs without problems. A random split can also make future performance look better
+than it is, because it mixes periods. Following the workflow covered in the course~\cite{ceng463}, we therefore designed every step, from the data
+audit to the test evaluation, so that the test data were left until the very end. This makes clear what the reported numbers
+measure and what they do not.
+
+\paragraph{Research questions.}
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Q1:} How much does an invalid pipeline (a post-outcome column, preprocessing on all rows,
+random splitting) inflate the result?
+\item \textbf{Q2:} Which classical classifier best finds the clients who will say ``yes'' in imbalanced
+marketing data? How do the threshold and interventions against class imbalance change this result?
+\item \textbf{Q3:} How do target transformation, regularisation and model complexity affect generalisation
+in house price prediction? How much does a single outlying house change the results?
+\item \textbf{Q4:} Are ensemble models better than a single decision tree? How does feature importance
+change depending on the method used to measure it?
+\item \textbf{Q5:} Which model stays most robust under missing information? Are the differences between
+models statistically significant? Which model should be chosen when performance, robustness,
+interpretability and cost are considered together, and is this choice confirmed on the test data?
+\end{itemize}
+
+\subsection{Datasets}
+
+\textbf{Classification (Questions 1, 2, 4, 5): UCI Bank Marketing} (\texttt{bank-additional-full.csv},
+\cite{moro2014}). Each row is one telephone call of a Portuguese bank's direct-marketing campaigns
+(May 2008 -- November 2010, according to the dataset documentation). The binary target \texttt{y} records
+whether the client subscribed to a term deposit. There are 20 input features: client attributes (age,
+job, marital status, education, credit default, housing and personal loans), attributes of the current
+and previous contacts, and five macro-economic indicators of the month of the call. The published file
+has 41{,}188 rows, of which 11.3\,\% are positive (Table~\ref{tab:q1_overview}).
+
+\textbf{Regression (Question 3): Ames Housing} \cite{decock2011}. Each row is one residential sale in
+Ames, Iowa (2006--2010); the target is the sale price in US dollars. The file has 2{,}930 rows and 79
+descriptive features (plus the target \texttt{SalePrice} and two identifiers, \texttt{Order} and \texttt{PID},
+which are dropped).
+
+Both files are downloaded from their original publishers by \texttt{scripts/download\_data.py} and
+verified by SHA-256 checksum.
+
+\paragraph{Why these two datasets.} Bank Marketing was chosen because a single dataset contains most of what
+the exam wants to test on the classification side.
+\begin{itemize}[leftmargin=1.2em]
+\item The \texttt{duration} column is known only once the call has ended. This column allowed us to show the
+leakage of Q1 on real data.
+\item The ``yes'' rate is 11.3\,\%. This imbalance is suitable for showing why accuracy is misleading and why
+we use Macro-F1 and PR-AUC.
+\item Numeric and categorical columns are mixed, and the bank's own \texttt{unknown} code is present. This
+makes the preprocessing pipeline and the missing-information scenario of Q5 realistic.
+\item The rows are ordered by time. This allowed us to measure temporal drift.
+\end{itemize}
+Ames does the same job on the regression side.
+\begin{itemize}[leftmargin=1.2em]
+\item The target is skewed (skewness 1.84), which makes the log transform necessary.
+\item There are correlated feature pairs (Garage Cars and Garage Area, $r = 0.89$). These make the difference
+between Ridge and Lasso visible.
+\item The data documentation describes outlying houses, and there is a distinction between ``NA'' and an
+empty cell. Both require a careful data audit.
+\end{itemize}
+Ames was prepared as a replacement for Boston Housing. Compared with Boston it contains more rows and
+features, and it does not include a problematic variable. Bank Marketing is published in the UCI repository
+(dataset 222) under a CC BY 4.0 licence and is based on the paper by Moro et al.\ \cite{moro2014}. Ames is
+based on De Cock's paper in the \emph{Journal of Statistics Education} \cite{decock2011}.

@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Coefficients (log price per standard deviation) of correlated feature pairs: OLS, Ridge and Lasso.}
+\label{tab:q3_correlated_coefficients}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrr}
+\toprule
+feature & OLS & Ridge (CV alpha) & Lasso (CV alpha) \\
+\midrule
+Garage Cars & 0.0338 & 0.0281 & 0.0293 \\
+Garage Area & 0.0009 & 0.0042 & 0.0000 \\
+Gr Liv Area & 0.0736 & 0.0633 & 0.1122 \\
+TotRms AbvGrd & 0.0070 & 0.0174 & 0.0120 \\
+Total Bsmt SF & -0.0043 & 0.0056 & -0.0000 \\
+1st Flr SF & 0.0575 & 0.0485 & 0.0220 \\
+Year Built & 0.0631 & 0.0449 & 0.0549 \\
+Garage Yr Blt & 0.0025 & 0.0072 & 0.0077 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

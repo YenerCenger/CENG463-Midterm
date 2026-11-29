@@ -1,0 +1,5 @@
+model,share_of_random_weightings_won
+logreg,0.5613
+random_forest,0.2889
+bernoulli_nb,0.1399
+knn,0.0099

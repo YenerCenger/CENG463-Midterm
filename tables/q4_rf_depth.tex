@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Random forest: training versus validation behaviour by depth (300 trees).}
+\label{tab:q4_rf_depth}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+max\_depth & train\_roc\_auc & val\_roc\_auc & train\_macro\_f1 & val\_macro\_f1 & val\_share\_p\_ge\_0.5 \\
+\midrule
+2 & 0.7902 & 0.7936 & 0.6089 & 0.6053 & 0.0256 \\
+4 & 0.8040 & 0.7996 & 0.6224 & 0.6188 & 0.0296 \\
+6 & 0.8155 & 0.8018 & 0.6654 & 0.6382 & 0.0372 \\
+8 & 0.8375 & 0.8051 & 0.7022 & 0.6506 & 0.0436 \\
+12 & 0.9299 & 0.8062 & 0.7831 & 0.6542 & 0.0487 \\
+16 & 0.9817 & 0.7998 & 0.8562 & 0.6608 & 0.0526 \\
+20 & 0.9976 & 0.7911 & 0.9129 & 0.6668 & 0.0572 \\
+None & 0.9999 & 0.7804 & 0.9891 & 0.6635 & 0.0623 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

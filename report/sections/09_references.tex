@@ -1,0 +1,61 @@
+\section{References and reproducibility appendix}
+\label{sec:repro}
+
+\subsection{Reproducing the results}
+
+Repository: \url{https://github.com/YenerCenger/CENG463-Midterm}.
+With \texttt{uv} and Python 3.12 installed, \texttt{bash scripts/reproduce.sh} reruns everything from a
+clean clone. Its steps:
+\begin{small}
+\begin{verbatim}
+uv sync                                   # exact package versions (uv.lock)
+uv run python scripts/download_data.py    # original publishers, SHA-256
+uv run python scripts/make_splits.py      # fixed partitions (seed 463)
+cp tables/q5_frozen.json /tmp/q5_frozen.json   # keep the frozen file
+for q in q1_data_leakage q2_classification q3_regression \
+         q4_trees_ensembles q5_robustness_selection \
+         q5b_corruption_detail; do
+  uv run jupyter nbconvert --to notebook --execute \
+      --inplace notebooks/$q.ipynb
+done
+# Q5 rewrites tables/q5_frozen.json; restore the frozen file
+cp /tmp/q5_frozen.json tables/q5_frozen.json
+for q in q3e_final_test q5e_final_test; do   # single test runs
+  uv run jupyter nbconvert --to notebook --execute \
+      --inplace notebooks/$q.ipynb
+done
+uv run python scripts/report_tables.py    # report-layout tables
+uv run python scripts/env_report.py       # environment table
+cd report && tectonic -X compile main.tex
+\end{verbatim}
+\end{small}
+Without \texttt{uv}: \texttt{pip install -r requirements.txt -e .}. Approximate run times on the machine
+of Table~\ref{tab:environment}: Q1 0.5\,min, Q2 1\,min, Q3 1.5\,min, Q4 25\,min, Q5 5--10\,min, Q5b 1\,min,
+Q3e and Q5e under 1\,min each. Timing columns and the cost-based Q5 tables vary slightly between runs; all scores,
+the selected model and the test results are identical (checked on a clean clone).
+\texttt{README.md} records how the frozen selection file was created.
+
+\begin{thebibliography}{99}
+\bibitem{moro2014} S.~Moro, P.~Cortez and P.~Rita. A data-driven approach to predict the success of bank
+telemarketing. \emph{Decision Support Systems}, 62:22--31, 2014. Data: UCI Machine Learning Repository,
+dataset 222 (Bank Marketing), CC BY 4.0.
+\bibitem{decock2011} D.~De Cock. Ames, Iowa: Alternative to the Boston housing data as an end of semester
+regression project. \emph{Journal of Statistics Education}, 19(3), 2011.
+\bibitem{sklearn} F.~Pedregosa et al. Scikit-learn: Machine learning in Python. \emph{Journal of Machine
+Learning Research}, 12:2825--2830, 2011.
+\bibitem{ceng463} CENG 463 Machine Learning, lecture notes and lab notebooks, \.{I}zmir Institute of
+Technology, Fall 2026.
+\bibitem{hoerl1970} A.~E.~Hoerl and R.~W.~Kennard. Ridge regression: biased estimation for nonorthogonal
+problems. \emph{Technometrics}, 12(1):55--67, 1970.
+\bibitem{tibshirani1996} R.~Tibshirani. Regression shrinkage and selection via the lasso. \emph{Journal of
+the Royal Statistical Society, Series B}, 58(1):267--288, 1996.
+\bibitem{freund1997} Y.~Freund and R.~E.~Schapire. A decision-theoretic generalization of on-line learning
+and an application to boosting. \emph{Journal of Computer and System Sciences}, 55(1):119--139, 1997.
+\bibitem{breiman2001} L.~Breiman. Random forests. \emph{Machine Learning}, 45(1):5--32, 2001.
+\bibitem{friedman2001} J.~H.~Friedman. Greedy function approximation: a gradient boosting machine.
+\emph{Annals of Statistics}, 29(5):1189--1232, 2001.
+\bibitem{efron1993} B.~Efron and R.~J.~Tibshirani. \emph{An Introduction to the Bootstrap}. Chapman \&
+Hall, 1993.
+\bibitem{saito2015} T.~Saito and M.~Rehmsmeier. The precision-recall plot is more informative than the ROC
+plot when evaluating binary classifiers on imbalanced datasets. \emph{PLoS ONE}, 10(3):e0118432, 2015.
+\end{thebibliography}

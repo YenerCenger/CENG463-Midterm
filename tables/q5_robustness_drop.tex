@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Q5(b): loss of validation Macro-F1 relative to clean data.}
+\label{tab:q5_robustness_drop}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+model & clean\_macro\_f1 & drop\_at\_0.1 & drop\_at\_0.2 & drop\_at\_0.4 & drop\_at\_0.6 & mean\_drop \\
+\midrule
+adaboost & 0.7223 & 0.0144 & 0.0301 & 0.0812 & 0.1389 & 0.0662 \\
+bernoulli\_nb & 0.7104 & 0.0153 & 0.0341 & 0.0850 & 0.1470 & 0.0703 \\
+gradient\_boosting & 0.7208 & 0.0156 & 0.0270 & 0.0681 & 0.1009 & 0.0529 \\
+knn & 0.7112 & 0.0245 & 0.0473 & 0.0932 & 0.1370 & 0.0755 \\
+logreg & 0.7190 & 0.0500 & 0.0785 & 0.1310 & 0.1514 & 0.1027 \\
+random\_forest & 0.7244 & 0.0080 & 0.0138 & 0.0351 & 0.0640 & 0.0302 \\
+tree & 0.7201 & 0.0411 & 0.0628 & 0.1066 & 0.1153 & 0.0814 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

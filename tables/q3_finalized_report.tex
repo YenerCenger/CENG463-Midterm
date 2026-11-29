@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Finalized Q3 regression models: hyperparameters selected by 5-fold CV RMSLE on the training partition.}
+\label{tab:q3_finalized}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.42\linewidth}ll}
+\toprule
+model & selected hyperparameters & fitted on & CV RMSLE \\
+\midrule
+Dummy & strategy\,=\,mean & price & 0.4241 \\
+OLS & -- & log(price) & 0.1605 \\
+Ridge & alpha\,=\,56.23 & log(price) & 0.1492 \\
+Lasso & alpha\,=\,0.0005623 & log(price) & 0.1479 \\
+Decision tree & max\_depth\,=\,10, min\_samples\_leaf\,=\,20 & log(price) & 0.1956 \\
+Random forest & max\_features\,=\,0.2, min\_samples\_leaf\,=\,1, n\_estimators\,=\,500 & log(price) & 0.1437 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Grids in Section~\ref{sec:validation}; the random forest uses 500 trees. These settings are the ones refitted for the single test evaluation (Table~\ref{tab:q3_test_results}).
+\end{table}

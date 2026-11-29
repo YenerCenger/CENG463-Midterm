@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Shrinkage and sparsity at the CV-chosen alpha (248 input columns).}
+\label{tab:q3_shrinkage}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+model & alpha & L2\_norm\_of\_coefficients & max\_abs\_coefficient & nonzero\_coefficients \\
+\midrule
+OLS & 0.0000 & 0.9540 & 0.4353 & 248 \\
+Ridge & 56.2341 & 0.2600 & 0.0839 & 248 \\
+Lasso & 0.0006 & 0.4078 & 0.1720 & 105 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

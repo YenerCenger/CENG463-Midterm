@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Boosting: round with the highest validation ROC-AUC per learning rate (analysis only, not used for tuning).}
+\label{tab:q4_boosting_peak}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrr}
+\toprule
+model & learning\_rate & n\_estimators & val\_roc\_auc \\
+\midrule
+adaboost & 0.0500 & 1950 & 0.8020 \\
+adaboost & 0.2000 & 1990 & 0.8025 \\
+adaboost & 0.5000 & 970 & 0.8051 \\
+adaboost & 1.0000 & 1210 & 0.8081 \\
+gradient\_boosting & 0.0300 & 1000 & 0.8072 \\
+gradient\_boosting & 0.1000 & 720 & 0.8098 \\
+gradient\_boosting & 0.3000 & 270 & 0.8108 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

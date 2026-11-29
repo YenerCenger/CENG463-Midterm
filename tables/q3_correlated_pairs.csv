@@ -1,0 +1,8 @@
+feature_a,feature_b,pearson_r
+Garage Qual,Garage Cond,0.9443405088780104
+Pool Area,Pool QC,0.9059868569530238
+Garage Cars,Garage Area,0.889238571186533
+Fireplaces,Fireplace Qu,0.8648191010176739
+Year Built,Garage Yr Blt,0.8236464992565082
+Total Bsmt SF,1st Flr SF,0.8092941490865312
+Gr Liv Area,TotRms AbvGrd,0.7998234527990388

@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Q5(e): validation (trained on train) versus test (refitted on train + validation) scores of the frozen candidates.}
+\label{tab:q5e_val_vs_test}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+model & val\_macro\_f1 & test\_macro\_f1 & val\_roc\_auc & test\_roc\_auc & val\_pr\_auc & test\_pr\_auc & macro\_f1\_change & val\_rank & test\_rank \\
+\midrule
+logreg & 0.7190 & 0.6896 & 0.7978 & 0.7700 & 0.4644 & 0.4199 & -0.0294 & 5 & 5 \\
+bernoulli\_nb & 0.7104 & 0.6832 & 0.7864 & 0.7593 & 0.4250 & 0.3866 & -0.0272 & 7 & 7 \\
+knn & 0.7112 & 0.6868 & 0.7945 & 0.7763 & 0.4482 & 0.4114 & -0.0244 & 6 & 6 \\
+tree & 0.7201 & 0.7017 & 0.8004 & 0.7828 & 0.4412 & 0.4377 & -0.0184 & 4 & 2 \\
+random\_forest & 0.7244 & 0.7021 & 0.8036 & 0.7849 & 0.4727 & 0.4506 & -0.0223 & 1 & 1 \\
+adaboost & 0.7223 & 0.6898 & 0.8025 & 0.7766 & 0.4618 & 0.4258 & -0.0325 & 2 & 4 \\
+gradient\_boosting & 0.7208 & 0.6962 & 0.8070 & 0.7843 & 0.4723 & 0.4468 & -0.0246 & 3 & 3 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

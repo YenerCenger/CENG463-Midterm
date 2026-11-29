@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Q3: validation (trained on train) versus test (refitted on train + validation); MAE in USD, ranks by RMSLE.}
+\label{tab:q3_val_vs_test}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+model & val\_RMSLE & test\_RMSLE & val\_MAE & test\_MAE & val\_R2 & test\_R2 & val\_rank & test\_rank \\
+\midrule
+dummy (mean) & 0.400 & 0.419 & 55886.525 & 58581.344 & -0.001 & -0.009 & 6 & 6 \\
+ols & 0.144 & 0.122 & 15872.560 & 14283.454 & 0.686 & 0.916 & 4 & 4 \\
+ridge & 0.137 & 0.117 & 14914.201 & 13954.454 & 0.604 & 0.920 & 3 & 1 \\
+lasso & 0.134 & 0.117 & 14559.873 & 13839.631 & 0.671 & 0.919 & 2 & 2 \\
+tree & 0.176 & 0.178 & 22064.769 & 22620.006 & 0.795 & 0.799 & 5 & 5 \\
+random\_forest & 0.122 & 0.122 & 14379.479 & 13632.198 & 0.909 & 0.917 & 1 & 3 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,50 @@
+# Figure style for every notebook (matplotlib reads this file from the working directory, which is
+# notebooks/ when a notebook is executed). Style only: no data, scale or label is changed here.
+# The serif face matches the report (Charter); other machines fall back to STIX Two / DejaVu Serif.
+
+font.family         : serif
+font.serif          : Charter, XCharter, STIX Two Text, DejaVu Serif
+mathtext.fontset    : stix
+font.size           : 9
+axes.titlesize      : 9.5
+axes.titleweight    : bold
+axes.titlepad       : 8
+axes.labelsize      : 9
+axes.labelcolor     : 333333
+xtick.labelsize     : 8
+ytick.labelsize     : 8
+legend.fontsize     : 7.5
+legend.frameon      : False
+text.color          : 0b0b0b
+
+# validated categorical order (blue, orange, aqua, yellow, magenta, green, violet, red)
+axes.prop_cycle     : cycler('color', ['2a78d6', 'eb6834', '1baf7a', 'eda100', 'e87ba4', '008300', '6250d6', 'e34948'])
+image.cmap          : viridis
+
+axes.facecolor      : white
+axes.edgecolor      : 8a8985
+axes.linewidth      : 0.7
+axes.spines.top     : False
+axes.spines.right   : False
+axes.grid           : True
+axes.axisbelow      : True
+grid.color          : e4e3df
+grid.linewidth      : 0.6
+xtick.color         : 52514e
+ytick.color         : 52514e
+xtick.major.width   : 0.6
+ytick.major.width   : 0.6
+xtick.major.size    : 3
+ytick.major.size    : 3
+
+lines.linewidth     : 1.6
+lines.markersize    : 4.5
+patch.linewidth     : 0.5
+scatter.edgecolors  : face
+
+figure.facecolor    : white
+figure.dpi          : 110
+savefig.dpi         : 200
+savefig.bbox        : tight
+savefig.pad_inches  : 0.06
+pdf.fonttype        : 42

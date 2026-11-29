@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Logistic regression on different feature groups, 5-fold CV on the training partition (positive rate 0.113).}
+\label{tab:q1_feature_groups}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+features & cv\_roc\_auc & cv\_roc\_auc\_sd & cv\_pr\_auc & cv\_pr\_auc\_sd \\
+\midrule
+client and contact history (12 columns) & 0.734 & 0.007 & 0.359 & 0.024 \\
+macro indicators only (5 columns) & 0.758 & 0.015 & 0.342 & 0.022 \\
+euribor3m only (1 column) & 0.748 & 0.017 & 0.343 & 0.026 \\
+all features (19 columns) & 0.793 & 0.011 & 0.457 & 0.025 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

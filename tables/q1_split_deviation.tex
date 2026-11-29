@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Absolute deviation (percentage points) of partition positive rate from the pool rate, 200 repetitions.}
+\label{tab:q1_split_deviation}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{rlrrrr}
+\toprule
+pool\_size & method & mean & p95 & max & share\_val\_with\_<=2\_positives \\
+\midrule
+200 & random & 2.926 & 8.000 & 13.500 & 0.130 \\
+200 & stratified & 0.547 & 1.500 & 1.500 & 0.005 \\
+1000 & random & 1.254 & 3.205 & 6.100 & -- \\
+1000 & stratified & 0.105 & 0.300 & 0.300 & -- \\
+24705 & random & 0.247 & 0.681 & 1.368 & -- \\
+24705 & stratified & 0.007 & 0.012 & 0.012 & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

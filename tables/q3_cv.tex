@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Q3 cross-validation on the training partition (RMSLE unitless, other errors in USD; tuned models at their best setting).}
+\label{tab:q3_cv}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+model & cv\_RMSLE & cv\_RMSE & cv\_RMSE\_sd & cv\_MAE & cv\_R2 & train\_RMSE \\
+\midrule
+dummy (mean) & 0.424 & 82151.525 & 10971.736 & 59821.261 & -0.008 & 82702.623 \\
+ols & 0.160 & 53294.612 & 48975.271 & 18344.619 & -0.095 & 23012.775 \\
+ridge & 0.149 & 52386.130 & 51471.623 & 17493.476 & -0.140 & 26972.966 \\
+lasso & 0.148 & 52616.279 & 53207.149 & 17156.548 & -0.189 & 25730.022 \\
+tree & 0.196 & 38496.541 & 5432.836 & 24302.899 & 0.778 & 31694.379 \\
+random\_forest & 0.144 & 29793.386 & 7784.819 & 16377.837 & 0.860 & 10692.434 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,33 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Bank Marketing: dataset audit table (full published file).}
+\label{tab:q1_audit}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrrl}
+\toprule
+feature & type & distinct & unknown\_n & unknown\_pct & min & median & max & flags \\
+\midrule
+age & numeric & 78 & 0 & 0.00 & 17.00 & 38.00 & 98.00 &  \\
+job & categorical & 12 & 330 & 0.80 & -- & -- & -- & 'unknown' code 0.8\% \\
+marital & categorical & 4 & 80 & 0.19 & -- & -- & -- & 'unknown' code 0.2\% \\
+education & categorical & 8 & 1731 & 4.20 & -- & -- & -- & 'unknown' code 4.2\% \\
+default & categorical & 3 & 8597 & 20.87 & -- & -- & -- & 'unknown' code 20.9\% \\
+housing & categorical & 3 & 990 & 2.40 & -- & -- & -- & 'unknown' code 2.4\% \\
+loan & categorical & 3 & 990 & 2.40 & -- & -- & -- & 'unknown' code 2.4\% \\
+contact & categorical & 2 & 0 & 0.00 & -- & -- & -- &  \\
+month & categorical & 10 & 0 & 0.00 & -- & -- & -- &  \\
+day\_of\_week & categorical & 5 & 0 & 0.00 & -- & -- & -- &  \\
+duration & numeric & 1544 & 0 & 0.00 & 0.00 & 180.00 & 4918.00 & known only after the call (post-outcome); extreme right tail \\
+campaign & numeric & 42 & 0 & 0.00 & 1.00 & 2.00 & 56.00 & extreme right tail \\
+pdays & numeric & 27 & 0 & 0.00 & 0.00 & 999.00 & 999.00 & sentinel 999 in 96.3\% of rows \\
+previous & numeric & 8 & 0 & 0.00 & 0.00 & 0.00 & 7.00 &  \\
+poutcome & categorical & 3 & 0 & 0.00 & -- & -- & -- &  \\
+emp.var.rate & numeric & 10 & 0 & 0.00 & -3.40 & 1.10 & 1.40 & |r|>0.9 with euribor3m, nr.employed \\
+cons.price.idx & numeric & 26 & 0 & 0.00 & 92.20 & 93.75 & 94.77 &  \\
+cons.conf.idx & numeric & 26 & 0 & 0.00 & -50.80 & -41.80 & -26.90 &  \\
+euribor3m & numeric & 316 & 0 & 0.00 & 0.63 & 4.86 & 5.04 & |r|>0.9 with emp.var.rate, nr.employed \\
+nr.employed & numeric & 11 & 0 & 0.00 & 4963.60 & 5191.00 & 5228.10 & |r|>0.9 with emp.var.rate, euribor3m \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

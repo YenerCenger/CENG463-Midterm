@@ -1,0 +1,85 @@
+\section{Final model-selection rationale and test-set evaluation}
+\label{sec:selection}
+
+\subsection{Multi-criteria selection (Q5d)}
+
+\inputtable{q5_selection_report}
+\inputtable{q5_sensitivity}
+\inputtable{q5_random_weights}
+\fig[0.6]{q5_weight_sensitivity}{Share of 10{,}000 random weight vectors in which each candidate ranks first.}
+
+Performance gets the largest weight (0.40) because the purpose of the model is to find clients who will
+subscribe. The performance differences are small (0.700--0.721), however, and min--max normalisation
+stretches this narrow range to the full $[0, 1]$ scale. Robustness gets 0.20 because missing information is
+common in the bank's own fields: default is unknown for 20.9\,\% of clients. Interpretability gets a moderate
+0.15. Call targeting is not a credit decision, so the campaign team has no legal obligation to explain each
+prediction, but being able to tell the call team why a client is on the list is useful. Cost gets 0.15 and
+simplicity 0.10. Apart from AdaBoost (32\,s in the Q5 timing run, Table~\ref{tab:q5_selection}; 30\,s in Q4,
+Table~\ref{tab:q4_comparison}), every model trains within seconds, so in practice cost is a
+secondary criterion. These weights are the analyst's choice, and the choice matters. In 10{,}000 random
+weight vectors, logistic regression wins 56\,\% of the time and the random forest 29\,\%
+(Table~\ref{tab:q5_random_weights}), so the random forest's selection depends on giving performance and
+robustness relatively high weight.
+
+The scores follow a predefined rule and are reasonable under it. Logistic regression and Naive Bayes get 5
+because their parameters can be read directly. The tree gets 3 because at depth 12 it cannot be read whole,
+but individual paths can be traced. KNN gets 2 because it explains by neighbours. The ensembles get 1 because
+they can only be explained post hoc. The weakness is that these scores are assigned, not measured. Another
+analyst could assign different ones. Ordinal 1--5 scores are treated as interval values and min--max
+normalised, so a one-point difference becomes a large gap. The outcome is also sensitive to them: doubling
+the interpretability weight switches the winner to logistic regression.
+Simplicity (higher = simpler) follows a similar rule: 5 = a single model on the shared Q1 pipeline with at
+most two tuned hyperparameters; 4 = an extra preprocessing step or three or more tuned settings; 3 = an
+ensemble with three or more interacting settings; 2 = a sequential ensemble with long training. Cost turns
+the two measured times into one number: training time plus the time to predict the 8{,}235 validation rows,
+on a $\log_{10}$ scale, so that a model ten times faster gains the same amount anywhere on the scale; it is
+then min--max normalised with the cheapest model at 1.
+
+The random forest choice is sensitive to some weight changes. When the weights are changed one at a time,
+the winner becomes logistic regression in three cases:
+\begin{itemize}[leftmargin=1.2em]
+\item When the performance weight is halved, logistic regression moves ahead only by a hair (margin 0.001).
+The cost criterion depends on measured times and varies slightly from run to run, so this result should not
+be considered definite.
+\item When the robustness weight is halved (margin 0.021).
+\item When the interpretability weight is doubled (margin 0.060).
+\end{itemize}
+Logistic regression also wins under equal weights (margin 0.091) and in the explainability scenario (margin
+0.244). Halving or doubling the cost and simplicity weights does not change the result. Changing the
+performance, robustness and interpretability weights in the opposite direction, looking only at
+performance, and the deployment scenario also keep the random forest ahead
+(Table~\ref{tab:q5_sensitivity}). In short, the ranking depends largely on how much robustness is valued
+relative to interpretability. The random forest is the most robust model (mean drop 0.030). Logistic
+regression has the largest mean drop (0.103) but gets full marks for interpretability.
+
+\subsection{Frozen candidates and final test evaluation (Q5e)}
+
+The candidates, their hyperparameters and thresholds, the weights and the selection rule were frozen in
+\texttt{tables/q5\_frozen.json} before any test data was read. The file was written on 12 November 2026, the
+decision to refit on training + validation before the test was added on 14 November, and the weights were
+confirmed on 25 November, before \texttt{q5e\_final\_test.ipynb} was run. Before evaluating, the notebook checks
+that the frozen file is unchanged (its SHA-256 is recorded in the notebook). Each frozen
+candidate was evaluated once on the test set, and the test results did not change the selection. The random
+forest, chosen by the rule, also ranks first on the test set (Macro-F1 0.702), only 0.0004 ahead of the
+single tree.
+
+Threshold tuning does not explain the drop from validation to test. Thresholds were chosen on the training
+out-of-fold predictions, not on the validation set, so tuning them adds no optimism to validation scores.
+The drop is similar across all models: Macro-F1 falls by 0.018 to 0.032, and the random forest ranks first on
+both sets (Table~\ref{tab:q5e_val_vs_test}). A uniform drop like this fits a difference between the
+validation and test splits better than an effect specific to one model. The positive rate is identical in
+both splits (0.1127), so the gap does not come from a shift in class balance. It is consistent with ordinary
+variation between two samples of about 8{,}200 calls.
+
+On the test set the random forest is significantly better than logistic regression (+0.013, interval
+$[0.005, 0.020]$), gradient boosting (+0.006, interval $[0.001, 0.011]$) and AdaBoost. The difference from the
+single tree, however, is not significant (+0.0004, interval $[-0.008, 0.009]$; Table~\ref{tab:q5e_test_bootstrap}).
+On validation the random forest could not be distinguished from any of these models. These two results come
+from a single test partition and a single validation partition; they may reflect differences between the
+partitions. We therefore cannot say ``the random forest is better'' from the test intervals. The test result
+only confirms the selection that was frozen before the test.
+
+\inputtable{q5e_test_results}
+\inputtable{q5e_val_vs_test}
+\inputtable{q5e_test_bootstrap}
+\fig[0.4]{q5e_confusion_selected}{Confusion matrix of the selected model (random forest) on the test partition at its frozen threshold.}

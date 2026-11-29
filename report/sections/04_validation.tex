@@ -1,0 +1,128 @@
+\section{Validation scheme, tuning grids, random seeds and computing environment}
+\label{sec:validation}
+
+\subsection{Partitions (Q1b)}
+
+\inputtable{q1_split_deviation}
+\fig{q1_split_deviation}{Deviation of each partition's positive rate from the pool rate over 200 repeated 60/20/20 splits, stratified versus ordinary random sampling, for pools of 200, 1000 and 24{,}705 training labels.}
+
+\inputtable{q1_temporal_split}
+\fig{q1_temporal_split}{Random versus temporal evaluation on training + validation rows: ROC-AUC on the evaluation block (left) and actual versus mean predicted positive rate (right).}
+
+\paragraph{Partitions (Q1b).} After removing the 12 duplicates we used a stratified 60/20/20 split: 24{,}705
+training, 8{,}235 validation and 8{,}236 test rows, each with a positive rate of 11.3\,\%. Stratified splitting
+only fixes how many positives fall into each partition; which row goes to which partition is still random. It
+therefore leaks no information about the labels to the model. The smaller the data, the more likely it is that the validation set receives two or fewer
+positives: with a pool of 200 rows this happens in 13\,\% of random splits and in 0.5\,\% of stratified ones.
+Under ordinary random splitting the worst deviation of the positive rate is 13.5 points at 200 rows, compared
+with 1.4 points at 24{,}705 rows; with stratification it is 1.5 and 0.01 points
+(Table~\ref{tab:q1_split_deviation}). At our size the two methods therefore give practically the same
+partitions; stratification matters when data are scarce or the positive class is rare, and it cannot be used at
+all when a class has too few members to place in every partition.
+Ames Housing has no duplicate rows and a continuous target, so it was split with an ordinary random
+60/20/20 split with the same seed: 1{,}758 training, 586 validation and 586 test houses
+(\texttt{scripts/make\_splits.py}).
+
+Both random and stratified splitting assume that the rows are exchangeable, i.e.\ that every row comes from the
+same distribution as the future data. They fail for grouped data (the same client in several rows; the file has
+no client identifier, so this cannot be checked) and for temporally ordered data, as here, where neither
+represents a future campaign. When the model is fitted on earlier rows and evaluated on the next block of the
+file, ROC-AUC falls from 0.76--0.81 to 0.33--0.71, and the predicted positive rate misses the actual one: the
+fitting blocks have a positive rate of only 0.04--0.07; at the 0.6 cut the model predicts 0.038 on average where
+the actual rate is 0.106, and at the 0.9 cut it predicts 0.557 against 0.467
+(Table~\ref{tab:q1_temporal_split}, Figure~\ref{fig:q1_temporal_split}). The test score, which comes from the
+same random split, therefore describes the mix of periods in 2008--2010 and is likely optimistic for a future
+campaign (see also the Q1e paragraph in Section~\ref{sec:errors}).
+
+We still kept the stratified random 60/20/20 split for the main model comparisons in Q2, Q4 and Q5. A
+chronological split changes both the class balance and the available features across periods: the fitting
+blocks have a positive rate of 0.04--0.07 while the final evaluation block reaches 0.47, and at the 0.5 cut
+there are no previously contacted clients in the fitting block at all. Under such regime shifts, model
+differences are confounded with period drift, making controlled comparisons of class-imbalance interventions,
+decision thresholds and feature-masking robustness difficult to interpret. Stratified splitting preserves the
+same 0.113 positive rate and feature coverage across partitions so the algorithms are evaluated on equal
+footing, while the separate temporal evaluation above quantifies the optimism of the random-split test score
+for a future campaign.
+
+\subsection{Model selection protocol}
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Folds.} 5-fold \texttt{StratifiedKFold} (classification) or \texttt{KFold} (regression),
+shuffled with seed 463; the same fold object for every candidate.
+\item \textbf{Classification.} Hyperparameters are selected by CV PR-AUC (average precision), which does
+not depend on a decision threshold. The threshold of each finalised model is then the value in
+$\{0.01,\dots,0.99\}$ that maximises Macro-F1 on out-of-fold training predictions. Validation data are
+never used for either choice.
+\item \textbf{Regression.} Hyperparameters are selected by CV RMSE on the log scale (RMSLE); MAE and RMSE
+are reported in dollars, $R^2$ is unitless.
+\item \textbf{Refit before test.} After the settings and the selection rule are frozen, every candidate
+is refitted on training + validation rows with its frozen hyperparameters and threshold; nothing is
+chosen on validation after that point. Decided before the test partition was read.
+\item \textbf{Test.} Each test partition is read once, by a single notebook. The Bank test partition is read
+by \texttt{q5e\_final\_test.ipynb}, after the selection rule has been written to
+\texttt{tables/q5\_frozen.json}. The Ames test partition is read by \texttt{q3e\_final\_test.ipynb}, after
+the Q3 settings have been written to \texttt{tables/q3\_finalized.json}. The data loader refuses the test rows everywhere else.
+\end{itemize}
+
+At first, hyperparameters were selected by Macro-F1 at threshold 0.5. Because the ``yes'' rate is 11\,\%,
+the predicted probabilities are low, and at threshold 0.5 the model almost never says ``yes''. The selection
+therefore rewarded settings that push the probabilities up. For example, logistic regression's validation
+Macro-F1 is 0.642 without weighting and 0.681 with \texttt{class\_weight=balanced}
+(Table~\ref{tab:q2_imbalance}). So the hyperparameters and the threshold, although they are two separate
+decisions, were mixed into a single number. On 12 November we separated these two decisions:
+\begin{itemize}[leftmargin=1.2em]
+\item Hyperparameters are now selected by PR-AUC, which does not depend on a threshold.
+\item The threshold is chosen separately, as the value that maximises Macro-F1 on the out-of-fold
+predictions.
+\item As a result, for logistic regression $C = 100$, an unweighted model and a threshold of 0.23 were
+selected.
+\end{itemize}
+PR-AUC focuses on the rare class because it measures precision and the recall of the ``yes'' class. ROC-AUC,
+by contrast, also takes the many correct ``no'' predictions into account, so it stays optimistic on
+imbalanced data \cite{saito2015}. This change was made without seeing the test data; the Bank test partition was opened on 25 November and the
+Ames test partition on 29 November.
+
+The regression models are fitted on log(SalePrice), so selection uses RMSLE, which measures relative error on
+the same scale as the fit. A single house cannot dominate RMSLE. Dollar RMSE in CV, by contrast, is dominated
+by one extreme house: Ridge's RMSE is \$154{,}991 in fold 3 and \$20k--\$32k in the other folds. Selecting
+alpha by dollar RMSE therefore effectively minimises the error on that one house. During development,
+selection by dollar RMSE pushed Ridge to the top of the grid (alpha = 1000). The current selection by RMSLE
+gives alpha = 56.2.
+
+\subsection{Search spaces}
+
+\begin{small}
+\begin{tabular}{p{0.2\linewidth}p{0.74\linewidth}}
+\toprule
+Model & Grid \\
+\midrule
+Logistic regression & $C \in \{10^{-3},\dots,10^{3}\}$ (7 values) $\times$ class weight $\in$ \{none, balanced\} \\
+$k$-NN & $k \in \{1, 5, 15, 35, 75, 151, 301, 501\}$ $\times$ weights $\in$ \{uniform, distance\} \\
+Bernoulli NB & $\alpha \in \{10^{-4},\dots,10^{3}\}$ (8 values) $\times$ bins $\in \{3, 5, 10, 20\}$ \\
+Gaussian NB & var\_smoothing $\in \{10^{-9}, 10^{-6}, 10^{-3}, 10^{-2}, 10^{-1}, 1\}$ \\
+Decision tree & criterion $\in \{\text{gini}, \text{entropy}\}$ $\times$ max depth $\{3,5,8,12,20,\text{none}\}$ $\times$ min leaf $\{1,10,50,200\}$ $\times$ ccp\_alpha $\{0, 10^{-4}, 10^{-3}\}$ $\times$ class weight $\in \{\text{none}, \text{balanced}\}$ \\
+Random forest & trees $\{50,100,300,600\}$ $\times$ max depth $\{3,4,6,8,12,\text{none}\}$ $\times$ max features $\{\sqrt{p}, 0.3, 0.6\}$ \\
+AdaBoost & estimators $\{200,500,1000,2000\}$ $\times$ learning rate $\{0.1,0.2,0.5,1\}$ $\times$ base depth $\{1,2\}$ \\
+Gradient boosting & estimators $\{100,300,600\}$ $\times$ learning rate $\{0.03,0.1,0.3\}$ $\times$ depth $\{1,2,3\}$ \\
+Ridge / Lasso (Q3) & $\alpha$: 21 values in $[10^{-2},10^{3}]$ / 17 values in $[10^{-5},10^{-1}]$ \\
+Tree / forest (Q3) & depth $\{2,\dots,15,\text{none}\}$ $\times$ min leaf $\{1,5,10,20,40\}$ / max features $\{0.1,0.2,0.33,0.5,1\}$ $\times$ min leaf $\{1,2,4,8\}$, 500 trees \\
+\bottomrule
+\end{tabular}
+\end{small}
+
+Full search results are in \texttt{tables/q2\_grid.csv} and \texttt{tables/q4\_grid.csv}. Grids were widened
+whenever the selected value lay on a grid edge; the only remaining edge (AdaBoost, 2000 estimators) lies
+on a plateau (difference to 1000 estimators 0.0005 PR-AUC, fold standard deviation 0.025).
+The decision threshold is a separate search over $\{0.01,\dots,0.99\}$. There, Gaussian NB's threshold (0.99)
+lies at the upper end of the range, so its best threshold may be higher than this grid allows. Its
+out-of-fold Macro-F1 (0.683) is the lowest of the tuned Q2 models, and it was not carried into Q5.
+
+\inputtable{q2_finalized}
+\inputtable{q3_finalized_report}
+\inputtable{q4_finalized_report}
+
+\subsection{Random seeds and environment}
+
+Seed 463 is used for every split, fold assignment, model, corruption mask and bootstrap resample.
+
+\inputtable{environment}

@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Finalized Q2 candidates: configuration chosen by CV PR-AUC, threshold and ranking by out-of-fold Macro-F1 (training data only).}
+\label{tab:q2_finalized}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrr}
+\toprule
+model & best\_params & threshold & cv\_pr\_auc & oof\_macro\_f1\_at\_threshold \\
+\midrule
+dummy & \{\} & 0.5000 & -- & 0.4702 \\
+logreg & \{"C": 100, "class\_weight": null\} & 0.2300 & 0.4571 & 0.7121 \\
+knn & \{"n\_neighbors": 301, "weights": "uniform"\} & 0.1800 & 0.4362 & 0.7081 \\
+bernoulli\_nb & \{"alpha": 0.001, "n\_bins": 5\} & 0.9500 & 0.4259 & 0.6999 \\
+gaussian\_nb & \{"var\_smoothing": 0.01\} & 0.9900 & 0.3917 & 0.6834 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

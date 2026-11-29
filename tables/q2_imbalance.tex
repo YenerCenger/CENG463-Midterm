@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Class-imbalance interventions at threshold 0.5 (CV on training folds; validation partition).}
+\label{tab:q2_imbalance}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+model & intervention & cv\_macro\_f1 & val\_accuracy & val\_macro\_f1 & val\_recall\_no & val\_recall\_yes & val\_precision\_yes & val\_missed\_yes & val\_false\_alarms \\
+\midrule
+logreg & none & 0.653 & 0.900 & 0.642 & 0.985 & 0.227 & 0.659 & 717 & 109 \\
+logreg & class\_weight=balanced & 0.679 & 0.835 & 0.681 & 0.862 & 0.622 & 0.364 & 351 & 1007 \\
+logreg & oversampling (train only) & 0.678 & 0.833 & 0.679 & 0.859 & 0.625 & 0.360 & 348 & 1030 \\
+knn & none & 0.631 & 0.897 & 0.627 & 0.985 & 0.206 & 0.628 & 737 & 113 \\
+knn & oversampling (train only) & 0.673 & 0.833 & 0.683 & 0.858 & 0.641 & 0.364 & 333 & 1041 \\
+bernoulli\_nb & none & 0.655 & 0.805 & 0.656 & 0.824 & 0.652 & 0.320 & 323 & 1286 \\
+bernoulli\_nb & uniform class prior & 0.615 & 0.751 & 0.615 & 0.758 & 0.697 & 0.268 & 281 & 1771 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

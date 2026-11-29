@@ -1,0 +1,6 @@
+model,best_params,threshold,cv_pr_auc,oof_macro_f1_at_threshold
+dummy,{},0.5,,0.47015677611684215
+logreg,"{""C"": 100, ""class_weight"": null}",0.23,0.45712629124892495,0.7121149026738786
+knn,"{""n_neighbors"": 301, ""weights"": ""uniform""}",0.18,0.43616772594724795,0.7081452600177653
+bernoulli_nb,"{""alpha"": 0.001, ""n_bins"": 5}",0.95,0.4259270917614658,0.6999046014318466
+gaussian_nb,"{""var_smoothing"": 0.01}",0.99,0.39168723291948915,0.6833904962682562

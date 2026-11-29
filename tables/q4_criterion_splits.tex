@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Depth-3 tree grown with Gini and with entropy: internal splits in the same position (same partition: the same training rows reach the node and are divided the same way).}
+\label{tab:q4_criterion_splits}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{rllrr}
+\toprule
+node & gini\_split & entropy\_split & rows\_at\_node & same\_partition \\
+\midrule
+1 & nr.employed <= 5087.650 & nr.employed <= 5087.650 & 24705 & True \\
+2 & never\_contacted <= 0.500 & never\_contacted <= 0.500 & 3007 & True \\
+3 & nr.employed <= 5020.500 & nr.employed <= 5020.500 & 752 & True \\
+4 & contact\_cellular <= 0.500 & contact\_telephone <= 0.500 & 2255 & True \\
+5 & cons.conf.idx <= -46.650 & cons.conf.idx <= -46.650 & 21698 & True \\
+6 & euribor3m <= 1.368 & euribor3m <= 1.368 & 1648 & True \\
+7 & poutcome\_success <= 0.500 & emp.var.rate <= 0.500 & 20050 & False \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

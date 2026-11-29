@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Degree-4 polynomial: the five validation houses with the largest log errors (validation RMSLE 2.76; 0.32 without the worst house, 0.18 without the worst three).}
+\label{tab:q3_polynomial_worst}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{rrrrrrrlrrr}
+\toprule
+row & Overall Qual & Gr Liv Area & Total Bsmt SF & Garage Cars & Year Built & Lot Area & outside\_training\_range & actual & predicted & log\_error \\
+\midrule
+1570 & 5 & 1786 & 1499 & 2 & 1965 & 164660 & Lot Area & 228950 & 1.336e+34 & 66.24 \\
+2180 & 10 & 5095 & 5095 & 3 & 2008 & 39290 & none & 183850 & 8.28e+07 & 6.11 \\
+2570 & 8 & 3112 & 1360 & 2 & 1918 & 25419 & none & 235000 & 1.45e+06 & 1.82 \\
+716 & 7 & 2640 & 1240 & 4 & 1880 & 11700 & none & 265979 & 4.666e+04 & -1.741 \\
+806 & 5 & 2016 & 0 & 2 & 1880 & 26400 & none & 131000 & 5.696e+05 & 1.47 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

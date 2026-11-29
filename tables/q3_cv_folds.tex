@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Per-fold CV errors (USD); a single house can dominate a fold's RMSE.}
+\label{tab:q3_cv_folds}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+model & fold & RMSE & MAE & largest\_abs\_error & fold\_has\_house\_over\_4000sqft \\
+\midrule
+ols & 1 & 34307 & 17930 & 410683 & False \\
+ols & 2 & 22003 & 15827 & 90153 & False \\
+ols & 3 & 150686 & 23119 & 2613622 & True \\
+ols & 4 & 35142 & 18345 & 366207 & True \\
+ols & 5 & 24336 & 16503 & 124611 & False \\
+ridge & 1 & 29649 & 16575 & 298696 & False \\
+ridge & 2 & 20159 & 14636 & 102708 & False \\
+ridge & 3 & 154991 & 22804 & 2724569 & True \\
+ridge & 4 & 32337 & 16754 & 381607 & True \\
+ridge & 5 & 24794 & 16698 & 125120 & False \\
+random\_forest & 1 & 27557 & 16647 & 177027 & False \\
+random\_forest & 2 & 19444 & 13763 & 90493 & False \\
+random\_forest & 3 & 32834 & 15306 & 376842 & True \\
+random\_forest & 4 & 42815 & 19523 & 371791 & True \\
+random\_forest & 5 & 26316 & 16650 & 175036 & False \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

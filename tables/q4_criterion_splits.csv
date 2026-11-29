@@ -1,0 +1,8 @@
+node,gini_split,entropy_split,rows_at_node,same_partition
+1,nr.employed <= 5087.650,nr.employed <= 5087.650,24705,True
+2,never_contacted <= 0.500,never_contacted <= 0.500,3007,True
+3,nr.employed <= 5020.500,nr.employed <= 5020.500,752,True
+4,contact_cellular <= 0.500,contact_telephone <= 0.500,2255,True
+5,cons.conf.idx <= -46.650,cons.conf.idx <= -46.650,21698,True
+6,euribor3m <= 1.368,euribor3m <= 1.368,1648,True
+7,poutcome_success <= 0.500,emp.var.rate <= 0.500,20050,False

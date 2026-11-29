@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Validation log-loss and percentiles of the predicted probability (observed positive rate 0.113).}
+\label{tab:q4_calibration}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrr}
+\toprule
+model & val\_log\_loss & mean\_p & p01 & p25 & p50 & p75 & p99 \\
+\midrule
+constant (training positive rate) & 0.352 & 0.113 & 0.113 & 0.113 & 0.113 & 0.113 & 0.113 \\
+tree & 0.322 & 0.109 & 0.000 & 0.031 & 0.056 & 0.082 & 0.815 \\
+random\_forest & 0.270 & 0.109 & 0.025 & 0.043 & 0.053 & 0.081 & 0.771 \\
+adaboost & 0.409 & 0.298 & 0.225 & 0.253 & 0.271 & 0.309 & 0.611 \\
+gradient\_boosting & 0.270 & 0.109 & 0.025 & 0.040 & 0.053 & 0.082 & 0.779 \\
+logreg (Q2 reference) & 0.274 & 0.110 & 0.019 & 0.039 & 0.055 & 0.086 & 0.758 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

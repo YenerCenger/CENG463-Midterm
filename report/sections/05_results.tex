@@ -1,0 +1,359 @@
+\section{Results and interpretation}
+\label{sec:results}
+
+\subsection{Classification algorithms (Q2)}
+
+\fig{q2_tuning_curves}{Q2 hyperparameter search: CV PR-AUC (training partition; faded lines: training score).}
+\fig[0.6]{q2_threshold_curves}{Out-of-fold Macro-F1 as a function of the decision threshold.}
+\inputtable{q2_threshold_logreg}
+\inputtable{q2_validation}
+\fig{q2_confusion_matrices}{Validation confusion matrices at each model's out-of-fold threshold.}
+\fig[0.85]{q2_roc_pr}{Validation ROC and precision--recall curves.}
+
+\paragraph{Model assumptions (Q2a).} Logistic regression assumes that the log-odds of ``yes'' is a linear
+sum of the features, so its decision boundary is flat. $k$-NN assumes that clients who are close to each
+other belong to the same class; therefore distance must be meaningful, that is, the features must be scaled.
+Naive Bayes assumes that the features are independent of each other once the class is known; Gaussian NB
+additionally assumes that each feature is normally distributed.
+
+\paragraph{Comparison of the classifiers.} Most of the signal comes from a few strong macro features: in Q1,
+a logistic regression built on \texttt{euribor3m} alone reached a ROC-AUC of 0.748 with 5-fold CV on the
+training partition (Table~\ref{tab:q1_feature_groups}). Because all three models capture the same features,
+their validation Macro-F1 scores are squeezed into the range 0.710--0.719 (Table~\ref{tab:q2_validation}). On
+this dataset, the choice of model matters less than the information the features carry.
+
+Gaussian NB gets the worst result (validation Macro-F1 0.685, PR-AUC 0.385) because it fits a normal
+distribution to one-hot encoded 0/1 columns. Bernoulli NB uses the correct distribution for binary data, and
+the setting that really matters is the representation: CV PR-AUC is 0.426 with 5 bins and 0.387 with 3 bins.
+Alpha makes no difference in the range 0.0001--10, while at 100 and 1000 the score drops (down to 0.399 with
+5 bins) (Figure~\ref{fig:q2_tuning_curves}, \texttt{tables/q2\_grid.csv}).
+
+For $k$-NN (Figure~\ref{fig:q2_tuning_curves}, middle), small neighbourhoods ($k = 1$--$15$) suffer from high
+local variance and low CV PR-AUC, whereas increasing $k$ smooths noisy local counts up to a plateau around
+$k = 301$ (CV PR-AUC 0.436). Distance weighting memorises every training point at distance zero (training
+PR-AUC 1.00 across all $k$) and consistently trails uniform weighting on CV, so uniform weighting at
+$k = 301$ was selected.
+
+The best thresholds of 0.95--0.99 show that the NB probabilities are not calibrated and that the model is
+overconfident (Figure~\ref{fig:q2_threshold_curves}). The reason is the violation of the independence
+assumption: \texttt{euribor3m}, \texttt{emp.var.rate} and \texttt{nr.employed} have $|r| > 0.9$, so the same
+evidence is multiplied three times. The problem exists in both NB variants; in Bernoulli NB these three columns
+are binned and one-hot encoded, so the correlation persists unchanged.
+
+\paragraph{Most useful metric (Q2c).} Accuracy is misleading: the dummy scores 0.887, higher than logistic
+regression at its 0.23 threshold (0.880), but it finds none of the 928 ``yes'' clients. ROC-AUC also compresses the differences
+(0.78--0.80), because the 7,307 ``no'' clients dilute the false-positive rate. Therefore the most meaningful
+metric is PR-AUC: it is threshold-free and focused on the minority class, and since its baseline is 0.11, the
+differences are visible (Figure~\ref{fig:q2_roc_pr}). Macro-F1 is used to report performance at the chosen
+threshold.
+
+\paragraph{Decision threshold.} When the threshold changes, the ranking stays the same; only the decision
+point changes. On validation, when the threshold of logistic regression is lowered from 0.5 to 0.23
+(Table~\ref{tab:q2_validation}):
+\begin{itemize}
+\item precision fell from 0.66 to about 0.47 (506 of 1,071 calls are ``yes'');
+\item recall rose from 0.23 to about 0.55;
+\item Macro-F1 rose from 0.642 to 0.719.
+\end{itemize}
+
+Since the data contain no cost information, the threshold can only be chosen under an assumption. A bank would
+compare the cost of a missed client (the lost deposit profit) with the cost of a wasted call, and choose the
+threshold that maximises the expected profit. If we assume that a missed client is more expensive than a call,
+the threshold is pulled below 0.23; on the out-of-fold training predictions, a threshold of 0.1 gives recall
+0.66 and precision 0.33 (Table~\ref{tab:q2_threshold_logreg}). On validation, even at the 0.23 threshold
+roughly one call in two is successful; with random calling this rate is one in nine.
+
+\inputtable{q2_imbalance}
+
+\paragraph{Class imbalance (Q2d).} All numbers below are at the 0.5 threshold (Table~\ref{tab:q2_imbalance}):
+\begin{itemize}
+\item \texttt{class\_weight=balanced}: in logistic regression the recall of ``yes'' rose from 0.23 to 0.62,
+missed clients fell from 717 to 351, and wasted calls rose from 109 to 1,007.
+\item Oversampling gives almost the same result (recall 0.63, 348 missed, 1,030 wasted calls), because both
+methods increase the weight of ``yes''.
+\item $k$-NN: oversampling raises Macro-F1 from 0.627 to 0.683, so the effect is not specific to logistic
+regression.
+\end{itemize}
+
+Yes, accuracy conceals the failure. The highest accuracy (0.900) belongs to logistic regression without any
+intervention, but this model misses 77\,\% of the ``yes'' clients (717 clients). The dummy also reaches almost
+the same accuracy, 0.887, without finding a single ``yes'', because accuracy is inflated by the 89\,\% ``no''
+majority.
+
+Balanced weighting does not change the ranking; it only shifts the probability scale: CV PR-AUC on the
+training partition is 0.454 versus 0.457 ($C=100$, \texttt{tables/q2\_grid.csv}). This shift is not the best point
+for Macro-F1. Choosing the threshold directly with CV gives a better result: no intervention with threshold
+0.23 reaches 0.719, balanced weighting with threshold 0.5 reaches 0.681.
+
+Naive Bayes is already overconfident and says ``yes'' more often than necessary. The uniform prior raises the
+prior probability of ``yes'' from about 0.11 to 0.5 and amplifies this tendency further. Recall rises only from
+0.65 to 0.70, while wasted calls rise from 1,286 to 1,771, precision drops from 0.32 to 0.27, and Macro-F1
+falls from 0.656 to 0.615.
+
+\subsection{Regression and regularisation (Q3)}
+
+\inputtable{q3_cv}
+\inputtable{q3_target_transform}
+\inputtable{q3_validation}
+\fig{q3_complexity}{Under- and overfitting: decision-tree depth, polynomial degree, and learning curves.}
+\inputtable{q3_tree_depth}
+\inputtable{q3_polynomial}
+
+A deeper tree has lower bias: training RMSE falls steadily, from \$64{,}058 at depth 1 to \$80 with no depth
+limit, because the tree ends up memorising individual houses. At depths 1--3 training RMSE is higher than
+validation RMSE because the training partition contains the two highest-priced extreme houses at \$745k and
+\$755k (Table~\ref{tab:q3_outliers}), raising training target variance. Validation RMSE is lowest at depth 6
+(\$35{,}110). Beyond that, variance dominates: the splits fit noise in the training rows, and validation error
+rises again (\$44{,}316 with no depth limit; Table~\ref{tab:q3_tree_depth}).
+
+The degree-4 polynomial on six predictors produces 209 features for 1{,}758 training rows, about eight rows
+per coefficient. With high powers, the model becomes extremely sensitive to values at the edge of the data.
+Training RMSLE keeps falling (0.175 $\rightarrow$ 0.126), while validation RMSLE stays acceptable up to degree
+3 (0.177) and then explodes to 2.76 at degree 4 (Table~\ref{tab:q3_polynomial}). Almost all of this comes from
+a few houses. Row 1570 has a Lot Area of 164{,}660, outside the training range, and receives a prediction of
+about \$$10^{34}$ (log error 66.2). Without that house, validation RMSLE drops to 0.322; without the three
+worst houses, to 0.184 (\texttt{tables/q3\_polynomial\_worst.csv}). Row 2180 has no predictor outside the
+training range, yet its log error is 6.1. This is probably caused by a combination of values (very large
+living area together with a very large basement) that never appeared together in training.
+
+The 5-fold CV learning curves contrast bias and variance across the two model families
+(Figure~\ref{fig:q3_complexity}, right). Ridge improves smoothly to 0.114 (train) and 0.148 (CV) RMSLE at
+682 rows, then jumps to 0.127 and 0.155 at 863 rows before settling back to 0.124 and 0.149 by 1{,}406 rows.
+Checking the fold indices confirms the cause: the four houses above 4{,}000 sq ft enter the fold training
+subsets between positions 708 and 843, pulling both training and CV log errors upward when they first appear.
+Across the full curve Ridge keeps a narrow train--CV gap ($\approx 0.025$) that flattens near 1{,}406 rows,
+indicating bias-dominated error where more rows would help little. The random forest shows the reverse
+profile: training RMSLE stays near 0.05 while CV RMSLE drops from 0.178 to 0.144 and is still sloping down at
+1{,}406 rows, pointing to higher variance and greater room to gain from additional training houses.
+
+Ridge's MAE is much less affected by the anomalous sale than its RMSE. Including that one house raises MAE
+by 13\,\% (\$13{,}172 $\rightarrow$ \$14{,}914), while RMSE rises to 2.4 times its value (\$19{,}749
+$\rightarrow$ \$47{,}066). RMSE squares each residual, so a single large error dominates it. MAE grows only in
+proportion to that error's share of the total. OLS and Lasso show the same pattern: MAE rises by 10\,\% and
+12\,\%, RMSE by factors of 2.0 and 2.2 (Table~\ref{tab:q3_outlier_sensitivity}).
+
+In CV the $R^2$ of OLS, Ridge and Lasso is negative ($-0.10$, $-0.14$, $-0.19$), although they are among the
+best on RMSLE (Table~\ref{tab:q3_cv}). The reason is a single very large house in fold 3. The CV $R^2$ is the
+average over the folds. In fold 3 that one house's dollar error is so large (Ridge's RMSE in that fold is
+\$154{,}991, against \$20k--\$32k in the other folds) that the fold's $R^2$ falls far below zero. In other
+words, in that fold the model is worse even than a constant mean prediction, and this single fold pulls the
+average of the five folds below zero. On validation the situation is the same: Ridge's $R^2$ is 0.604, but
+0.930 when the anomalous house is removed. The random forest hardly reacts to the house (0.909 and 0.911;
+Table~\ref{tab:q3_validation}). $R^2$ and RMSE on the dollar scale therefore measure the effect of a few
+extreme houses. RMSLE and MAE describe the prediction quality on a typical house better.
+
+\inputtable{q3_test_results}
+\inputtable{q3_val_vs_test}
+
+\paragraph{Test evaluation (Q3).} After the Q3 settings were finalised (Table~\ref{tab:q3_finalized}), each
+model was refitted on training + validation (2{,}344 houses) and scored once on the 586 test houses
+(run on 29 November in \texttt{q3e\_final\_test.ipynb}, after the Q3 text above was written). The test
+partition contains no house of the documented anomaly class. Ridge has the lowest test RMSLE (0.117), with
+Lasso (0.117) and the random forest (0.122) next; on validation the forest was first
+(Table~\ref{tab:q3_val_vs_test}). These three differ by about 0.005 or less in RMSLE and by less than \$400 in MAE,
+and we computed no interval for these differences, so the test does not separate them. Ridge's test RMSE and
+$R^2$ (\$21{,}339 and 0.920) are close to its validation values without the anomalous house (\$19{,}749 and
+0.930), not to the values with it (\$47{,}066 and 0.604). The single decision tree stays clearly behind
+(test RMSLE 0.178).
+
+\fig{q3_ridge_lasso}{CV error versus regularisation strength and coefficient paths for Ridge and Lasso (log-price per standard deviation; dotted line: CV choice).}
+\inputtable{q3_shrinkage}
+\inputtable{q3_correlated_coefficients}
+\inputtable{q3_lasso_sparsity}
+
+Lasso keeps 105 of the 248 columns, while Ridge keeps all of them. The difference comes from the shape of
+the penalty. The L1 constraint region is a diamond with corners on the axes, so the solution often lands on a
+corner where some coefficients are exactly zero. The L2 region is a smooth sphere with no corners, so Ridge
+shrinks every coefficient toward zero but almost never sets one exactly to zero. This shows in the
+coefficients too. Ridge's L2 norm is 0.26 (OLS 0.95) with a largest coefficient of 0.084: many small
+coefficients. Lasso's L2 norm is 0.41 with a largest coefficient of 0.172: fewer but larger coefficients
+(Table~\ref{tab:q3_shrinkage}). Among correlated features, Lasso keeps one and drops the other (it zeros
+Total Bsmt SF and Garage Area), while Ridge splits the weight between them. On the Lasso path, the number of
+non-zero coefficients falls from 210 to 3 as alpha grows (Table~\ref{tab:q3_lasso_sparsity},
+Figure~\ref{fig:q3_ridge_lasso}).
+
+Total Bsmt SF and 1st Flr SF ($r = 0.81$) show the collinearity effect most clearly. OLS gives 1st Flr SF a
+coefficient of 0.057 and Total Bsmt SF a small negative one ($-0.004$), even though both are positively
+related to price. Ridge spreads the weight more evenly: 0.049 and 0.006, with the sign flipped to positive.
+Lasso keeps 1st Flr SF (0.022) and sets Total Bsmt SF to exactly zero. Gr Liv Area's correlated partner is
+TotRms AbvGrd ($r = 0.80$). OLS gives TotRms AbvGrd almost no weight (0.007), and Ridge and Lasso raise it
+slightly (0.017 and 0.012) (Table~\ref{tab:q3_correlated_coefficients}).
+
+\subsection{Trees and ensembles (Q4)}
+
+\inputtable{q4_tree_criterion}
+\fig[0.6]{q4_tree_depth}{Decision tree: criterion and depth (best CV PR-AUC per depth).}
+\fig{q4_small_tree}{Depth-3 decision tree (training proportions).}
+\inputtable{q4_tree_paths}
+\inputtable{q4_criterion_splits}
+
+\paragraph{Gini versus entropy (Q4b).} Entropy is ahead of Gini by 0.002--0.005 at every depth; at depth 12
+it is 0.444 against 0.440 (Table~\ref{tab:q4_tree_criterion}). This difference is about one fifth of the CV
+standard deviation ($\approx$0.025), so in practice the two criteria are the same. Both are curves of very
+similar shape that penalise a mixed node and reward a pure one. We saw this directly in the depth-3 tree: 6 of
+the 7 splits are the same under both criteria, and only the last one differs
+(Table~\ref{tab:q4_criterion_splits}).
+
+\paragraph{Depth and complexity controls.} From depth 3 to 8 the CV PR-AUC rises from 0.385 to 0.441. In this
+region the tree is too simple to describe the data, that is, it underfits. The score peaks at depth 12 with
+0.444 and stays flat at 0.443 at depth 20 and with unlimited depth (Figure~\ref{fig:q4_tree_depth}).
+\texttt{min\_samples\_leaf} sets the minimum number of clients in a leaf, so the tree cannot memorise
+individual clients. \texttt{ccp\_alpha} prunes the branches whose contribution is small. In the selected
+setting (leaf 50, ccp 0.0001) these two brakes act before the depth limit. This is why the tree cannot grow
+too large and the score does not fall even with \texttt{max\_depth=None}.
+
+\paragraph{Decision paths.} The root split is \texttt{nr.employed} $\le$ 5087.65
+(Figure~\ref{fig:q4_small_tree}). So the first question of the tree is not about the client but about the
+period in which the call was made. This is consistent with the temporal drift of Q1: the macro indicators
+change over time, so they in fact carry the information ``in which period was the client called'', and this is
+the strongest signal in the data. However, this indicator cannot separate the economic conditions from the
+campaign's strategy in that period (such as the call intensity). The paths below are from
+Table~\ref{tab:q4_tree_paths}.
+\begin{itemize}
+\item \textbf{Leaf 14} contains the clients called in the good period (high \texttt{nr.employed}), when consumer
+confidence was above $-46.65$ and \texttt{emp.var.rate} $>$ 0.5. 14,420 training clients (58\%) are in this
+leaf and the ``yes'' rate is 4.4\%. On validation there are 4,835 clients and the rate is 4.6\%. The rates are
+almost the same, so the rule also holds on new data. Because this period corresponds to the first part of the
+data, when calls were intensive, it would be wrong to attribute the low rate to the economy alone.
+\item \textbf{Leaf 3} contains the clients called in the bad period (\texttt{nr.employed} $\le$ 5020.5) who had
+been contacted before. 74\% of the 584 training clients and 73\% of the 204 validation clients say ``yes'';
+this is 6.5 times the overall rate (11.3\%) and it holds on new data. Our recommendation to the bank: put the
+clients who were called before at the top of the call list. Because \texttt{nr.employed} $\le$ 5020 corresponds
+to the last period of the data, the effect of the economic conditions in this leaf cannot be separated from
+time.
+\item \textbf{Leaf 6} contains the clients called in the bad period, never contacted before, and reached by
+mobile phone. 38\% of the 1,894 training clients and 43\% of the 592 validation clients say ``yes''; even so,
+the prediction is ``no''. The reason is that the tree writes the majority class into every leaf, that is, it
+effectively works with a 0.5 threshold. In the small tree, any threshold below 0.38 would turn this leaf into
+``yes''. For comparison, the threshold chosen on the out-of-fold predictions for the tuned tree
+(depth 12) is 0.31. This threshold was chosen for the tuned tree, not for the small tree. Even so, a threshold
+of this size would turn this leaf into ``yes'', and on validation about 255 ``yes'' clients in this leaf would
+be caught. This is why adjusting the threshold is essential on imbalanced data.
+\item \textbf{Leaf 10}: 48\% of the 182 training clients say ``yes'', but only 33\% of the 45 validation
+clients. In a sample of 45 clients the standard error of the rate is $\approx$0.07, so the difference is about
+2 standard errors. In addition, because the split was chosen by looking at the training data, the training rate
+is optimistic. This is why leaves with few examples should not be trusted, and why \texttt{min\_samples\_leaf}
+exists.
+\end{itemize}
+
+\fig{q4_rf_trees_depth}{Random forest: number of trees and depth, training versus validation.}
+\inputtable{q4_rf_ntrees}
+\inputtable{q4_rf_depth}
+\inputtable{q4_rf_correlation}
+
+\paragraph{Number of trees and depth (Q4c).} The validation AUC is 0.775 with a single tree, 0.801 with 10
+trees and 0.804 with 50 trees; with 400 and 1000 trees it is 0.805 (Table~\ref{tab:q4_rf_ntrees}). Almost all
+of the gain comes in the first 50 trees; after that the forest is saturated. Adding trees does no harm, it only
+increases the time: because the trees are averaged, the variance either decreases or stays the same with the
+number of trees, it does not increase.
+
+At depth 2 the training and validation AUC are almost the same (0.790 / 0.794): the model is simple and the
+bias is high (Table~\ref{tab:q4_rf_depth}). The gap starts to open at depth 8 (0.838 / 0.805), and validation
+peaks at depth 12 (0.930 / 0.806). At depth 20 and with unlimited depth, training rises to 0.998 and 0.9999
+while validation falls to 0.791 and 0.780. The trees memorise the training data: as they get deeper, what is
+gained in bias is less than what is lost in variance. We did not interpret the Macro-F1 in this table, because
+it is computed at a fixed 0.5 threshold. The probabilities of deep trees move towards the extremes: the share of
+predictions above 0.5 is 2.6\% at depth 2 and 6.2\% with unlimited depth. The increase in F1 also comes from
+this shift.
+
+\paragraph{Correlation between trees.} With bootstrap and feature sampling switched off, every tree sees the
+same data and the same features, so almost the same tree comes out ($\rho$ = 0.99,
+Table~\ref{tab:q4_rf_correlation}). The variance of the average of the trees is
+$\rho\sigma^2 + (1-\rho)\sigma^2/B$. When $\rho \approx 1$, the first term stays at $\sigma^2$ and increasing
+the number of trees does not help. Indeed, the forest gets 0.785 and a single tree 0.781.
+
+When bootstrap is switched on, the correlation falls from 0.99 to 0.76 and the forest AUC rises from 0.785 to
+0.805. Because each tree sees only about 63\% of the unique rows, it gets slightly weaker on its own
+(0.781 $\to$ 0.761). But now the trees make different errors, and in the average these errors cancel out. The
+gain from averaging more than covers the loss in the single tree.
+
+With \texttt{max\_features=1}, only one random feature is a candidate at each split. The correlation falls to
+0.43, but the single-tree AUC drops to 0.68 and the forest stays at 0.790. Reducing the correlation only helps
+as long as it does not weaken the trees too much. Between \texttt{sqrt}, 0.3, 0.6 and 1.0 the forest AUC varies
+only in the range 0.802--0.806, so this region is a plateau. The right amount of randomness is not a single
+number; it is a wide middle region that diversifies the trees without weakening them.
+
+\fig{q4_boosting_stages}{Boosting: validation ROC-AUC and log-loss as functions of the number of estimators, for several learning rates.}
+\inputtable{q4_boosting_peak}
+
+\paragraph{Bagging versus boosting (Q4d).} In RF the trees are trained independently of each other and in
+parallel; the variance is reduced by averaging deep, strong trees. In boosting the trees are sequential: each
+shallow tree (depth 2 in our case) focuses on the errors of the previous ones, and the bias decreases step by
+step. RF can be trained in parallel; boosting has to be sequential.
+
+At learning rate 0.3 the validation AUC of gradient boosting peaks at round 270 with 0.811 and falls to 0.797 by
+round 1000, while the training AUC keeps rising from 0.824 to 0.848 (Figure~\ref{fig:q4_boosting_stages},
+Table~\ref{tab:q4_boosting_peak}). This is overfitting: after a certain round, the new trees correct not the
+real pattern but the noise in the training data. In RF a tree does not try to correct the others, it only joins
+the average; therefore adding trees does not fit the model more closely to the training data. In boosting, every
+new tree fits the model a little more closely to the training data.
+
+The learning rate sets how much of each tree's correction is added to the model. At 0.3 the peak is at about
+round 270, at 0.1 at about round 720; at 0.03 the score is still rising at round 1000. A small learning rate
+reaches the same point more cautiously but with many more rounds; the price is training time.
+
+For AdaBoost the AUC is almost constant over the rounds (0.800 $\to$ 0.803 at learning rate 0.2, from round
+100 to round 2000). In contrast, over the same rounds the validation log-loss rises from 0.320 to 0.409 at
+learning rate 0.2 and from 0.430 to 0.556 at learning rate 1.0. So the ranking is not damaged, but the
+probabilities themselves are. Unlike gradient boosting, which directly minimises logistic loss (log-loss), AdaBoost minimises exponential
+loss via reweighted weak learners; additional rounds keep pushing decision margins apart, preserving ranking
+while distorting probability calibration. The calibration table shows the direction
+(Table~\ref{tab:q4_calibration}): the
+probabilities are squeezed into 0.23--0.61 (1st to 99th percentile), with a mean of 0.30,
+while the true ``yes'' rate is 0.113. The model gathers the probabilities in the middle and systematically
+gives everyone too high a ``yes'' probability. The log-loss of a constant model that says 11.3\% to everyone is
+$\approx$0.352; the probabilities of the selected AdaBoost are worse even than this. In practice, AdaBoost
+saying ``40\% yes'' does not mean a real 40\%; if the probability is to be used directly, it must be calibrated
+first. The fact that its threshold (0.39) is higher than those of the other models is also consistent with the
+upward shift of the probabilities.
+
+\inputtable{q4_comparison}
+\inputtable{q4_calibration}
+\fig{q4_importance}{Impurity importance versus permutation importance on validation data.}
+\inputtable{q4_importance_report}
+\inputtable{q4_importance_check}
+
+\paragraph{Performance and cost (Q4e).} The Macro-F1 values lie between 0.719 (LR) and 0.724 (RF); the
+difference is only 0.005 (Table~\ref{tab:q4_comparison}). There are 928 ``yes'' clients in validation, so this
+difference corresponds to a few clients being classified correctly or wrongly. The bootstrap in Q5 confirms this:
+the 95\% intervals of the differences between RF and LR, the single tree, AdaBoost and GB all contain 0, so none
+of them is significant (Table~\ref{tab:q5_bootstrap_all}). RF is significantly better only than $k$-NN and
+Bernoulli NB. With performance this close, cost and interpretability decide the choice. I would choose RF: its
+PR-AUC is the highest (0.473) and it trains in 0.98 seconds. If interpretability is the priority, LR
+(0.08 s, readable coefficients) is an equivalent option. AdaBoost gives the same score in 30.1 seconds and
+its probabilities are not calibrated, so I would not prefer it.
+
+The single tree has the highest accuracy (0.890) but the lowest ``yes'' recall (0.494). Because it says ``yes''
+less often, it gets more of the majority ``no'' clients right. On imbalanced data accuracy is misleading because
+it rewards the majority class. The reason the trees hardly beat LR is that the strongest signal is the economic
+period, and the linear model captures it too. In Q1, ROC-AUC was 0.758 with the macro indicators alone and
+0.793 with all features (Table~\ref{tab:q1_feature_groups}); most of the signal is already in these few columns.
+Little information is left to gain from complex interactions: ROC-AUC is 0.798 for LR and 0.807 for the best
+tree model.
+
+\paragraph{When importance misleads.} \emph{A noise column.} The \texttt{noise} column, which has nothing to do
+with the target, is first in impurity importance and 13th in permutation importance; in the variant with the
+copy it is 20th, with a negative value (Table~\ref{tab:q4_importance_check}). Because the column has 24,705
+distinct values, a deep tree always finds a split point that reduces impurity on the training data by chance,
+and impurity importance rewards this. On validation, shuffling the column hardly changes the AUC (0.001). In the original data
+\texttt{age} shows something similar: first in impurity, fifth in permutation. When deep trees memorise in small
+nodes, they use continuous columns that suit fine splits. To make the effect visible, the depth of the RF in this
+check was deliberately left unrestricted. At depth 8 the effect shrinks: noise falls to 9th place in impurity
+and age to 8th.
+
+\emph{A near-duplicate feature.} When the copy is added, the impurity importance of \texttt{euribor3m} falls from
+0.107 to 0.089 and its rank from 3rd to 4th; the copy rises to first place with 0.167. Their sum is 0.256, more
+than twice the single column before the copy was added. The importance is not only split: the added noise gives
+the copy 24,705 distinct values, so the copy also gets the advantage of the noise column. In permutation, on the
+other hand, the original column is 4th and the copy 5th; when one is shuffled the other takes its place, so both
+look less important than they are.
+
+\emph{Correlated macro indicators.} The same problem exists in the real models for the three economic indicators.
+Because the single tree chooses \texttt{nr.employed} at the root, it takes 0.56 of the impurity importance; in
+permutation, however, \texttt{emp.var.rate} moves ahead (0.142, against 0.095 for \texttt{nr.employed};
+Table~\ref{tab:q4_importance}). Shuffling one of the correlated columns on its own creates combinations that are
+not seen in reality, so permutation importance can be inflated or deflated depending on the case. In AdaBoost,
+\texttt{campaign} has 0.22 in impurity but 0.003 in permutation: the splits made in later rounds, by giving
+weight to hard examples, reduce impurity on the training data but do not work on new data. In conclusion, which
+indicator comes forward depends on the model's choice and cannot be read as ``this is what really matters''; the
+three together carry a single piece of ``period'' information.

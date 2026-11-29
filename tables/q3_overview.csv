@@ -1,0 +1,12 @@
+item,value
+training rows,"1,758"
+validation rows,586
+"features (excl. Order, PID)",79
+numeric after recoding,45
+categorical,34
+columns with missing cells,14
+missing cells,422
+SalePrice mean (USD),"182,903"
+SalePrice median (USD),"162,500"
+SalePrice skewness,1.8410
+log(SalePrice) skewness,-0.0610

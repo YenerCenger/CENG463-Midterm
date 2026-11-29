@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Polynomial degree on six numeric predictors: training versus validation error (RMSE, MAE in USD; RMSLE unitless).}
+\label{tab:q3_polynomial}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{rrrrrrr}
+\toprule
+degree & n\_features & train\_RMSE & val\_RMSE & val\_MAE & train\_RMSLE & val\_RMSLE \\
+\midrule
+1 & 6 & 5.006e+04 & 5.304e+04 & 2.051e+04 & 0.1751 & 0.1692 \\
+2 & 27 & 2.867e+04 & 2.731e+04 & 1.88e+04 & 0.1546 & 0.15 \\
+3 & 83 & 2.606e+04 & 5.477e+04 & 2.153e+04 & 0.1416 & 0.1766 \\
+4 & 209 & 2.22e+04 & 5.52e+32 & 2.28e+31 & 0.1255 & 2.755 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

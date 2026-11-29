@@ -1,0 +1,95 @@
+{
+  "frozen_on": "2026-11-12 14:00",
+  "candidates": {
+    "logreg": {
+      "builder": "logreg",
+      "params": {
+        "C": 100,
+        "class_weight": null
+      },
+      "threshold": 0.23
+    },
+    "bernoulli_nb": {
+      "builder": "bernoulli_nb",
+      "params": {
+        "alpha": 0.001,
+        "n_bins": 5
+      },
+      "threshold": 0.95
+    },
+    "knn": {
+      "builder": "knn",
+      "params": {
+        "n_neighbors": 301,
+        "weights": "uniform"
+      },
+      "threshold": 0.18
+    },
+    "tree": {
+      "builder": "tree",
+      "params": {
+        "ccp_alpha": 0.0001,
+        "class_weight": null,
+        "criterion": "entropy",
+        "max_depth": 12,
+        "min_samples_leaf": 50
+      },
+      "threshold": 0.31
+    },
+    "random_forest": {
+      "builder": "random_forest",
+      "params": {
+        "max_depth": 8,
+        "max_features": 0.3,
+        "n_estimators": 100
+      },
+      "threshold": 0.26
+    },
+    "adaboost": {
+      "builder": "adaboost",
+      "params": {
+        "max_depth": 2,
+        "learning_rate": 0.2,
+        "n_estimators": 2000
+      },
+      "threshold": 0.39
+    },
+    "gradient_boosting": {
+      "builder": "gradient_boosting",
+      "params": {
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "n_estimators": 300
+      },
+      "threshold": 0.23
+    }
+  },
+  "weights": {
+    "performance": 0.4,
+    "robustness": 0.2,
+    "interpretability": 0.15,
+    "cost": 0.15,
+    "simplicity": 0.1
+  },
+  "interpretability_scores": {
+    "logreg": 5,
+    "bernoulli_nb": 5,
+    "knn": 2,
+    "tree": 3,
+    "random_forest": 1,
+    "adaboost": 1,
+    "gradient_boosting": 1
+  },
+  "simplicity_scores": {
+    "logreg": 5,
+    "bernoulli_nb": 4,
+    "knn": 5,
+    "tree": 4,
+    "random_forest": 3,
+    "adaboost": 2,
+    "gradient_boosting": 3
+  },
+  "selection_rule": "highest weighted total of normalised criteria (q5_selection)",
+  "refit_before_test": "after freezing, every candidate is refitted on train + validation with its frozen hyperparameters and threshold, then evaluated once on test (decided 2026-11-14)",
+  "selected_model": "random_forest"
+}

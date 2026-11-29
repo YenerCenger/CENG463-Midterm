@@ -1,0 +1,35 @@
+\section{Methods and experimental design}
+\label{sec:methods}
+
+\fig[0.8]{q1_protocol}{Experimental protocol for the classification task (Questions 1, 2, 4 and 5).}
+
+\textbf{Q1.} Audit of the published file; removal of exact duplicates; a stratified 60/20/20
+train/validation/test partition (seed 463); a simulation of 200 repeated splits comparing stratified and
+ordinary random sampling; a leakage-safe preprocessing pipeline; and a controlled comparison of the valid
+pipeline with two deliberately invalid procedures.
+
+\textbf{Q2.} Majority-class dummy, logistic regression, $k$-NN, Bernoulli Naive Bayes (all-binary
+representation) and Gaussian Naive Bayes (same one-hot representation as logistic regression, as a
+representation comparison). Hyperparameters by 5-fold CV; a decision threshold per model chosen on
+out-of-fold training predictions; evaluation on validation; class-imbalance interventions (class weights,
+training-only random oversampling, uniform class prior); error analysis of 20 validation errors and of
+error rates by input segment.
+
+\textbf{Q3.} Dummy (mean), ordinary least squares, Ridge \cite{hoerl1970}, Lasso \cite{tibshirani1996}, decision-tree and random-forest
+regressors; complexity curves (tree depth, polynomial degree on six numeric predictors, training-set
+size); Ridge and Lasso coefficient paths; validation metrics; residual analysis; and a training-outlier
+sensitivity check; after the settings were finalised, a single evaluation of every Q3 model on the Ames test
+partition.
+
+\textbf{Q4.} Decision tree (Gini and entropy), random forest \cite{breiman2001}, AdaBoost \cite{freund1997}
+and gradient boosting \cite{friedman2001}, with the
+strongest Q2 model as reference; one-factor studies of forest size, depth and feature sampling (including
+the correlation between trees), staged boosting curves, training and inference times, a validation
+probability check (log-loss against a constant model that predicts the training positive rate, and
+percentiles of the predicted probabilities), and impurity versus permutation importance with a controlled
+check (added noise feature and near-duplicate feature, at unrestricted and at the tuned depth).
+
+\textbf{Q5.} Seven frozen candidates compared by per-fold CV, a robustness study with increasing rates of
+hidden feature values, paired bootstrap intervals \cite{efron1993} for Macro-F1 differences, and a weighted multi-criteria
+table with a weight-sensitivity analysis; a single final evaluation on the test partition (Section~\ref{sec:selection}).
+

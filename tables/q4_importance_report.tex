@@ -1,0 +1,33 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Built-in impurity importance (imp.; one-hot columns summed per original feature) versus permutation importance on validation (perm.; mean drop in ROC-AUC over 10 repeats).}
+\label{tab:q4_importance}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Tree} & \multicolumn{2}{c}{Random forest} & \multicolumn{2}{c}{AdaBoost} & \multicolumn{2}{c}{Grad.\ boosting} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+feature & imp. & perm. & imp. & perm. & imp. & perm. & imp. & perm. \\
+\midrule
+\texttt{emp.var.rate} & 0.021 & 0.142 & 0.061 & 0.030 & 0.120 & 0.041 & 0.009 & 0.003 \\
+\texttt{nr.employed} & 0.559 & 0.095 & 0.177 & 0.019 & 0.221 & 0.011 & 0.569 & 0.079 \\
+\texttt{euribor3m} & 0.112 & 0.088 & 0.222 & 0.017 & 0.088 & 0.014 & 0.073 & 0.011 \\
+\texttt{month} & 0.003 & 0.000 & 0.058 & 0.010 & 0.129 & 0.014 & 0.051 & 0.012 \\
+\texttt{cons.price.idx} & 0.008 & 0.001 & 0.044 & 0.009 & 0.004 & 0.000 & 0.004 & 0.000 \\
+\texttt{contact} & 0.012 & 0.019 & 0.019 & 0.009 & 0.026 & 0.007 & 0.016 & 0.010 \\
+\texttt{cons.conf.idx} & 0.101 & 0.035 & 0.058 & 0.008 & 0.038 & 0.003 & 0.072 & 0.007 \\
+\texttt{poutcome} & 0.019 & 0.003 & 0.091 & 0.006 & 0.007 & 0.003 & 0.058 & 0.004 \\
+\texttt{pdays} & 0.059 & 0.010 & 0.093 & 0.004 & 0.044 & 0.001 & 0.094 & 0.004 \\
+\texttt{age} & 0.044 & 0.008 & 0.042 & 0.003 & 0.014 & 0.001 & 0.020 & 0.002 \\
+\texttt{day\_of\_week} & 0.013 & 0.004 & 0.024 & 0.002 & 0.009 & 0.002 & 0.011 & 0.003 \\
+\texttt{job} & 0.011 & -0.003 & 0.027 & 0.001 & 0.008 & 0.001 & 0.005 & 0.000 \\
+\texttt{campaign} & 0.018 & 0.005 & 0.017 & 0.000 & 0.220 & 0.003 & 0.010 & 0.001 \\
+\texttt{previous} & 0.001 & 0.000 & 0.013 & 0.000 & 0.023 & 0.000 & 0.002 & -0.000 \\
+\texttt{default} & 0.001 & 0.000 & 0.003 & 0.000 & 0.002 & 0.000 & 0.001 & 0.000 \\
+\texttt{marital} & 0.003 & 0.002 & 0.011 & -0.000 & 0.001 & -0.000 & 0.003 & 0.000 \\
+\texttt{loan} & 0.002 & -0.000 & 0.009 & -0.000 & 0.001 & -0.000 & 0.000 & 0.000 \\
+\texttt{housing} & 0.005 & -0.000 & 0.008 & -0.000 & 0.000 & 0.000 & 0.001 & 0.000 \\
+\texttt{education} & 0.007 & 0.002 & 0.023 & -0.001 & 0.044 & 0.000 & 0.003 & 0.000 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Permutation standard deviations (at most 0.006) are in \texttt{tables/q4\_importance.csv}.
+\end{table}

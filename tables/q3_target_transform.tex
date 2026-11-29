@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Log versus raw target (5-fold CV; RMSE and MAE in USD).}
+\label{tab:q3_target_transform}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrr}
+\toprule
+model & target & cv\_RMSLE & cv\_RMSE & cv\_MAE \\
+\midrule
+ols & log & 0.1605 & 53294.6119 & 18344.6188 \\
+ols & raw & 0.1922 & 35710.0893 & 20189.9640 \\
+ridge & log & 0.1492 & 52386.1302 & 17493.4758 \\
+ridge & raw & 0.1765 & 34566.1520 & 19163.6695 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

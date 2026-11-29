@@ -1,0 +1,10 @@
+item,value
+rows,"41,188"
+features,20
+numeric features,10
+categorical features,10
+class 'no',"36,548"
+class 'yes',"4,640"
+positive rate,0.1127
+exact duplicate rows (second copies),12
+cells with NaN,0

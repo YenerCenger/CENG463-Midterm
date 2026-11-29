@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Temporal versus random evaluation on training + validation rows: fit on rows before the cut, evaluate on the next 10 \% of the file (temporal) or on same-size random sets (random).}
+\label{tab:q1_temporal_split}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{rlrrrrrrrr}
+\toprule
+cut & method & n\_fit & n\_eval & fit\_positive\_rate & eval\_positive\_rate & mean\_predicted\_p & roc\_auc & pr\_auc & recall\_yes\_at\_0.5 \\
+\midrule
+0.500 & temporal & 16470 & 3294 & 0.044 & 0.058 & 0.070 & 0.380 & 0.048 & 0.000 \\
+0.500 & random & 16470 & 3294 & 0.115 & 0.113 & 0.113 & 0.797 & 0.445 & 0.220 \\
+0.600 & temporal & 19764 & 3294 & 0.047 & 0.106 & 0.038 & 0.326 & 0.079 & 0.011 \\
+0.600 & random & 19764 & 3294 & 0.115 & 0.107 & 0.110 & 0.764 & 0.403 & 0.212 \\
+0.700 & temporal & 23058 & 3293 & 0.055 & 0.118 & 0.112 & 0.670 & 0.218 & 0.000 \\
+0.700 & random & 23058 & 3293 & 0.112 & 0.113 & 0.110 & 0.800 & 0.499 & 0.247 \\
+0.800 & temporal & 26352 & 3294 & 0.063 & 0.156 & 0.122 & 0.709 & 0.341 & 0.068 \\
+0.800 & random & 26352 & 3294 & 0.113 & 0.114 & 0.113 & 0.791 & 0.447 & 0.231 \\
+0.900 & temporal & 29646 & 3294 & 0.073 & 0.467 & 0.557 & 0.630 & 0.570 & 0.651 \\
+0.900 & random & 29646 & 3294 & 0.112 & 0.114 & 0.111 & 0.808 & 0.493 & 0.229 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

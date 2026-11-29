@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Q3 validation metrics (MAE, RMSE in USD; R2, RMSLE unitless); second row per model excludes the single documented anomaly.}
+\label{tab:q3_validation}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrr}
+\toprule
+model & rows & MAE & RMSE & R2 & RMSLE \\
+\midrule
+dummy (mean) & all validation & 55886.525 & 74837.090 & -0.001 & 0.400 \\
+dummy (mean) & excluding documented anomaly & 55980.438 & 74901.016 & -0.001 & 0.400 \\
+ols & all validation & 15872.560 & 41919.057 & 0.686 & 0.144 \\
+ols & excluding documented anomaly & 14404.026 & 21249.823 & 0.919 & 0.125 \\
+ridge & all validation & 14914.201 & 47065.736 & 0.604 & 0.137 \\
+ridge & excluding documented anomaly & 13171.523 & 19748.564 & 0.930 & 0.113 \\
+lasso & all validation & 14559.873 & 42864.643 & 0.671 & 0.134 \\
+lasso & excluding documented anomaly & 13007.028 & 19603.836 & 0.931 & 0.112 \\
+tree & all validation & 22064.769 & 33866.209 & 0.795 & 0.176 \\
+tree & excluding documented anomaly & 21598.818 & 31630.314 & 0.821 & 0.172 \\
+random\_forest & all validation & 14379.479 & 22562.587 & 0.909 & 0.122 \\
+random\_forest & excluding documented anomaly & 14254.758 & 22291.262 & 0.911 & 0.121 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Eight largest validation residuals (USD) for Ridge and the lowest-CV-RMSLE model.}
+\label{tab:q3_large_residuals}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{rrrrrlllrrlrrr}
+\toprule
+row & Gr Liv Area & Overall Qual & Overall Cond & Year Built & Neighborhood & Sale Condition & Sale Type & Lot Area & Total Bsmt SF & model & actual & predicted & residual \\
+\midrule
+2180 & 5095 & 10 & 5 & 2008 & Edwards & Partial & New & 39290 & 5095 & ridge & 183850 & 1218231 & -1034381 \\
+1640 & 1419 & 8 & 6 & 2007 & StoneBr & Partial & New & 8089 & 1419 & ridge & 392000 & 264182 & 127818 \\
+2735 & 2201 & 6 & 7 & 1966 & Edwards & Alloca & WD  & 19690 & 697 & ridge & 274970 & 159070 & 115900 \\
+2245 & 1625 & 8 & 5 & 2006 & Crawfor & Partial & New & 5568 & 1573 & ridge & 375000 & 266089 & 108911 \\
+1945 & 3086 & 5 & 4 & 1935 & NAmes & Family & WD  & 21281 & 666 & ridge & 301600 & 210637 & 90963 \\
+241 & 1508 & 7 & 5 & 2009 & Edwards & Partial & Con & 17485 & 1508 & ridge & 308030 & 220595 & 87435 \\
+716 & 2640 & 7 & 7 & 1880 & OldTown & Normal & WD  & 11700 & 1240 & ridge & 265979 & 194350 & 71629 \\
+423 & 2402 & 10 & 5 & 2008 & NridgHt & Normal & WD  & 15431 & 3094 & ridge & 555000 & 484324 & 70676 \\
+1640 & 1419 & 8 & 6 & 2007 & StoneBr & Partial & New & 8089 & 1419 & random\_forest & 392000 & 227545 & 164455 \\
+1945 & 3086 & 5 & 4 & 1935 & NAmes & Family & WD  & 21281 & 666 & random\_forest & 301600 & 182740 & 118860 \\
+423 & 2402 & 10 & 5 & 2008 & NridgHt & Normal & WD  & 15431 & 3094 & random\_forest & 555000 & 441890 & 113110 \\
+2450 & 3500 & 9 & 5 & 1993 & NoRidge & Normal & WD  & 17242 & 1733 & random\_forest & 584500 & 473784 & 110716 \\
+2245 & 1625 & 8 & 5 & 2006 & Crawfor & Partial & New & 5568 & 1573 & random\_forest & 375000 & 267630 & 107370 \\
+1537 & 3447 & 8 & 9 & 1935 & Crawfor & Normal & WD  & 14100 & 728 & random\_forest & 381000 & 282980 & 98020 \\
+2180 & 5095 & 10 & 5 & 2008 & Edwards & Partial & New & 39290 & 5095 & random\_forest & 183850 & 271191 & -87341 \\
+1177 & 2393 & 10 & 5 & 1998 & Somerst & Normal & WD  & 3951 & 970 & random\_forest & 345000 & 275087 & 69913 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

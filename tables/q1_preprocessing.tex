@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Preprocessing steps and whether each step is fitted on data.}
+\label{tab:q1_preprocessing}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lll}
+\toprule
+columns & step & learns from data \\
+\midrule
+pdays & 999 -> missing + binary flag never\_contacted & no (fixed rule) \\
+numeric (9) + never\_contacted & median imputation & yes (training medians) \\
+numeric & standard scaling (mean 0, sd 1) & yes (training mean/sd) \\
+categorical (10) & constant imputation ('missing') & no \\
+categorical & one-hot, 'unknown' kept as a category, unseen categories -> all zeros & yes (training vocabulary) \\
+duration & dropped (post-outcome) & no \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

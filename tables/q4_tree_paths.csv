@@ -1,0 +1,9 @@
+leaf,path,train_n,train_positive_rate,val_n,val_positive_rate,predicted
+14,nr.employed > 5087.650 AND cons.conf.idx > -46.650 AND emp.var.rate > 0.500,14420,0.04396671289875173,4835,0.04591520165460186,no
+13,nr.employed > 5087.650 AND cons.conf.idx > -46.650 AND emp.var.rate <= 0.500,5630,0.0802841918294849,1917,0.08085550339071466,no
+6,nr.employed <= 5087.650 AND never_contacted > 0.500 AND contact_telephone <= 0.500,1894,0.3833157338965153,592,0.42905405405405406,no
+11,nr.employed > 5087.650 AND cons.conf.idx <= -46.650 AND euribor3m > 1.368,1466,0.18758526603001363,483,0.16356107660455488,no
+3,nr.employed <= 5087.650 AND never_contacted <= 0.500 AND nr.employed <= 5020.500,584,0.7414383561643836,204,0.7303921568627451,yes
+7,nr.employed <= 5087.650 AND never_contacted > 0.500 AND contact_telephone > 0.500,361,0.2188365650969529,114,0.2543859649122807,no
+10,nr.employed > 5087.650 AND cons.conf.idx <= -46.650 AND euribor3m <= 1.368,182,0.4835164835164835,45,0.3333333333333333,no
+4,nr.employed <= 5087.650 AND never_contacted <= 0.500 AND nr.employed > 5020.500,168,0.5714285714285714,45,0.5555555555555556,yes

@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Q5(d): weight sensitivity (baseline winner: random\_forest).}
+\label{tab:q5_sensitivity}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllrr}
+\toprule
+change & winner & runner\_up & margin & winner\_changes \\
+\midrule
+performance x0.5 & logreg & random\_forest & 0.0010 & True \\
+performance x2.0 & random\_forest & gradient\_boosting & 0.1336 & False \\
+robustness x0.5 & logreg & random\_forest & 0.0211 & True \\
+robustness x2.0 & random\_forest & gradient\_boosting & 0.1684 & False \\
+interpretability x0.5 & random\_forest & gradient\_boosting & 0.1507 & False \\
+interpretability x2.0 & logreg & random\_forest & 0.0600 & True \\
+cost x0.5 & random\_forest & logreg & 0.1231 & False \\
+cost x2.0 & random\_forest & logreg & 0.0132 & False \\
+simplicity x0.5 & random\_forest & logreg & 0.1203 & False \\
+simplicity x2.0 & random\_forest & logreg & 0.0130 & False \\
+equal weights & logreg & bernoulli\_nb & 0.0909 & True \\
+performance only & random\_forest & gradient\_boosting & 0.1191 & False \\
+deployment (perf 0.3, robust 0.3, cost 0.3, simple 0.1) & random\_forest & gradient\_boosting & 0.1879 & False \\
+explainability (perf 0.3, interp 0.5, simple 0.2) & logreg & bernoulli\_nb & 0.2440 & True \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

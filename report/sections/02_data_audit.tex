@@ -1,0 +1,144 @@
+\section{Data audit, preprocessing and leakage controls}
+\label{sec:audit}
+
+\subsection{Bank Marketing audit (Q1a)}
+
+\inputtable{q1_overview}
+\inputtable{q1_audit}
+
+\fig[0.6]{q1_correlation}{Correlation between the numeric Bank Marketing features (full published file, descriptive only).}
+\inputtable{q1_unknown_rates}
+\fig[0.85]{q1_temporal_drift}{Positive rate and the 3-month Euribor rate along the order of the published file (training rows only). The file is ordered by call date.}
+\inputtable{q1_feature_groups}
+
+
+\paragraph{Missing information.} Six categorical columns contain the code \texttt{unknown}: \texttt{default}
+(20.9\,\%), \texttt{education} (4.2\,\%), \texttt{housing} (2.4\,\%), \texttt{loan} (2.4\,\%), \texttt{job} (0.8\,\%)
+and \texttt{marital} (0.2\,\%) (Table~\ref{tab:q1_audit}). We kept \texttt{unknown} as a separate category
+instead of treating it as missing, because \texttt{unknown} values will also appear in new data, and because
+being unknown itself carries information: the positive rate is 5.0\,\% when \texttt{default} is unknown and
+12.9\,\% when it is known (Table~\ref{tab:q1_unknown_rates}).
+
+\paragraph{Duplicates.} There were 12 exact duplicate rows (12 pairs of identical rows). We removed the second
+copies before splitting: otherwise one copy could land in training and the other in validation or test, and the
+model would be evaluated on a row it had already seen, which unfairly raises the score. Because their number is
+very small, keeping them would not have changed much.
+
+\paragraph{Anomalous values.} \texttt{pdays}~=~999 is actually a flag meaning ``never contacted'' and occurs in
+96.3\,\% of the rows. \texttt{campaign} has an extreme outlier: 99\,\% of the clients were called at most 14
+times, but the maximum is 56. \texttt{default}~=~yes occurs in only three rows; the model cannot learn anything
+from it, since the count is so small.
+
+\paragraph{Problematic features.} \texttt{duration} is only known after the call ends (see the Q1e paragraph in
+Section~\ref{sec:errors}). The three macro indicators \texttt{emp.var.rate}, \texttt{euribor3m} and
+\texttt{nr.employed} are very strongly correlated with each other ($|r| > 0.9$, Figure~\ref{fig:q1_correlation}),
+so they carry largely the same information. For logistic regression this makes the individual coefficients
+unstable and hard to interpret (weight can move between the three columns without changing the predictions), and
+any importance measure is split between them. Moreover, all five macro columns describe the economy on the call
+date, not the client.
+
+\paragraph{Temporal drift.} The positive rate rises from 0.023 in the earliest part of the file to 0.507 in the
+latest part, while \texttt{euribor3m} stays around 4.9 in the first half of the file and then falls to 0.82
+(Figure~\ref{fig:q1_temporal_drift}). \texttt{euribor3m} alone gives a CV ROC-AUC of 0.748, the five macro
+columns together 0.758, and all client and contact history columns together (12 columns, excluding the two
+calendar columns \texttt{month} and \texttt{day\_of\_week}) 0.734 (Table~\ref{tab:q1_feature_groups}). On PR-AUC the
+client columns are ahead (0.359 versus 0.343 for \texttt{euribor3m}), and all features together reach a ROC-AUC
+of 0.793 and a PR-AUC of 0.457, so the two groups complement each other: the model actually looks at both, but a
+single interest-rate column carries about as much ranking information as all client columns together.
+
+\subsection{Ames Housing audit (Q3a)}
+
+\inputtable{q3_overview}
+\inputtable{q3_missing}
+\fig{q3_target_outliers}{Ames training partition: sale price on the original and log scale, and the houses above 4000 sq ft of living area with their sale condition.}
+\inputtable{q3_outliers}
+\inputtable{q3_correlated_pairs}
+\inputtable{q3_target_correlation}
+
+In this file an empty cell means a value is missing, while the text ``NA'' means the feature does not exist
+(no pool, no garage). The two carry different information. For Garage Qual, the training partition has 1
+empty cell and 99 ``NA'' entries. Pool QC is ``NA'' in 99.7\,\% of rows, Alley in 92.9\,\% and Fence in
+80.2\,\% (Table~\ref{tab:q3_missing}). By default, \texttt{read\_csv} reads both as NaN. Imputation would then
+give a house with no garage the typical garage quality, and the fact that it has no garage would be lost. We
+therefore read ``NA'' as a value. In the quality columns it becomes 0 on the ordinal scale, below the lowest
+grade. In the other categorical columns it stays as a separate ``NA'' category. Only genuinely empty cells
+are imputed. One case is not covered: Garage Yr Blt is numeric, so the 99 houses without a garage have an
+empty cell there (100 missing cells in total; Table~\ref{tab:q3_missing}) and receive the training median
+year. Garage Qual~=~0 still marks these houses, but the imputed year itself has no meaning.
+
+The log transform reduces the skewness of SalePrice from 1.84 to $-0.06$. This helps a linear model in two
+ways. First, the effects in house prices are multiplicative (one more unit of quality raises the price by a
+percentage, not by a fixed dollar amount), and a log-linear model fits that structure. Second, the error
+variance becomes more even across the price range. For Ridge, CV RMSLE improves from 0.177 to 0.149 and MAE
+from \$19{,}164 to \$17{,}493. The cost is that dollar RMSE in CV rises from \$34{,}566 to \$52{,}386
+(Table~\ref{tab:q3_target_transform}). This increase comes mostly from a single house: in fold 3 Ridge's RMSE
+is \$154{,}991, while the other four folds are between \$20k and \$32k. When predictions are converted back
+with $\exp(\cdot)$, a moderate log-scale error on an extreme house becomes a very large dollar error.
+
+
+\subsection{Preprocessing}
+
+\inputtable{q1_preprocessing}
+\inputtable{q1_model_families}
+
+All fitted transformations live inside scikit-learn~\cite{sklearn} pipelines and are therefore refitted on the
+training part of every cross-validation fold. For Bank Marketing (\texttt{src/takehome/prep.py}):
+\texttt{pdays}~=~999 is replaced by a binary \emph{never contacted} flag and a missing value (a fixed,
+stateless rule); numeric features are median-imputed and standardised; categorical features are one-hot
+encoded with \texttt{unknown} kept as its own category and unseen categories mapped to an all-zero vector;
+\texttt{duration} is dropped. Trees use the same pipeline without scaling; Bernoulli Naive Bayes uses
+quantile-binned numerics (bin edges learned on training rows). For Ames
+(\texttt{src/takehome/prep\_ames.py}): ordered quality grades (Po--Ex, NA = absent) are mapped to 0--5;
+\texttt{MS SubClass} is treated as categorical; numerics are median-imputed and standardised;
+categoricals are one-hot encoded with categories seen fewer than 10 times pooled; models are fitted on
+$\log(\text{price})$ and predictions are transformed back to dollars.
+
+
+\paragraph{Transformations by model family (Q1c).} For $k$-NN, scaling is needed because, without it, a column
+in the range 0--200 dominates a column in the range 0--1. For logistic regression, scikit-learn applies an L2
+penalty by default ($C = 1$). The penalty depends on the size of the coefficients, so without scaling, columns
+with different ranges are penalised unequally (a column measured in large units needs only a small coefficient
+and is hardly penalised); unscaled inputs also make the optimiser converge more slowly. For trees the work is
+choosing a path: scaling does not change the order of the values, so the same client goes to the same branch.
+Naive Bayes needs a representation matched to its likelihood. The Bernoulli variant can only see 0 or 1; we
+therefore split each numeric column into quantile intervals (edges learned on training rows, the number of
+intervals chosen by CV in Q2) and encode each interval as 0/1. For example, age~=~38 becomes 1 in the interval
+that contains 38 and 0 in the other intervals. The Gaussian variant instead assumes that every feature is
+normally distributed within each class, which does not hold for 0/1 one-hot columns; we use it only as a
+representation comparison in Q2 (Table~\ref{tab:q1_model_families}). Multinomial Naive Bayes requires
+non-negative counts and is unsuitable here because macroeconomic indicators such as \texttt{emp.var.rate} and
+\texttt{cons.conf.idx} take negative values. Note also that replacing \texttt{pdays}~=~999 with the training
+median of contacted clients (6 days) concentrates 96.3\,\% of rows at a single value along \texttt{pdays},
+while the binary \texttt{never\_contacted} flag separates them for linear and tree models.
+
+\subsection{Leakage demonstration (Q1d)}
+
+\inputtable{q1_leakage}
+\inputtable{q1_selection_overlap}
+\fig[0.6]{q1_duration_by_class}{Call duration by class (training partition).}
+
+
+\paragraph{Leakage demonstration (Q1d).} Using \texttt{duration} as an input inflates the CV ROC-AUC by
+0.14 (0.7935 for VALID versus 0.9350 for INVALID\_A, Table~\ref{tab:q1_leakage}). The validation score does not
+catch this because the validation rows also contain \texttt{duration}. Fitting preprocessing and feature
+selection before splitting (INVALID\_B: fitted on all training rows before CV, and on training + validation
+rows before the validation evaluation) had almost no effect (CV ROC-AUC 0.7941, versus 0.7942 for the same selection
+fitted inside the pipeline); on validation both give a ROC-AUC of 0.7936. The reason is that the fitted
+statistics (medians, means, standard deviations, one-hot vocabularies, and the F-scores used to pick 15 of the
+63 encoded columns) are already estimated from about 20{,}000 training rows in each fold; adding the roughly
+5{,}000 held-out rows barely changes them: the selection fitted on all training rows picks the same 15 columns
+as the per-fold selection in four of the five folds, and 14 of 15 in the fifth
+(Table~\ref{tab:q1_selection_overlap}). As the number of rows increases and the number of candidate columns decreases, the effect becomes
+smaller. In the opposite situation (few rows, many columns) it would have had an effect: selection on all rows
+can then pick columns that look predictive only because of the held-out labels. The INVALID procedures were used only for this demonstration and
+nowhere else in the study.
+
+Scaling, encoding and imputation all learn from the data: means and standard deviations, category
+vocabularies, medians. If these steps are fitted outside the pipeline on all training rows, every CV fold is
+scored on rows whose statistics already shaped the transformation, so the CV score no longer imitates a truly
+unseen set. The procedure is still invalid even when the bias is small. The effect is also likely to grow
+when there are fewer rows, as in Ames with 1{,}758 training rows, although we did not measure this.
+Inside the pipeline, each fold learns these statistics from its own training part only. The complete
+experimental-protocol diagram is shown in Figure~\ref{fig:q1_protocol} (Section~\ref{sec:methods}), and three
+silent failure modes that can invalidate reported results even when the code executes cleanly (Q1e) are
+detailed in Section~\ref{sec:errors}.

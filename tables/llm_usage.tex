@@ -1,0 +1,24 @@
+\begin{small}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}}
+\caption{LLM usage summary.}\label{tab:llm_usage}\\
+\toprule
+Date & Tool & What was asked & What was used, and where \\
+\midrule
+\endfirsthead
+\toprule
+Date & Tool & What was asked & What was used, and where \\
+\midrule
+\endhead
+11 Nov & Claude Code (Claude Fable 5.2) & Summarise exam deliverables into a work plan and checklist; suggest candidate public datasets & Planning notes only, not in the report. Datasets chosen by the student after comparing alternatives \\
+11 Nov & Claude Code (Claude Opus 5.5) & Environment and data setup: \texttt{uv} project, folder layout, download script with SHA-256 checks, data loaders, environment report, and partitioning script following the student's choices (remove 12 duplicates; stratified 60/20/20 for Bank, random 60/20/20 for Ames) & \texttt{pyproject.toml}, \texttt{requirements.txt}, \texttt{scripts/}, \texttt{src/takehome/}, \texttt{splits/} \\
+11--12 Nov & Claude Code (Claude Opus 5.5) & Coding and debugging for Q1, Q2 and Q4: preprocessing pipelines, model builders, out-of-fold threshold selection, notebooks, and table/figure exports. Debugging a plot type error and adding a smoke-test mode; widening grids where optima lay on an edge; switching hyperparameter selection to CV PR-AUC & \texttt{src/takehome/}, Q1, Q2 and Q4 notebooks, \texttt{tables/}, \texttt{figures/} \\
+12 Nov & Claude Code (Claude Opus 5.5) & Coding for Q3 and Q5(a)--(d): Ames preprocessing, log target, RMSLE scorer, complexity curves, Ridge/Lasso paths, residual/outlier scripts; per-fold CV, robustness masking, paired bootstrap, multi-criteria table, and frozen selection JSON (weights and assigned scores decided by the student) & Q3 and Q5 notebooks, \texttt{tables/}, \texttt{figures/} \\
+12 Nov & Claude Code (Claude Opus 5.5) & LaTeX report boilerplate: nine section files, table/figure inclusion macros, placeholder markers for student-written sections, and a pre-submission verification script & \texttt{report/main.tex}, section skeletons, \texttt{scripts/check\_report.py} \\
+14--25 Nov & Claude Code (Claude Opus 5.5) & Additional analysis code requested by the student: feature-group comparison, temporal vs random evaluation, SelectKBest overlap, probability/log-loss check, Gini vs entropy splits, noise check at tuned depth, polynomial blow-up inspection, precision/recall under masking, and protocol diagram & Q1, Q3, Q4 and Q5b notebooks, \texttt{tables/}, \texttt{figures/} \\
+14--29 Nov & Claude Code (Claude Opus 5.5) & Code walkthroughs for debugging; automated numerical consistency checks comparing text against generated CSV tables; English proofreading/translation of the student's own Turkish notes & Consistency checks across Sections 1--8 \\
+25 Nov & Claude Code (Claude Opus 5.5) & Q5(e) final test notebook: refit on train + validation, SHA-256 verification of \texttt{q5\_frozen.json}, single test evaluation, test bootstrap, and confusion matrix (dry-run on a validation copy before opening test) & \texttt{notebooks/q5e\_final\_test.ipynb}, run once on 25 Nov \\
+28--29 Nov & Claude Code (Claude Opus 5.5) & Final engineering and reproducibility scripts: Ames single-run test notebook (\texttt{q3e\_final\_test.ipynb}) and Q3 settings export; report table formatter (\texttt{scripts/report\_tables.py}) for Q3/Q4 hyperparameters and compact importance/selection tables; table sorting and label fixes; figure styling (\texttt{notebooks/matplotlibrc}) and LaTeX float/layout fixes; \texttt{scripts/reproduce.sh}, clean-clone rerun, and repository setup & \texttt{notebooks/q3e\_final\_test.ipynb} (run once on 29 Nov), \texttt{scripts/}, \texttt{notebooks/matplotlibrc}, \texttt{README.md}, \texttt{report/} \\
+\multicolumn{4}{p{0.94\linewidth}}{\textit{Representative prompts:} 11 Nov: ``Set up a \texttt{uv} project with Python 3.12, a download script with SHA-256 verification, and fixed 60/20/20 splits using seed 463.'' 12 Nov: ``Debug the plot type error in Q2, widen grids where optima hit an edge, and separate CV PR-AUC tuning from out-of-fold threshold selection.'' 25 Nov: ``Create \texttt{q5e\_final\_test.ipynb} to check the SHA-256 of \texttt{q5\_frozen.json}, dry-run on validation, and evaluate once on test.'' 29 Nov: ``Add \texttt{q3e\_final\_test.ipynb} for a single Ames test run, write \texttt{scripts/report\_tables.py} to make wide tables readable, and verify full reproduction with \texttt{scripts/reproduce.sh}.''} \\
+\bottomrule
+\end{longtable}
+\end{small}

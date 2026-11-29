@@ -1,0 +1,5 @@
+model family,numeric,categorical,used in
+Logistic regression,impute + scale,one-hot,"Q2, Q4, Q5"
+k-NN,impute + scale,one-hot,"Q2, Q5"
+Naive Bayes,variant-specific (chosen in Q2),variant-specific (chosen in Q2),"Q2, Q5"
+Trees and ensembles,impute only (scaling not applied),one-hot,"Q4, Q5"

@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Q5(e): paired bootstrap 95\% intervals on the test partition, Macro-F1(random\_forest) minus each other candidate (2,000 resamples, unit: test row = one call).}
+\label{tab:q5e_test_bootstrap}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrr}
+\toprule
+selected & other & observed\_diff & ci95\_low & ci95\_high & share\_selected\_better & interval\_excludes\_0 \\
+\midrule
+random\_forest & logreg & 0.0125 & 0.0051 & 0.0199 & 1.0000 & True \\
+random\_forest & bernoulli\_nb & 0.0189 & 0.0119 & 0.0267 & 1.0000 & True \\
+random\_forest & knn & 0.0153 & 0.0079 & 0.0230 & 1.0000 & True \\
+random\_forest & tree & 0.0004 & -0.0080 & 0.0093 & 0.5600 & False \\
+random\_forest & adaboost & 0.0123 & 0.0059 & 0.0192 & 1.0000 & True \\
+random\_forest & gradient\_boosting & 0.0060 & 0.0007 & 0.0112 & 0.9910 & True \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,20 @@
+[project]
+name = "takehome"
+version = "0.1.0"
+description = "CENG 463 take-home midterm: reproducible ML study"
+readme = "README.md"
+authors = [{ name = "Yener Cenger" }]
+requires-python = ">=3.12"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.6",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "pandas>=3.1.1",
+    "scikit-learn>=1.9",
+    "scipy>=1.18.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"

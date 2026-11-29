@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Q4 comparison on the validation partition (threshold from out-of-fold training predictions; single-thread timings).}
+\label{tab:q4_comparison}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+model & threshold & oof\_macro\_f1 & val\_accuracy & val\_macro\_f1 & val\_recall\_yes & val\_precision\_yes & val\_roc\_auc & val\_pr\_auc & train\_time\_s & inference\_s\_per\_1000 \\
+\midrule
+tree & 0.310 & 0.713 & 0.890 & 0.720 & 0.494 & 0.511 & 0.800 & 0.441 & 0.099 & 0.001 \\
+random\_forest & 0.260 & 0.720 & 0.884 & 0.724 & 0.544 & 0.488 & 0.804 & 0.473 & 0.978 & 0.003 \\
+adaboost & 0.390 & 0.714 & 0.885 & 0.722 & 0.533 & 0.489 & 0.803 & 0.462 & 30.121 & 0.055 \\
+gradient\_boosting & 0.230 & 0.718 & 0.882 & 0.721 & 0.542 & 0.479 & 0.807 & 0.472 & 4.273 & 0.002 \\
+logreg (Q2 reference) & 0.230 & 0.712 & 0.880 & 0.719 & 0.545 & 0.472 & 0.798 & 0.464 & 0.075 & 0.001 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

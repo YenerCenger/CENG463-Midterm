@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Controlled importance check (random forest): added noise column and near-duplicate feature, at unrestricted depth and, for the noise variant, at the tuned depth.}
+\label{tab:q4_importance_check}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllrrrrr}
+\toprule
+variant & max\_depth & feature & n\_unique\_train & impurity\_importance & impurity\_rank & permutation\_importance & permutation\_rank \\
+\midrule
+original & None & euribor3m & 305 & 0.1281 & 2 & 0.0133 & 3 \\
+original & None & age & 77 & 0.1496 & 1 & 0.0053 & 5 \\
+original & None & campaign & 39 & 0.0722 & 5 & 0.0032 & 9 \\
++ noise & None & euribor3m & 305 & 0.1070 & 3 & 0.0110 & 3 \\
++ noise & None & noise & 24705 & 0.1586 & 1 & 0.0011 & 13 \\
++ noise & None & age & 77 & 0.1080 & 2 & 0.0046 & 6 \\
++ noise & None & campaign & 39 & 0.0509 & 8 & 0.0020 & 10 \\
++ noise + euribor3m copy & None & euribor3m & 305 & 0.0894 & 4 & 0.0094 & 4 \\
++ noise + euribor3m copy & None & noise & 24705 & 0.1259 & 2 & -0.0010 & 20 \\
++ noise + euribor3m copy & None & euribor3m\_copy & 24705 & 0.1665 & 1 & 0.0068 & 5 \\
++ noise + euribor3m copy & None & age & 77 & 0.0903 & 3 & 0.0054 & 7 \\
++ noise + euribor3m copy & None & campaign & 39 & 0.0410 & 9 & 0.0033 & 10 \\
++ noise & 8 & euribor3m & 305 & 0.1634 & 2 & 0.0151 & 3 \\
++ noise & 8 & noise & 24705 & 0.0348 & 9 & 0.0004 & 16 \\
++ noise & 8 & age & 77 & 0.0389 & 8 & 0.0027 & 10 \\
++ noise & 8 & campaign & 39 & 0.0150 & 15 & 0.0013 & 12 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

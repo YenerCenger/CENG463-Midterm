@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Finalized Q4 models: configuration selected by 5-fold CV PR-AUC, and decision threshold chosen by out-of-fold Macro-F1 (training data only).}
+\label{tab:q4_finalized}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}cl}
+\toprule
+model & selected hyperparameters & thresh. & CV PR-AUC ($\pm$ SD) \\
+\midrule
+Decision tree & ccp\_alpha\,=\,0.0001, class\_weight\,=\,none, criterion\,=\,entropy, max\_depth\,=\,12, min\_samples\_leaf\,=\,50 & 0.31 & 0.4443 $\pm$ 0.0229 \\
+Random forest & max\_depth\,=\,8, max\_features\,=\,0.3, n\_estimators\,=\,100 & 0.26 & 0.4728 $\pm$ 0.0218 \\
+AdaBoost & base\_max\_depth\,=\,2, learning\_rate\,=\,0.2, n\_estimators\,=\,2000 & 0.39 & 0.4614 $\pm$ 0.0253 \\
+Gradient boosting & learning\_rate\,=\,0.1, max\_depth\,=\,2, n\_estimators\,=\,300 & 0.23 & 0.4727 $\pm$ 0.0248 \\
+Log.\ regression (Q2 ref.) & C\,=\,100, class\_weight\,=\,none & 0.23 & see Table~\ref{tab:q2_finalized} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize SD: population standard deviation over the 5 folds (ddof = 0, as reported by scikit-learn); Table~\ref{tab:q5_cv_summary} uses the sample SD (ddof = 1), which is larger by a factor $\sqrt{5/4}$. Full grid results in \texttt{tables/q4\_grid.csv}. These are the Q4 candidates carried into Q5.
+\end{table}

@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Depth-3 tree: every decision path with its training and validation class balance.}
+\label{tab:q4_tree_paths}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{rlrrrrl}
+\toprule
+leaf & path & train\_n & train\_positive\_rate & val\_n & val\_positive\_rate & predicted \\
+\midrule
+14 & nr.employed > 5087.650 AND cons.conf.idx > -46.650 AND emp.var.rate > 0.500 & 14420 & 0.044 & 4835 & 0.046 & no \\
+13 & nr.employed > 5087.650 AND cons.conf.idx > -46.650 AND emp.var.rate <= 0.500 & 5630 & 0.080 & 1917 & 0.081 & no \\
+6 & nr.employed <= 5087.650 AND never\_contacted > 0.500 AND contact\_telephone <= 0.500 & 1894 & 0.383 & 592 & 0.429 & no \\
+11 & nr.employed > 5087.650 AND cons.conf.idx <= -46.650 AND euribor3m > 1.368 & 1466 & 0.188 & 483 & 0.164 & no \\
+3 & nr.employed <= 5087.650 AND never\_contacted <= 0.500 AND nr.employed <= 5020.500 & 584 & 0.741 & 204 & 0.730 & yes \\
+7 & nr.employed <= 5087.650 AND never\_contacted > 0.500 AND contact\_telephone > 0.500 & 361 & 0.219 & 114 & 0.254 & no \\
+10 & nr.employed > 5087.650 AND cons.conf.idx <= -46.650 AND euribor3m <= 1.368 & 182 & 0.484 & 45 & 0.333 & no \\
+4 & nr.employed <= 5087.650 AND never\_contacted <= 0.500 AND nr.employed > 5020.500 & 168 & 0.571 & 45 & 0.556 & yes \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

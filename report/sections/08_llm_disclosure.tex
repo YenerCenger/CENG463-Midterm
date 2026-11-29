@@ -1,0 +1,19 @@
+\section{LLM usage disclosure}
+\label{sec:llm}
+
+Claude Code was used in this work for permitted technical assistance (primarily Claude Opus 5.5; Claude Fable
+5.2 was used only on the first day for an initial checklist). Specifically, the tool was used for:
+\begin{itemize}[leftmargin=1.2em]
+\item writing and refactoring the notebooks, preprocessing pipelines, and table/figure generation scripts;
+\item debugging code, plotting, and LaTeX compilation issues;
+\item environment and reproducibility setup (\texttt{uv}, SHA-256 download script, \texttt{scripts/reproduce.sh});
+\item setting up the LaTeX document structure, table/figure inclusion macros, and layout formatting;
+\item checking numerical consistency between report text and generated CSV tables, and proofreading/translating
+my Turkish notes into English.
+\end{itemize}
+No experimental results were fabricated. All dataset selections, experimental design choices, multi-criteria
+weights and scores, and scientific interpretations are my own, and I inspected the code and verified the
+reported numbers against the generated outputs. A summary of the assistance and representative prompts is given
+in Table~\ref{tab:llm_usage}.
+
+\input{../tables/llm_usage.tex}

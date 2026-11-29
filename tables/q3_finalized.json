@@ -1,0 +1,43 @@
+{
+  "dummy (mean)": {
+    "params": {
+      "strategy": "mean"
+    },
+    "log_target": false
+  },
+  "ols": {
+    "params": {},
+    "log_target": true
+  },
+  "ridge": {
+    "params": {
+      "alpha": 56.23413251903491
+    },
+    "log_target": true,
+    "cv_RMSLE": 0.14924861103195888
+  },
+  "lasso": {
+    "params": {
+      "alpha": 0.0005623413251903491
+    },
+    "log_target": true,
+    "cv_RMSLE": 0.14794559042923822
+  },
+  "tree": {
+    "params": {
+      "max_depth": 10,
+      "min_samples_leaf": 20
+    },
+    "log_target": true,
+    "cv_RMSLE": 0.19561232179553356
+  },
+  "random_forest": {
+    "params": {
+      "max_features": 0.2,
+      "min_samples_leaf": 1,
+      "n_estimators": 500
+    },
+    "log_target": true,
+    "cv_RMSLE": 0.14371202855498783
+  }
+}

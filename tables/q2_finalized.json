@@ -1,0 +1,38 @@
+{
+  "dummy": {
+    "params": {},
+    "threshold": 0.5,
+    "oof_macro_f1_at_threshold": 0.47015677611684215
+  },
+  "logreg": {
+    "params": {
+      "C": 100,
+      "class_weight": null
+    },
+    "threshold": 0.23,
+    "oof_macro_f1_at_threshold": 0.7121149026738786
+  },
+  "knn": {
+    "params": {
+      "n_neighbors": 301,
+      "weights": "uniform"
+    },
+    "threshold": 0.18,
+    "oof_macro_f1_at_threshold": 0.7081452600177653
+  },
+  "bernoulli_nb": {
+    "params": {
+      "alpha": 0.001,
+      "n_bins": 5
+    },
+    "threshold": 0.95,
+    "oof_macro_f1_at_threshold": 0.6999046014318466
+  },
+  "gaussian_nb": {
+    "params": {
+      "var_smoothing": 0.01
+    },
+    "threshold": 0.99,
+    "oof_macro_f1_at_threshold": 0.6833904962682562
+  }
+}

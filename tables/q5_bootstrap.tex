@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Q5(c): paired bootstrap 95\% intervals for differences in validation Macro-F1.}
+\label{tab:q5_bootstrap}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrl}
+\toprule
+model\_A & model\_B & observed\_diff\_A\_minus\_B & ci95\_low & ci95\_high & share\_resamples\_A\_better & resamples & sampling\_unit \\
+\midrule
+random\_forest & gradient\_boosting & 0.0037 & -0.0029 & 0.0100 & 0.8545 & 2000 & validation row (call) \\
+random\_forest & logreg & 0.0054 & -0.0020 & 0.0131 & 0.9210 & 2000 & validation row (call) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

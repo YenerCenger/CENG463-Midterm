@@ -1,0 +1,21 @@
+feature,type,distinct,unknown_n,unknown_pct,min,median,max,flags
+age,numeric,78,0,0.0,17.0,38.0,98.0,
+job,categorical,12,330,0.8012042342429834,,,,'unknown' code 0.8%
+marital,categorical,4,80,0.1942313295134505,,,,'unknown' code 0.2%
+education,categorical,8,1731,4.202680392347285,,,,'unknown' code 4.2%
+default,categorical,3,8597,20.872584247839175,,,,'unknown' code 20.9%
+housing,categorical,3,990,2.40361270272895,,,,'unknown' code 2.4%
+loan,categorical,3,990,2.40361270272895,,,,'unknown' code 2.4%
+contact,categorical,2,0,0.0,,,,
+month,categorical,10,0,0.0,,,,
+day_of_week,categorical,5,0,0.0,,,,
+duration,numeric,1544,0,0.0,0.0,180.0,4918.0,known only after the call (post-outcome); extreme right tail
+campaign,numeric,42,0,0.0,1.0,2.0,56.0,extreme right tail
+pdays,numeric,27,0,0.0,0.0,999.0,999.0,sentinel 999 in 96.3% of rows
+previous,numeric,8,0,0.0,0.0,0.0,7.0,
+poutcome,categorical,3,0,0.0,,,,
+emp.var.rate,numeric,10,0,0.0,-3.4,1.1,1.4,"|r|>0.9 with euribor3m, nr.employed"
+cons.price.idx,numeric,26,0,0.0,92.201,93.749,94.767,
+cons.conf.idx,numeric,26,0,0.0,-50.8,-41.8,-26.9,
+euribor3m,numeric,316,0,0.0,0.634,4.857,5.045,"|r|>0.9 with emp.var.rate, nr.employed"
+nr.employed,numeric,11,0,0.0,4963.6,5191.0,5228.1,"|r|>0.9 with emp.var.rate, euribor3m"

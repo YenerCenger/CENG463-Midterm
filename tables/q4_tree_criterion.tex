@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Decision tree: best CV PR-AUC per criterion and depth.}
+\label{tab:q4_tree_criterion}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrr}
+\toprule
+criterion & depth & best\_cv\_pr\_auc & train\_pr\_auc\_of\_that\_config \\
+\midrule
+entropy & 3 & 0.3854 & 0.3924 \\
+entropy & 5 & 0.4266 & 0.4477 \\
+entropy & 8 & 0.4411 & 0.4862 \\
+entropy & 12 & 0.4443 & 0.5044 \\
+entropy & 20 & 0.4432 & 0.5152 \\
+entropy & None & 0.4433 & 0.5160 \\
+gini & 3 & 0.3826 & 0.3876 \\
+gini & 5 & 0.4230 & 0.4460 \\
+gini & 8 & 0.4387 & 0.4894 \\
+gini & 12 & 0.4400 & 0.5111 \\
+gini & 20 & 0.4389 & 0.5210 \\
+gini & None & 0.4386 & 0.5229 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
